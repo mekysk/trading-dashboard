@@ -1,28 +1,6 @@
 {
-  "generated": "2026-11-22T20:00:00+07:00",
+  "generated": "2026-11-29T20:00:00+07:00",
   "earnings": [
-    {
-      "sym": "AAPL",
-      "period": "Q4 FY26",
-      "date": "2026-11-02",
-      "when": "amc",
-      "eps": 2.1,
-      "epsEst": 1.99,
-      "rev": 114500,
-      "revEst": 113400,
-      "src": "https://www.newsquawk.com/headlines/apple-aapl-q4-2026-usd-eps-210-exp-199-revenue-1145bln-exp-1134bln-net-income-307bln-exp-29bln-operating-income-356bln-exp-346bln-operating-expenses-192bln"
-    },
-    {
-      "sym": "AMD",
-      "period": "Q3 2026",
-      "date": "2026-11-03",
-      "when": "amc",
-      "eps": 2.09,
-      "epsEst": 1.95,
-      "rev": 13400,
-      "revEst": 13100,
-      "src": "https://www.newsquawk.com/headlines/advanced-micro-devices-inc-amd-q3-2026-usd-adj-eps-209-exp-195-revenue-134bln-exp-131bln"
-    },
     {
       "sym": "NVDA",
       "period": "Q3 FY27",
@@ -80,20 +58,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2026-11-05",
-      "cat": "macro",
-      "title": "ธนาคารกลางอังกฤษ (BOE) ประชุมประกาศดอกเบี้ย",
-      "impact": "med",
-      "src": "https://www.financecalendar.com/bank-of-england-mpc-meetings/"
-    },
-    {
-      "date": "2026-11-06",
-      "cat": "macro",
-      "title": "ตัวเลขจ้างงานนอกภาคเกษตรสหรัฐฯ (NFP) เดือน ต.ค.",
-      "impact": "high",
-      "src": "https://www.financecalendar.com/us-jobs-report/"
-    },
     {
       "date": "2026-11-10",
       "cat": "macro",
@@ -212,6 +176,20 @@
       "title": "วันหมดอายุออปชัน Bitcoin รายไตรมาส/สิ้นปี (Deribit)",
       "impact": "med",
       "src": "https://cryptoticker.io/en/bitcoin-price-prediction-year-end-expiry-25-december-2026/"
+    },
+    {
+      "date": "2026-12-30",
+      "cat": "macro",
+      "title": "เฟดเผยแพร่รายงานการประชุม FOMC (ธ.ค.)",
+      "impact": "med",
+      "src": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2027-01-08",
+      "cat": "macro",
+      "title": "ตัวเลขจ้างงานนอกภาคเกษตรสหรัฐฯ (NFP) เดือน ธ.ค.",
+      "impact": "high",
+      "src": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
     }
   ]
 }
