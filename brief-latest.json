@@ -1,60 +1,36 @@
 {
-  "date": "2026-11-27",
-  "body": "ตลาดหุ้นสหรัฐฯ ปิดทำการซื้อขายล่าสุดโดย S&P 500 ปิดที่ 7,712.57 จุด เพิ่มขึ้น 0.28% Nasdaq ปิดที่ 26,424.82 จุด ลดลง 0.02% และ Dow Jones ปิดที่ 52,495.88 จุด เพิ่มขึ้น 1.02% ด้านดัชนีความผันผวน VIX ปิดที่ 17.3 จุด ลดลง 0.06% ขณะที่หุ้น SpaceX ทะยานขึ้น 7.47% ในการซื้อขายค่ำคืนบนแพลตฟอร์ม Blue Ocean ATS หลังจากอีลอน มัสก์ ประกาศแผนบริจาคหุ้นเพิ่มเติมให้แก่เด็กในสหรัฐฯ ทุกคนทุกปี ส่วนบริษัทซอฟต์แวร์ยักษ์ใหญ่ของเยอรมนีอย่าง SAP กำลังพิจารณาปลดพนักงานอย่างน้อย 10,000 ตำแหน่ง เพื่อปรับโครงสร้างธุรกิจรองรับยุคปัญญาประดิษฐ์\n\nรัฐบาลสหรัฐฯ เสนอมาตรการขึ้นภาษีนำเข้าใหม่ต่อ 14 ประเทศคู่ค้า โดยมีจีน เวียดนาม และอินเดียเผชิญอัตราภาษีสูงสุด 15% ถึง 35% ขณะที่กระทรวงพาณิชย์สหรัฐฯ ปรับแก้ตัวเลขการเติบโตทางเศรษฐกิจหรือ GDP ไตรมาสที่สามแบบ annualized rate เพิ่มขึ้นสู่ระดับ 4.3% จากตัวเลขประมาณการเบื้องต้นที่ 3.4% ส่งผลให้ประธานาธิบดีโดนัลด์ ทรัมป์ ออกมาเรียกร้องให้มีการตรวจสอบความผิดพลาดดังกล่าว นอกจากนี้ กระทรวงพาณิชย์สหรัฐฯ และสำนักงานอุตสาหกรรมและความปลอดภัยยังได้บังคับใช้กฎระเบียบใหม่เมื่อวันที่ 19 พฤศจิกายน เพื่อจำกัดการเข้าถึงความสามารถในการประมวลผลระยะไกลสำหรับบริษัทจีน โดยผู้ขายชิปได้แจ้งกับกลุ่มผู้ให้บริการคลาวด์ว่าจะไม่อุดหนุนชิป Nvidia หากมีการให้บริษัทจีนเช่าความจุในการประมวลผล\n\nตลาดสินค้าโภคภัณฑ์และสินทรัพย์ดิจิทัลบันทึกระดับราคาปิด ณ วันที่ 21 ตุลาคม 2026 โดยทองคำปิดที่ 4,159.4 ดอลลาร์ต่อออนซ์ เพิ่มขึ้น 0.41% น้ำมันดิบ WTI ปิดที่ 98.52 ดอลลาร์ต่อบาร์เรล ลดลง 3.21% และ Bitcoin ปิดที่ 83,477.86 ดอลลาร์ เพิ่มขึ้น 0.65% ในขณะเดียวกัน ตลาดโลหะผสมอลูมิเนียมในลอนดอนเผชิญภาวะตึงตัวอย่างหนัก โดยคลังสินค้าที่จดทะเบียนกับตลาดโลหะลอนดอนมีปริมาณคลังสินค้าลดลง 51% นับตั้งแต่สงครามอิหร่านเริ่มต้นขึ้น และส่วนต่างราคาอลูมิเนียมสำหรับการส่งมอบทันทีกับสัญญา 3 เดือนพุ่งแตะระดับ 405 ดอลลาร์ต่อเมตริกตัน ซึ่งเป็นระดับสูงสุดนับตั้งแต่ปี 1988\n\nผู้นำกลุ่มประเทศยูโรโซนให้การสนับสนุนปาโบล เอร์นานเดซ เด โคส อดีตผู้ว่าการธนาคารแห่งสเปน ให้ดำรงตำแหน่งประธานธนาคารกลางยุโรปคนต่อไปเพื่อสืบทอดตำแหน่งต่อจากคริสติน ลาการ์ด ในปีหน้า ท่ามกลางความท้าทายจากอัตราเงินเฟ้อและความไม่แน่นอนทางการเมือง ขณะที่สหรัฐฯ ยังคงขับเคลื่อนนโยบายการค้าและการควบคุมเทคโนโลยีอย่างต่อเนื่อง\n\nมุมมอง: ตัวเลขเศรษฐกิจสหรัฐฯ ที่ถูกปรับทบทวนขึ้นสะท้อนภาพการเติบโตที่แข็งแกร่งกว่าคาดการณ์เดิมสวนทางกับแรงกดดันด้านเงินเฟ้อ ขณะที่มาตรการภาษีและการจำกัดการเข้าถึงชิปปัญญาประดิษฐ์ของจีนตอกย้ำทิศทางกีดกันทางการค้าที่เข้มงวดขึ้น ซึ่งสร้างความผันผวนและจำกัดซัพพลายในตลาดสินค้าโภคภัณฑ์บางประเภทอย่างหลีกเลี่ยงไม่ได้",
+  "date": "2026-11-30",
+  "body": "ตลาดหุ้นสหรัฐฯ ปิดทำการซื้อขายโดย S&P 500 ปิดที่ 7,712.57 จุด เพิ่มขึ้น 0.28% ดัชนี Nasdaq ปิดที่ 26,424.82 จุด ลดลง 0.02% และดัชนี Dow Jones ปิดที่ 52,495.88 จุด เพิ่มขึ้น 1.02% ขณะที่ดัชนีความผันผวน VIX ปิดที่ 17.3 ลดลง 0.06% โดยตลาดหุ้นได้แรงหนุนจากการฟื้นตัวในช่วงท้ายเซสชันสั้นหลังวันหยุดวันขอบคุณพระพแม้จะมีแรงกดดันจากการสอบสวนในสภาของซีอีโอ Nvidia และความกังวลเรื่องการคุมเข้มชิป\n\nธนาคารกลางญี่ปุ่นหรือ BOJ ส่งสัญญาณว่าเงินเฟ้อพื้นฐานรายเดือนอาจพุ่งเกิน 3% ช่วงปลายปีงบประมาณสิ้นสุดเดือนมีนาคม 2027 หนุนคาดการณ์การขึ้นดอกเบี้ย 25 bps สู่ระดับ 1.5% ในการประชุมวันที่ 18 ธันวาคมนี้ เนื่องจากดัชนีราคาผู้ผลิตยังสูงราว 7% จากอุปสงค์ AI ราคาน้ำมัน และเงินเยนอ่อนค่า ด้านประธานาธิบดีสหรัฐฯ โดนัลด์ ทรัมป์ กล่าวชื่นชมเศรษฐกิจอินเดียและนายกรัฐมนตรี นเรนทรา โมดี หลังกองทุนการเงินระหว่างประเทศปรับเพิ่มคาดการณ์ GDP ปี 2026 ของอินเดียขึ้นสู่ 7% ขณะที่กระทรวงพาณิชย์สหรัฐฯ ออกกฎคุมเข้มการเข้าถึงชิป AI ของบริษัทจีนผ่านศูนย์ข้อมูลนอกประเทศ เช่น ในเอเชียตะวันออกเฉียงใต้ เพื่อปิดช่องโหว่\n\nตลาดสินค้าโภคภัณฑ์และสินทรัพย์ดิจิทัลเผชิญความผันผวนสูง โดยราคาทองคำปิดที่ 4,159.4 ดอลลาร์ต่อออนซ์ เพิ่มขึ้น 0.41% แต่มุ่งหน้าสู่การปรับตัวลงรายเดือนเป็นเดือนที่สามติดต่อกัน ราคาน้ำมันดิบ WTI ปิดที่ 98.52 ดอลลาร์ต่อบาร์เรล ลดลง 3.21% ท่ามกลางรายงานจากกองพิทักษ์ปฏิวัติอิสลามแห่งอิหร่านว่ามีเรือบรรทุกน้ำมันลำที่สามชนทุ่นระเบิดในช่องแคบฮอร์มุซ ด้าน Bitcoin ปิดที่ 83,477.86 ดอลลาร์ เพิ่มขึ้น 0.65% ส่วนฝั่งคริปโตอื่นๆ โครงการ World Liberty Financial ประสบปัญหาโทเคน WLFI ดิ่งลงกว่า 50% และเหรียญเสถียร USD1 หลุดจากระดับ 1 ดอลลาร์ลงมาอยู่ที่ 94 เซนต์ ส่งผลให้สภาพคล่องในพูลกู้ยืมของ Dolomite มูลค่า 105 ล้านดอลลาร์แห้งขอด เหลือเงินให้ถอนไม่ถึง 10 ดอลลาร์\n\nปฏิทินเศรษฐกิจและเหตุการณ์สำคัญที่ต้องติดตามในระยะนี้ ได้แก่ การเข้าให้ปากคำต่อสภาของซีอีโอ Nvidia สองครั้งในสัปดาห์นี้ท่ามกลางการตรวจสอบจากกรรมาธิการ และการประชุมนโยบายการเงินของธนาคารกลางญี่ปุ่นในวันที่ 18 ธันวาคม ซึ่งตลาดจับตาการตัดสินใจปรับขึ้นอัตราดอกเบี้ย\n\nมุมมอง: การเคลื่อนไหวของตลาดหุ้นสหรัฐฯ สะท้อนแรงซื้อคืนที่ยังคงประคองดัชนีไว้ได้แม้เผชิญปัจจัยลบด้านกฎระเบียบชิป AI และความเสี่ยงภูมิรัฐศาสตร์ในตะวันออกกลาง ขณะที่ตลาดคริปโตและพลังงานยังมีความเปราะบางเฉพาะตัวจากปัญหาเสถียรภาพของเหรียญบางสกุลและเหตุการณ์ในช่องแคบฮอร์มุซซึ่งกดดันแนวโน้มราคาในระยะสั้น",
   "sources": [
     {
-      "name": "SpaceX shares jump on alternative trading platform after Musk says he will expand on Trump Account share donations",
-      "url": "https://www.cnbc.com/2026/11/27/spacex-shares-musk-donations.html"
+      "name": "Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
+      "url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html"
     },
     {
-      "name": "U.S. tariff-hike threats pile pressure on partners to sign trade deals",
-      "url": "https://www.cnbc.com/2026/11/26/us-tariffs-hike-trade-agreement.html"
+      "name": "Trump family-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
+      "url": "https://www.cnbc.com/2026/11/30/world-liberty-crypto-pool-lender-withdrawal-crunch.html"
     },
     {
-      "name": "Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike",
-      "url": "https://www.cnbc.com/2026/11/25/kevin-warsh-greenspan-fed-rates-ai-inflation.html"
+      "name": "'Big Modi fan': Trump praises Indian prime minister for economy after calling it ‘dead’ last year",
+      "url": "https://www.cnbc.com/2026/11/30/trump-modi-india-growth-trade-deal.html"
     },
     {
-      "name": "Private markets are more accessible than ever for investors. Getting out is another matter",
-      "url": "https://www.cnbc.com/2026/11/27/private-markets-retail-investors-liquidity.html"
+      "name": "Why Friday's market rally, which even lifted Nvidia, looks like a turning point",
+      "url": "https://www.cnbc.com/investingclub/2026/11/29/jim-cramer-why-fridays-market-rally-which-even-lifted-nvidia-looks-like-a-turning-point.html"
     },
     {
-      "name": "‘Ready for any storm’: UAE minister optimistic on economy as IMF lifts forecast",
-      "url": "https://www.cnbc.com/2026/11/25/uae-iran-war-economy-oil.html"
+      "name": "China-U.S. AI gap could widen as Washington cracks down on chip access",
+      "url": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html"
     },
     {
-      "name": "Tech German software major SAP is reportedly weighing cutting at least 10,000 jobs in AI push",
-      "url": "https://www.cnbc.com/2026/11/27/sap-job-cuts-ai-restructuring.html"
-    },
-    {
-      "name": "The great aluminum squeeze: London supply crunch deepens as warehouse stocks slide",
-      "url": "https://www.cnbc.com/2026/11/26/lme-aluminum-squeeze-supply.html"
-    },
-    {
-      "name": "Fast cars, big money: Why sportswear races into Formula 1 as sponsorship spending soars 75%",
-      "url": "https://www.cnbc.com/2026/11/27/nike-formula-1-sportswear-brands-sponsorship-adidas-puma.html"
-    },
-    {
-      "name": "Buyer beware? Nvidia's volatile swings expose risks of single-stock ETFs",
-      "url": "https://www.cnbc.com/2026/11/26/nvidias-volatile-swings-expose-risks-of-single-stock-etfs.html"
-    },
-    {
-      "name": "Spain’s Pablo Hernández de Cos set to lead European Central Bank",
-      "url": "https://www.cnbc.com/2026/11/26/pablo-hernandez-de-cos-ecb-president.html"
-    },
-    {
-      "name": "Nvidia chip buyers told to rule out Chinese renters to purchase GPUs, sources say",
-      "url": "https://www.cnbc.com/2026/11/26/neoclouds-nvidia-china-ai.html"
-    },
-    {
-      "name": "Trump demands probe into ‘record setting error’ after third-quarter GDP data gets massive revision higher",
-      "url": "https://www.cnbc.com/2026/11/26/trump-gdp-revision-investigation.html"
+      "name": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims",
+      "url": "https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html"
     }
   ],
   "meta": {
     "writtenBy": "github-actions/gemini-3.5-flash-lite",
     "grounded": false,
-    "articlesRead": 12,
-    "headlines": 70
+    "articlesRead": 6,
+    "headlines": 61
   }
 }
