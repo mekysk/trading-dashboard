@@ -1,31 +1,36 @@
 {
   "agent": "research-scout",
-  "generated": "2026-11-29T11:35:04Z",
-  "status": "ok",
-  "headline": "หามา 7 เลือก 3 — ใช้ 2 (Type II error ในการทดสอบ · ราคาของการเข้าตามฝูง) เก็บ 1 · เปิดไม่ได้ 3 ชิ้น",
-  "found": 7,
+  "generated": "2026-11-30T11:33:20Z",
+  "status": "quiet",
+  "headline": "หามา 6 เลือก 3 — ใช้ 0 ชิ้น เก็บ 3 · ตัวเลขดีแต่เงื่อนไขไม่ใช่ของเรา (ภาษีสหรัฐ · พอร์ต 900-1300 ตัว) ชิ้นที่ตรงเรื่องส่งคำสั่งไม่มีตัวเลขเลย",
+  "found": 6,
   "items": [
     {
-      "t": "Harvey & Liu (2020) False (and Missed) Discoveries in Financial Economics",
-      "s": "ok",
-      "d": "ใช้ — double bootstrap วัดทั้งของปลอมที่หลุดเข้าและของจริงที่ถูกคัดทิ้ง · CAPIQ มี t>2.0 ราว 22% · Table A.I p0=10% α=5% → Type I 0.125 Type II 0.004 · bootstrap 100×100 · https://arxiv.org/pdf/2006.04269"
-    },
-    {
-      "t": "Barber, Huang, Odean & Schwarz (ร่าง ก.ค. 2021) Attention-Induced Trading: Robinhood",
-      "s": "ok",
-      "d": "ใช้ — หุ้น top 0.5% ที่ถูกซื้อสุดแต่ละวัน AR 20 วัน -4.74% · ผู้ใช้เพิ่ม 10% → -1.8% · เพิ่ม 750% → -19.64% · ซื้อกระจุก 10 ตัวบน 35% vs รายย่อยทั่วไป 24% · https://iimb.ac.in/sites/default/files/inline-files/attention-induced-trading.pdf"
-    },
-    {
-      "t": "Chordia, Goyal & Saretto (พ.ค. 2018) Anomalies and Multiple Hypothesis Testing: Two Million Strategies",
+      "t": "Chaudhuri, Burnham & Lo (2020) An Empirical Evaluation of Tax-Loss-Harvesting Alpha",
       "s": "info",
-      "d": "เก็บ — เปิดได้แค่สไลด์ ตารางสกัดไม่ได้ · 2,385,778 สัญญาณ รอด 17 ตัว · t cutoff ใกล้ 4 ที่ 5% · ทดสอบ 10 ครั้งพลาด ~40% 100 ครั้ง ~99% · https://abfer.org/media/abfer-events-2018/annual-conference/investment-finance/21-1-P-tarun-chordia.pdf"
+      "d": "เก็บ — ตัวเลขผูกกฎภาษีสหรัฐทั้งหมด ยังเทียบของเราไม่ได้ · alpha กรณีฐาน 1.10%/ปี (1926-2018) ช่วงย่อย 0.57-2.29% · ติด wash sale 0.85% · LT 15→35% เหลือ 0.51% · สูตรต้นทุนที่ย้ายมาใช้ได้ 0.5 bps ต่อ turnover 1% → turnover 32.19% = 16 bps เหลือสุทธิ 94 bps · https://dspace.mit.edu/bitstream/handle/1721.1/135992/SSRN-id3351382.pdf"
+    },
+    {
+      "t": "Ledoit & Wolf (JEF 10:603-621, 2003) Improved estimation of the covariance matrix of stock returns",
+      "s": "info",
+      "d": "เก็บ — ประโยชน์อยู่ที่กรณีสินทรัพย์เยอะกว่างวดข้อมูล (N 909-1314 ต่อ T 120) ไม่ใช่พอร์ตหลักหน่วยของเรา · SD ออกนอกตัวอย่างต่อปี shrinkage→market 9.55% vs market model 12.00% · constant corr 14.27% · identity 17.75% · t-stat 2.73-7.39 · ไม่มี Sharpe ไม่มีต้นทุนธุรกรรม · https://www.econ.uzh.ch/dam/jcr:ffffffff-935a-b0d6-ffff-ffff9961f70f/jef.pdf"
+    },
+    {
+      "t": "GFXC Execution Principles Working Group (ส.ค. 2021) Report on Last Look",
+      "s": "info",
+      "d": "เก็บ — ไม่มีตัวเลขแม้แต่ตัวเดียว (ไม่มีอัตราปฏิเสธ ไม่มี ms ไม่มีต้นทุน) จึงไม่เข้าเกณฑ์ใช้ · แต่ให้รายการเปิดเผยที่ขอจากโบรกเกอร์ได้ครบ: price check สมมาตร/ไม่สมมาตร (3-II) · หน้าต่างสูงสุด-ต่ำสุด (3-III) · Cover and Deal (3-IV) · เหตุผลปฏิเสธรายรายการ · https://www.globalfxc.org/uploads/gfxc_report_last_look-1.pdf"
     }
   ],
   "extra": [
-    "Hansen — A Test for Superior Predictive Ability · ทิ้ง เปิดไม่ได้ (302 ไปโฮสต์อื่น · URL สำรองเป็นเปเปอร์คนละเรื่อง) · ตัวเต็งรอบหน้า · https://typeset.io/pdf/a-test-for-superior-predictive-ability-1fbgz05jht.pdf",
-    "BIS Markets Committee Papers 13 (30 ต.ค. 2020) FX execution algorithms and market functioning · ทิ้ง PDF ติด PROVENANCE_REQUIRED อ่านได้แค่หน้า landing ไม่มีตัวเลข · ตัวเต็งรอบหน้า · https://www.bis.org/publ/mktc13.pdf",
-    "Vanguard — A framework for allocating to cash · ทิ้ง fetch ถูกปฏิเสธ ไม่ได้เนื้อหาเลย · https://corporate.vanguard.com/content/dam/corp/research/pdf/a_framework_for_allocating_to_cash.pdf",
-    "Vanguard (ก.ค. 2026) Proof you don't need perfect timing to outperform cash · ทิ้ง สื่อการตลาด ไม่มีชื่อผู้เขียน/ตารางสมมติฐาน/ผลตอบแทนต่อปี · ซ้ำกับ lump-sum vs DCA ที่มีในสารบัญแล้ว · £45,000 ลง 7 ก้อนจังหวะแย่สุด → £212,250 vs เงินสด £64,584 · https://www.vanguard.co.uk/content/dam/intl/europe/documents/en/proof-you-dont-need-perfect-timing-to-outperform-cash-gbp-version-final.pdf"
+    "Turlakov (Sberbank CIB) Leverage and Uncertainty — https://arxiv.org/pdf/1612.07194 — ตัด: สูตร fractional-Kelly ที่เป็นแกนงานสกัดออกมาเพี้ยน ยืนยันไม่ได้ · ไม่มีการทดสอบเชิงประจักษ์ · ที่ยืนยันได้มีแค่ตัวอย่างเดิมพัน Kelly 20% 100 ครั้ง 749% → 366% เมื่อมี tail loss 3 เท่า 1 ครั้ง",
+    "Dutta & Jain (arXiv 2305.11298v1) Precision versus Shrinkage — https://arxiv.org/pdf/2305.11298 — ตัด: Nifty500 อินเดีย 500 ตัว · รายงานเป็น MCS กับ test statistic ไม่มีหน่วย ไม่มีความผันผวน/Sharpe/turnover · ไม่มีต้นทุนธุรกรรม · ส่วนผลขัดกันเองหลายจุด",
+    "Arian, Norouzi M. & Seco Backtest Overfitting in the Machine Learning Era (SSRN 4686376) — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4686376 — ตัด: เปิดไม่ได้ client_error ยังไม่ได้อ่าน ไม่อ้างอะไรจากงานนี้ · ตัวเต็งรอบหน้า เทียบ purged k-fold / combinatorial purged CV / walk-forward บนข้อมูลสังเคราะห์",
+    "Ledoit & Wolf ฉบับ ledoit.net — http://www.ledoit.net/ole2.pdf — ตัด: http กับ https วน 302 เปิดไม่สำเร็จ และเป็นงานเดียวกับชิ้นที่เลือกไว้แล้ว",
+    "Grosshans & Zeisberger Mind the Gap: Investor Beliefs vs. Trading Actions (SSRN 5900504) — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5900504 — ยังไม่เปิด จึงไม่อ้างอะไร · ตรงหัวข้อช่องว่างพฤติกรรม ไว้รอบหน้า",
+    "Ledoit & Wolf Nonlinear Shrinkage of the Covariance Matrix (UZH WP 137) — https://www.zora.uzh.ch/server/api/core/bitstreams/acc920db-0ee1-4e82-8161-2b5df3ac2a96/content — ยังไม่เปิด · ฉบับต่อยอดของชิ้นที่ 2 ไว้รอบหน้า",
+    "Trading Gamification and Investor Behavior (Management Science 72(1):32-56, 2026) — https://ideas.repec.org/a/inm/ormnsc/v72y2026i1p32-56.html — ยังไม่เปิด หน้าที่เจอเป็นบทคัดย่อ ตัวเต็มมีกำแพง",
+    "XTX Markets Last Look Myths Debunked (พ.ค. 2021) — https://www.datocms-assets.com/10954/1621331501-xtx-ll-paper-pbc-finf-may-2021.pdf — ยังไม่เปิด · น่าจะมีอัตราปฏิเสธที่ GFXC ไม่มี แต่เป็นเอกสารของผู้เล่นในตลาดเอง ต้องระวังผลประโยชน์ทับซ้อน",
+    "Bad Timing Does Not Cost Investors 15% of Their Funds' Returns (FAJ 2026) — ซ้ำกับของที่หามาแล้ว (Fulkerson, Jordan, Riley & Yan ในสารบัญ 2026-11-15)"
   ],
-  "note": "2 ชิ้นที่ได้ป้ายใช้ ต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์ · ตัวเลขทุกตัวในรายงานมาจากส่วนที่เปิดอ่าน verbatim ได้จริง ตัวที่สกัดไม่ได้ระบุไว้ว่าอ่านไม่ได้ · ไม่มีกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ ตามกฎปิดการล่า edge ถึง 25 ธ.ค. 2026"
+  "note": "ใช้ 0 ชิ้นเป็นผลจริง ไม่ได้ดันของอ่อนขึ้นมา · เปิดไม่ได้ 2 ลิงก์ (SSRN Delivery.cfm client_error · ledoit.net วน 302) · ชิ้นที่ 2 และชิ้น Turlakov/Dutta อ่าน verbatim ได้ไม่เต็มไฟล์ ส่วนที่มาจากสรุปทำเครื่องหมายไว้ในโน้ตแล้ว · ไม่มีอะไรต้องย้ายเข้า 2BRAIN วันนี้"
 }
