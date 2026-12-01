@@ -1,36 +1,31 @@
 {
   "agent": "research-scout",
-  "generated": "2026-11-30T11:33:20Z",
-  "status": "quiet",
-  "headline": "หามา 6 เลือก 3 — ใช้ 0 ชิ้น เก็บ 3 · ตัวเลขดีแต่เงื่อนไขไม่ใช่ของเรา (ภาษีสหรัฐ · พอร์ต 900-1300 ตัว) ชิ้นที่ตรงเรื่องส่งคำสั่งไม่มีตัวเลขเลย",
-  "found": 6,
+  "generated": "2026-12-01T11:33:42Z",
+  "status": "ok",
+  "headline": "หามา 7 เลือก 3 — ใช้ 3 ชิ้น เก็บ 2 ทิ้ง 2 · ทั้งสามชิ้นที่ใช้เป็นเครื่องวัดกับระเบียบวิธี ไม่ใช่กลยุทธ์หรือพารามิเตอร์",
+  "found": 7,
   "items": [
     {
-      "t": "Chaudhuri, Burnham & Lo (2020) An Empirical Evaluation of Tax-Loss-Harvesting Alpha",
-      "s": "info",
-      "d": "เก็บ — ตัวเลขผูกกฎภาษีสหรัฐทั้งหมด ยังเทียบของเราไม่ได้ · alpha กรณีฐาน 1.10%/ปี (1926-2018) ช่วงย่อย 0.57-2.29% · ติด wash sale 0.85% · LT 15→35% เหลือ 0.51% · สูตรต้นทุนที่ย้ายมาใช้ได้ 0.5 bps ต่อ turnover 1% → turnover 32.19% = 16 bps เหลือสุทธิ 94 bps · https://dspace.mit.edu/bitstream/handle/1721.1/135992/SSRN-id3351382.pdf"
+      "t": "Gödker, Odean & Smeets (3 มี.ค. 2025) Disposed to Be Overconfident",
+      "s": "ok",
+      "d": "ใช้ — เอา trade log มาเทียบได้สัปดาห์นี้ ไม่แตะพารามิเตอร์ · นักลงทุนดัตช์ 1,479 ราย (ตอบคำถามความจำ 415) 2013-2020 · จำไม้กำไรได้ 4.22 vs จริง 2.17 ต่าง 2.05 t=11.02 · ไม้ขาดทุนจำได้ 0.82 vs จริง 0.73 ต่าง 0.09 t=0.94 ไม่มีนัยสำคัญ · ไม้กำไรเกินขาดทุน 1 ไม้ → ความเชื่ออันดับ +0.36 (p<0.05) แต่ถ้าใช้ตัวเลขที่จำได้ +0.63 (p<0.001) · ผู้เขียนระบุเองว่าฝั่งสนามไม่พิสูจน์เหตุ-ผล · อ่านได้ ~40% ตัวเลขแล็บไม่อ้าง · https://bfi.uchicago.edu/wp-content/uploads/2025/02/Goedker.Disposed-to-be-Overconfident.pdf"
     },
     {
-      "t": "Ledoit & Wolf (JEF 10:603-621, 2003) Improved estimation of the covariance matrix of stock returns",
-      "s": "info",
-      "d": "เก็บ — ประโยชน์อยู่ที่กรณีสินทรัพย์เยอะกว่างวดข้อมูล (N 909-1314 ต่อ T 120) ไม่ใช่พอร์ตหลักหน่วยของเรา · SD ออกนอกตัวอย่างต่อปี shrinkage→market 9.55% vs market model 12.00% · constant corr 14.27% · identity 17.75% · t-stat 2.73-7.39 · ไม่มี Sharpe ไม่มีต้นทุนธุรกรรม · https://www.econ.uzh.ch/dam/jcr:ffffffff-935a-b0d6-ffff-ffff9961f70f/jef.pdf"
+      "t": "Hsu, Hsu & Kuan (20 ก.ค. 2009) Step-SPA — ทดสอบ technical analysis แบบหลายขั้นตอน",
+      "s": "ok",
+      "d": "ใช้ — ระเบียบวิธีล้วน ใช้กับงวดทดสอบของเราได้ทันที · จักรวาล 16,380 กฎ (MA 9,120 + filter 7,260) · ต้นทุน 0.05% ขาเดียว · bootstrap B=500 Q=0.9 · กำลังเพิ่มสูงสุด ~16% (81.4% vs 65.4% ที่ m=9,000) · ETF สหรัฐทั้งสามตัว 0 กฎรอด ขณะที่ดัชนีช่วงก่อนมี ETF รอด 269-917 กฎ · งานเองบอกว่าอนุรักษ์นิยมเกินเมื่อ m ใหญ่ · ข้อมูลจบปี 2005 ไม่ใช่ CFD · อ่านได้ ~55% Table 1-6 อ่านไม่ได้ จึงไม่อ้าง break-even · https://homepage.ntu.edu.tw/~ckuan/pdf/Step-SPA-20090720.pdf"
     },
     {
-      "t": "GFXC Execution Principles Working Group (ส.ค. 2021) Report on Last Look",
-      "s": "info",
-      "d": "เก็บ — ไม่มีตัวเลขแม้แต่ตัวเดียว (ไม่มีอัตราปฏิเสธ ไม่มี ms ไม่มีต้นทุน) จึงไม่เข้าเกณฑ์ใช้ · แต่ให้รายการเปิดเผยที่ขอจากโบรกเกอร์ได้ครบ: price check สมมาตร/ไม่สมมาตร (3-II) · หน้าต่างสูงสุด-ต่ำสุด (3-III) · Cover and Deal (3-IV) · เหตุผลปฏิเสธรายรายการ · https://www.globalfxc.org/uploads/gfxc_report_last_look-1.pdf"
+      "t": "Bongaerts, Kang & van Dijk (FAJ 76(4) Q4 2020) Conditional Volatility Targeting",
+      "s": "ok",
+      "d": "ใช้ — ที่หยิบมาใช้คือข้อห้ามระเบียบวิธี (เรียก ex-post rescale ของ Harvey et al. 2018 ว่า look-ahead bias) + ตัวเลขต้นทุนเทียบ spread Exness ไม่ใช่กฎปรับขนาดไม้ · vol targeting ธรรมดา 10 ตลาด 1982-2019 Sharpe Δ เฉลี่ย +0.04 แต่ MDD Δ +2.3% แย่ลง และ vol จริง/เป้า 1.18 = ยิงเกินเป้า · มีนัยสำคัญแค่สหรัฐ +0.16* ฮ่องกง +0.14* · ปัจจัย size/value/prof/inv แย่ลงทุกตัว · ต้นทุนที่ใช้ futures 3bp ปัจจัย 25bp momentum turnover 400% = 100bp · ไม่มี break-even ไม่มี t-stat · ระดับสถาบัน · อ่านได้ ~61% · https://repub.eur.nl/pub/130215/Bongaerts-Kang-van-Dijk-Conditional-volatility-targeting-2020-FAJ.pdf"
     }
   ],
   "extra": [
-    "Turlakov (Sberbank CIB) Leverage and Uncertainty — https://arxiv.org/pdf/1612.07194 — ตัด: สูตร fractional-Kelly ที่เป็นแกนงานสกัดออกมาเพี้ยน ยืนยันไม่ได้ · ไม่มีการทดสอบเชิงประจักษ์ · ที่ยืนยันได้มีแค่ตัวอย่างเดิมพัน Kelly 20% 100 ครั้ง 749% → 366% เมื่อมี tail loss 3 เท่า 1 ครั้ง",
-    "Dutta & Jain (arXiv 2305.11298v1) Precision versus Shrinkage — https://arxiv.org/pdf/2305.11298 — ตัด: Nifty500 อินเดีย 500 ตัว · รายงานเป็น MCS กับ test statistic ไม่มีหน่วย ไม่มีความผันผวน/Sharpe/turnover · ไม่มีต้นทุนธุรกรรม · ส่วนผลขัดกันเองหลายจุด",
-    "Arian, Norouzi M. & Seco Backtest Overfitting in the Machine Learning Era (SSRN 4686376) — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4686376 — ตัด: เปิดไม่ได้ client_error ยังไม่ได้อ่าน ไม่อ้างอะไรจากงานนี้ · ตัวเต็งรอบหน้า เทียบ purged k-fold / combinatorial purged CV / walk-forward บนข้อมูลสังเคราะห์",
-    "Ledoit & Wolf ฉบับ ledoit.net — http://www.ledoit.net/ole2.pdf — ตัด: http กับ https วน 302 เปิดไม่สำเร็จ และเป็นงานเดียวกับชิ้นที่เลือกไว้แล้ว",
-    "Grosshans & Zeisberger Mind the Gap: Investor Beliefs vs. Trading Actions (SSRN 5900504) — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5900504 — ยังไม่เปิด จึงไม่อ้างอะไร · ตรงหัวข้อช่องว่างพฤติกรรม ไว้รอบหน้า",
-    "Ledoit & Wolf Nonlinear Shrinkage of the Covariance Matrix (UZH WP 137) — https://www.zora.uzh.ch/server/api/core/bitstreams/acc920db-0ee1-4e82-8161-2b5df3ac2a96/content — ยังไม่เปิด · ฉบับต่อยอดของชิ้นที่ 2 ไว้รอบหน้า",
-    "Trading Gamification and Investor Behavior (Management Science 72(1):32-56, 2026) — https://ideas.repec.org/a/inm/ormnsc/v72y2026i1p32-56.html — ยังไม่เปิด หน้าที่เจอเป็นบทคัดย่อ ตัวเต็มมีกำแพง",
-    "XTX Markets Last Look Myths Debunked (พ.ค. 2021) — https://www.datocms-assets.com/10954/1621331501-xtx-ll-paper-pbc-finf-may-2021.pdf — ยังไม่เปิด · น่าจะมีอัตราปฏิเสธที่ GFXC ไม่มี แต่เป็นเอกสารของผู้เล่นในตลาดเอง ต้องระวังผลประโยชน์ทับซ้อน",
-    "Bad Timing Does Not Cost Investors 15% of Their Funds' Returns (FAJ 2026) — ซ้ำกับของที่หามาแล้ว (Fulkerson, Jordan, Riley & Yan ในสารบัญ 2026-11-15)"
+    "Romano & Wolf (ต.ค. 2003) Stepwise Multiple Testing as Formalized Data Snooping — https://econ-papers.upf.edu/papers/712.pdf — เก็บ: ต้นน้ำของ Step-SPA ที่เลือกไปแล้ว · อ่านได้แค่ 41% Section 5-9 กับตารางทั้งหมดอ่านไม่ได้ ตัวเลขจำลองและการประยุกต์ยืนยันไม่ได้เลย เหลือที่ยืนยันได้แค่คำแนะนำ bootstrap J ≥ 1,000 และสูตร Bonferroni/Holm · คุม FWE แบบ asymptotic เท่านั้น",
+    "Harvey, Hoyle, Korgaonkar, Rattray, Sargaison & Van Hemert (JPM Fall 2018, 45(1) 14-33) The Impact of Volatility Targeting — https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf — เก็บ: การเอาไปใช้คือเปลี่ยนกฎขนาดไม้ = พารามิเตอร์ ขัดกฎปิดการล่า edge ต้องรอหลัง 25 ธ.ค. (เหมือน Peters 11-25 · Ekren 11-22) และ Bongaerts ชี้ว่าผลไม่ยืนข้ามตลาด ใช้ต้นทุนแค่ 1bp · ที่ยืนยันได้: หุ้นสหรัฐ 1927-2017 Sharpe 0.40 → 0.48-0.51 · vol of vol 4.6% → 1.8% · ต้นทุน 0.066%/ปี · พันธบัตรสหรัฐ 1963-2017 Sharpe ลดลง · อ่านได้ ~62% ค่าในช่อง Exhibit อ่านไม่ได้",
+    "Hansen — A Test for Superior Predictive Ability — https://cdr.lib.unc.edu/downloads/zp38wf793 — ทิ้ง: เปิดไม่ได้เป็นครั้งที่สอง (ครั้งแรก 2026-11-29) รอบนี้ ROBOTS_UNREACHABLE ไม่มี HTTP status · ไม่ได้อ่านแม้แต่บรรทัดเดียว ไม่อ้างชื่อผู้เขียน ปี หรือตัวเลขใดๆ · เลิกตามทางนี้ (academia.edu ต้องล็อกอิน · repec เป็นหน้าบรรณานุกรม)",
+    "Bluethgen, Meyer, Jansen & Hackethal (เขียน 4 มี.ค. 2008) The Cost of Home Bias — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1102131 — ทิ้ง: เปิดได้แค่หน้าบทคัดย่อ ไม่ได้อ่านตัวเปเปอร์ · หน้านั้นไม่มีตัวเลขเลย (ไม่มีขนาดข้อมูล จำนวนบัญชี ช่วงเวลา หรือค่าที่เสียไป) บอกเชิงคุณภาพว่าเสียหายกับนักลงทุนเยอรมัน ผลกับสหรัฐ 'เล็ก' · ตัวเต็งรอบหน้าถ้า Delivery.cfm เปิดได้"
   ],
-  "note": "ใช้ 0 ชิ้นเป็นผลจริง ไม่ได้ดันของอ่อนขึ้นมา · เปิดไม่ได้ 2 ลิงก์ (SSRN Delivery.cfm client_error · ledoit.net วน 302) · ชิ้นที่ 2 และชิ้น Turlakov/Dutta อ่าน verbatim ได้ไม่เต็มไฟล์ ส่วนที่มาจากสรุปทำเครื่องหมายไว้ในโน้ตแล้ว · ไม่มีอะไรต้องย้ายเข้า 2BRAIN วันนี้"
+  "note": "ใช้ 3 ชิ้นเป็นผลจริง ไม่ได้ดันของอ่อน — ทั้งสามเป็นเครื่องวัด/ระเบียบวิธี ไม่ใช่กลยุทธ์ สัญญาณ หรือพารามิเตอร์ จึงไม่ขัดกฎปิดการล่า edge ถึง 25 ธ.ค. · ชิ้นที่เป็นข้อเสนอให้ปรับขนาดไม้ (Harvey et al. volatility targeting) โดนกดเป็นเก็บตามกฎ · เปิดไม่ได้ 2 ลิงก์ (UNC CDR ROBOTS_UNREACHABLE ครั้งที่สอง · SSRN ได้แค่บทคัดย่อ) · ทุกชิ้นที่เลือกอ่าน verbatim ได้ไม่เต็มไฟล์ (40-61%) ส่วนที่อ่านไม่ได้ระบุไว้ในโน้ตและไม่นำตัวเลขมาอ้าง · 3 ชิ้นที่ใช้ต้องย้ายเข้า 2BRAIN 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
 }
