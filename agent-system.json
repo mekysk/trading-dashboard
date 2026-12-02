@@ -1,25 +1,23 @@
 {
   "agent": "system-watcher",
-  "generated": "2026-12-01T01:13:00Z",
+  "generated": "2026-12-02T01:14:00Z",
   "status": "attention",
-  "headline": "ไม่มีงานล้ม ข้อมูลสด · สแกนรายคืนรอบจันทร์ 23:00 UTC ยังไม่เริ่ม (น่าจะดีเลย์) · ยังเข้า github.io จาก cloud ไม่ได้",
+  "headline": "สแกนหุ้นรายคืนล้ม (push ชนกับเอเจนต์อื่น) → scan.json ค้างที่ 27 พ.ย. เก่า 3 วันทำการ · ส่วนอื่นปกติ",
   "items": [
-    {"t": "สแกนหุ้นรายคืนไม่มีรอบใหม่เกิน 2 วัน (~68 ชม.)", "s": "warn",
-     "d": "รอบล่าสุด success 28 พ.ย. 04:35 UTC · cron 23:00 UTC จ.–ศ. → รอบ 30 พ.ย. 23:00 UTC ยังไม่ขึ้นใน Actions ณ 01:11 UTC (เลยมา ~2 ชม.) · รอบก่อนเคยดีเลย์ ~5.5 ชม. จึงน่าจะแค่ช้า ถ้ารอบหน้ายังไม่มีให้เช็ก Actions"},
-    {"t": "เปิดเว็บ mekysk.github.io จาก cloud ไม่ได้ (ยังเป็นอยู่ เตือนมา 21 รอบแล้ว)", "s": "warn",
-     "d": "curl: (56) CONNECT tunnel failed, response 403 — ข้อ 1, 3, 5 ตรวจจากไฟล์ใน repo branch main แทน · pages build ล่าสุด success 1 ธ.ค. 00:23 UTC"},
-    {"t": "agent-coach / agent-morning ไม่อัปเดตตั้งแต่ 18–21 ต.ค. (ยังเป็นอยู่ 17 รอบ)", "s": "warn",
+    {"t": "สแกนหุ้นรายคืนล้มที่ขั้น \"บันทึกผลกลับเข้า repo\"", "s": "bad",
+     "d": "run 46637612286 เริ่ม 1 ธ.ค. 11:33 UTC (รอบ cron 30 พ.ย. 23:00 ที่ดีเลย์ ~12.5 ชม.) สแกนสำเร็จแต่ git push ถูก reject: \"! [rejected] main -> main (fetch first)\" — agent-research push เข้า main ตอน 11:33:52 UTC ตัดหน้า · ขั้นตอน commit ใน workflow ไม่มี git pull --rebase ก่อน push · ควรกด re-run หรือเพิ่ม pull --rebase ใน workflow"},
+    {"t": "ข้อมูลสแกนไม่สด: asof 2026-11-27 = เก่า 3 วันทำการ", "s": "warn",
+     "d": "scan.json ใน repo: asof 2026-11-27 · scanned 527/546 = 96.5% · ผลจาก run 1 ธ.ค. ไม่ได้เข้า repo · รอบ cron 1 ธ.ค. 23:00 UTC ยังไม่ขึ้นใน Actions ณ 01:11 UTC"},
+    {"t": "เปิดเว็บ mekysk.github.io จาก cloud ไม่ได้ (ยังเป็นอยู่ เตือนมา 22 รอบแล้ว)", "s": "warn",
+     "d": "curl ได้ http_code 000 (proxy ปฏิเสธ) — ข้อ 1, 3, 5 ตรวจจากไฟล์ใน repo branch main แทน · pages build ล่าสุด success 2 ธ.ค. 00:23 UTC"},
+    {"t": "agent-coach / agent-morning ไม่อัปเดตตั้งแต่ 18–21 ต.ค. (ยังเป็นอยู่ 18 รอบ)", "s": "warn",
      "d": "generated: coach 2026-10-18 · morning 2026-10-21 — ไม่อยู่ในรายการรอบรันที่กำหนด แจ้งไว้เผื่อยังตั้งใจใช้อยู่"},
-    {"t": "งานอัตโนมัติบน GitHub ไม่มีตัวล้ม", "s": "ok",
-     "d": "ข่าวเช้า success 30 พ.ย. 08:49 UTC · pages build success ทุกรอบใน 15 รอบล่าสุด (cancelled 1 รอบ 30 พ.ย. 08:51 มีรอบคู่ success)"},
-    {"t": "ข้อมูลสแกนสด (จาก repo)", "s": "ok",
-     "d": "asof 2026-11-27 (ศุกร์) = ห่าง 1 วันทำการ · scanned 527/546 = 96.5%"},
     {"t": "บทสรุปข่าวเช้าปกติ (จาก repo)", "s": "ok",
-     "d": "brief-status.json: ok=true · ranAt 2026-11-30T08:51:09Z · qualityWarnings ว่าง"},
+     "d": "brief-status.json: ok=true · ranAt 2026-12-01T16:25:17Z · qualityWarnings ว่าง · workflow success 1 ธ.ค. 16:24 UTC"},
     {"t": "ไฟล์ที่หน้าเว็บใช้ครบ (ใน repo)", "s": "ok",
      "d": "scan.json, styles.json, px/list.json, px/idx-spx.json, brief-latest.json, brief-status.json มีครบและ parse ได้"},
     {"t": "ผลงานเอเจนต์ทันรอบ", "s": "ok",
-     "d": "commit ล่าสุด (เวลาไทย): scan 1 ธ.ค. 06:28 · risk 1 ธ.ค. 06:44 · bot 1 ธ.ค. 07:23 · research 30 พ.ย. 18:33 · events 29 พ.ย. 18:50 · port 29 พ.ย. 19:48"}
+     "d": "commit ล่าสุด (เวลาไทย): scan 2 ธ.ค. 06:28 · risk 2 ธ.ค. 06:44 · bot 2 ธ.ค. 07:23 · research 1 ธ.ค. 18:33 · events 29 พ.ย. 18:50 · port 29 พ.ย. 19:48"}
   ],
   "note": "ตรวจได้เต็ม 2 จาก 5 ข้อ (2, 4) · ข้อ 1, 3, 5 ตรวจจาก repo แทนเว็บเพราะเข้า github.io ไม่ได้"
 }
