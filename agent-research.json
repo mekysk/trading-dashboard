@@ -1,31 +1,30 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-01T11:33:42Z",
+  "generated": "2026-12-02T11:32:18+00:00",
   "status": "ok",
-  "headline": "หามา 7 เลือก 3 — ใช้ 3 ชิ้น เก็บ 2 ทิ้ง 2 · ทั้งสามชิ้นที่ใช้เป็นเครื่องวัดกับระเบียบวิธี ไม่ใช่กลยุทธ์หรือพารามิเตอร์",
-  "found": 7,
+  "headline": "หามา 6 เปิดอ่าน 5 · เข้าเกณฑ์ใช้ 3 ชิ้น: ประมาณ spread จากแท่งวัน · โครงพอร์ตหุ้นล้วน 39 ประเทศ · กลไกออมผูกจังหวะรายได้",
+  "found": 6,
   "items": [
     {
-      "t": "Gödker, Odean & Smeets (3 มี.ค. 2025) Disposed to Be Overconfident",
+      "t": "A Simple Estimation of Bid-Ask Spreads from Daily Close, High, and Low Prices (Abdi & Ranaldo, ฉบับ เม.ย. 2017)",
       "s": "ok",
-      "d": "ใช้ — เอา trade log มาเทียบได้สัปดาห์นี้ ไม่แตะพารามิเตอร์ · นักลงทุนดัตช์ 1,479 ราย (ตอบคำถามความจำ 415) 2013-2020 · จำไม้กำไรได้ 4.22 vs จริง 2.17 ต่าง 2.05 t=11.02 · ไม้ขาดทุนจำได้ 0.82 vs จริง 0.73 ต่าง 0.09 t=0.94 ไม่มีนัยสำคัญ · ไม้กำไรเกินขาดทุน 1 ไม้ → ความเชื่ออันดับ +0.36 (p<0.05) แต่ถ้าใช้ตัวเลขที่จำได้ +0.63 (p<0.001) · ผู้เขียนระบุเองว่าฝั่งสนามไม่พิสูจน์เหตุ-ผล · อ่านได้ ~40% ตัวเลขแล็บไม่อ้าง · https://bfi.uchicago.edu/wp-content/uploads/2025/02/Goedker.Disposed-to-be-Overconfident.pdf"
+      "d": "ใช้ — ประมาณ effective spread จาก high/low/close รายวันเท่านั้น corr 0.74 บน Daily TAQ 2003-2015 เทียบตัวอื่น 0.37-0.65 · ไม่ทดสอบ FX · https://www.alexandria.unisg.ch/server/api/core/bitstreams/dfb85399-5bcf-465c-8b63-9bfc97ad2ee0/content"
     },
     {
-      "t": "Hsu, Hsu & Kuan (20 ก.ค. 2009) Step-SPA — ทดสอบ technical analysis แบบหลายขั้นตอน",
+      "t": "Beyond the Status Quo: A Critical Assessment of Lifecycle Investment Advice (Anarkulova, Cederburg & O'Doherty, ฉบับ 6 ธ.ค. 2024)",
       "s": "ok",
-      "d": "ใช้ — ระเบียบวิธีล้วน ใช้กับงวดทดสอบของเราได้ทันที · จักรวาล 16,380 กฎ (MA 9,120 + filter 7,260) · ต้นทุน 0.05% ขาเดียว · bootstrap B=500 Q=0.9 · กำลังเพิ่มสูงสุด ~16% (81.4% vs 65.4% ที่ m=9,000) · ETF สหรัฐทั้งสามตัว 0 กฎรอด ขณะที่ดัชนีช่วงก่อนมี ETF รอด 269-917 กฎ · งานเองบอกว่าอนุรักษ์นิยมเกินเมื่อ m ใหญ่ · ข้อมูลจบปี 2005 ไม่ใช่ CFD · อ่านได้ ~55% Table 1-6 อ่านไม่ได้ จึงไม่อ้าง break-even · https://homepage.ntu.edu.tw/~ckuan/pdf/Step-SPA-20090720.pdf"
+      "d": "ใช้ — 39 ประเทศ 1890-2023 · 60/40 ต้องออม 19.3% และ TDF 16.1% เทียบกับ 10.0% ของพอร์ตหุ้นล้วน 33/67 · ความน่าจะเป็นเงินหมดใต้กฎ 4% = 16.9% / 19.7% / 7.0% · ฉบับ 2023 ให้คำตอบต่างออกไป · https://www.aeaweb.org/conference/2025/program/paper/EFddaa8b"
     },
     {
-      "t": "Bongaerts, Kang & van Dijk (FAJ 76(4) Q4 2020) Conditional Volatility Targeting",
+      "t": "Save More Tomorrow: Using Behavioral Economics to Increase Employee Saving (Thaler & Benartzi, ร่าง ส.ค. 2001 + ตารางคำให้การ 2004)",
       "s": "ok",
-      "d": "ใช้ — ที่หยิบมาใช้คือข้อห้ามระเบียบวิธี (เรียก ex-post rescale ของ Harvey et al. 2018 ว่า look-ahead bias) + ตัวเลขต้นทุนเทียบ spread Exness ไม่ใช่กฎปรับขนาดไม้ · vol targeting ธรรมดา 10 ตลาด 1982-2019 Sharpe Δ เฉลี่ย +0.04 แต่ MDD Δ +2.3% แย่ลง และ vol จริง/เป้า 1.18 = ยิงเกินเป้า · มีนัยสำคัญแค่สหรัฐ +0.16* ฮ่องกง +0.14* · ปัจจัย size/value/prof/inv แย่ลงทุกตัว · ต้นทุนที่ใช้ futures 3bp ปัจจัย 25bp momentum turnover 400% = 100bp · ไม่มี break-even ไม่มี t-stat · ระดับสถาบัน · อ่านได้ ~61% · https://repub.eur.nl/pub/130215/Bongaerts-Kang-van-Dijk-Conditional-volatility-targeting-2020-FAJ.pdf"
+      "d": "ใช้ — ผูกการเพิ่มเงินออมกับจังหวะรายได้ขึ้นและตั้ง default เป็นเพิ่มอัตโนมัติ: 3.5% ไป 13.6% ใน 40 เดือน ขณะที่กลุ่มรับคำแนะนำครั้งเดียวขึ้นไป 9.1% แล้วไหลลงเหลือ 8.8% · เนื้อหา JPE 2004 เปิดไม่ได้ · https://www.anderson.ucla.edu/faculty/shlomo.benartzi/savemore.htm"
     }
   ],
   "extra": [
-    "Romano & Wolf (ต.ค. 2003) Stepwise Multiple Testing as Formalized Data Snooping — https://econ-papers.upf.edu/papers/712.pdf — เก็บ: ต้นน้ำของ Step-SPA ที่เลือกไปแล้ว · อ่านได้แค่ 41% Section 5-9 กับตารางทั้งหมดอ่านไม่ได้ ตัวเลขจำลองและการประยุกต์ยืนยันไม่ได้เลย เหลือที่ยืนยันได้แค่คำแนะนำ bootstrap J ≥ 1,000 และสูตร Bonferroni/Holm · คุม FWE แบบ asymptotic เท่านั้น",
-    "Harvey, Hoyle, Korgaonkar, Rattray, Sargaison & Van Hemert (JPM Fall 2018, 45(1) 14-33) The Impact of Volatility Targeting — https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf — เก็บ: การเอาไปใช้คือเปลี่ยนกฎขนาดไม้ = พารามิเตอร์ ขัดกฎปิดการล่า edge ต้องรอหลัง 25 ธ.ค. (เหมือน Peters 11-25 · Ekren 11-22) และ Bongaerts ชี้ว่าผลไม่ยืนข้ามตลาด ใช้ต้นทุนแค่ 1bp · ที่ยืนยันได้: หุ้นสหรัฐ 1927-2017 Sharpe 0.40 → 0.48-0.51 · vol of vol 4.6% → 1.8% · ต้นทุน 0.066%/ปี · พันธบัตรสหรัฐ 1963-2017 Sharpe ลดลง · อ่านได้ ~62% ค่าในช่อง Exhibit อ่านไม่ได้",
-    "Hansen — A Test for Superior Predictive Ability — https://cdr.lib.unc.edu/downloads/zp38wf793 — ทิ้ง: เปิดไม่ได้เป็นครั้งที่สอง (ครั้งแรก 2026-11-29) รอบนี้ ROBOTS_UNREACHABLE ไม่มี HTTP status · ไม่ได้อ่านแม้แต่บรรทัดเดียว ไม่อ้างชื่อผู้เขียน ปี หรือตัวเลขใดๆ · เลิกตามทางนี้ (academia.edu ต้องล็อกอิน · repec เป็นหน้าบรรณานุกรม)",
-    "Bluethgen, Meyer, Jansen & Hackethal (เขียน 4 มี.ค. 2008) The Cost of Home Bias — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1102131 — ทิ้ง: เปิดได้แค่หน้าบทคัดย่อ ไม่ได้อ่านตัวเปเปอร์ · หน้านั้นไม่มีตัวเลขเลย (ไม่มีขนาดข้อมูล จำนวนบัญชี ช่วงเวลา หรือค่าที่เสียไป) บอกเชิงคุณภาพว่าเสียหายกับนักลงทุนเยอรมัน ผลกับสหรัฐ 'เล็ก' · ตัวเต็งรอบหน้าถ้า Delivery.cfm เปิดได้"
+    "Hansen, Lunde & Nason — The Model Confidence Set (Econometrica 79(2) มี.ค. 2011, 453-497) · เก็บ · ตัดเพราะหมวดระเบียบวิธีทดสอบอิ่มตัวแล้ว และตัวเลขเชิงประจักษ์อ่าน verbatim ไม่ถึง · https://reinhardhansen.github.io/papers/2011HansenLundeNason-MCS-Econometrica.pdf",
+    "Chekhlov, Uryasev & Zabarankin — Portfolio Optimization with Drawdown Constraints (13 ม.ค. 2003) · เก็บ · ตัดเพราะ optimize in-sample บนเส้นทางเดียว ไม่คิดต้นทุน ต้องมี LP solver · แต่นิยาม CDaR คำนวณเองได้ทันที · https://www.cis.upenn.edu/~mkearns/finread/drawdown.pdf",
+    "Politis & Romano — The Stationary Bootstrap · เก็บ · ยังไม่ได้เปิดอ่าน จึงไม่อ้างเนื้อหา ตัวเต็งรอบหน้า · https://gnosis.library.ucy.ac.cy/handle/7/57533"
   ],
-  "note": "ใช้ 3 ชิ้นเป็นผลจริง ไม่ได้ดันของอ่อน — ทั้งสามเป็นเครื่องวัด/ระเบียบวิธี ไม่ใช่กลยุทธ์ สัญญาณ หรือพารามิเตอร์ จึงไม่ขัดกฎปิดการล่า edge ถึง 25 ธ.ค. · ชิ้นที่เป็นข้อเสนอให้ปรับขนาดไม้ (Harvey et al. volatility targeting) โดนกดเป็นเก็บตามกฎ · เปิดไม่ได้ 2 ลิงก์ (UNC CDR ROBOTS_UNREACHABLE ครั้งที่สอง · SSRN ได้แค่บทคัดย่อ) · ทุกชิ้นที่เลือกอ่าน verbatim ได้ไม่เต็มไฟล์ (40-61%) ส่วนที่อ่านไม่ได้ระบุไว้ในโน้ตและไม่นำตัวเลขมาอ้าง · 3 ชิ้นที่ใช้ต้องย้ายเข้า 2BRAIN 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
+  "note": "WebFetch คืน verbatim ได้แค่ ~40k อักขระแรกของแต่ละ PDF ตัวเลขที่มาจากส่วนสรุปของโมเดลถูกกำกับ [ยังไม่ยืนยัน] ไว้ในโน้ตฉบับเต็ม ห้ามใช้ก่อนเปิดตารางจริง · ไม่มีชิ้นใดเป็นกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ ตามกฎปิดการล่า edge ถึง 25 ธ.ค. 2026"
 }
