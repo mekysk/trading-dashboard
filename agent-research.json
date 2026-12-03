@@ -1,30 +1,39 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-02T11:32:18+00:00",
+  "generated": "2026-12-03T11:36:08+00:00",
   "status": "ok",
-  "headline": "หามา 6 เปิดอ่าน 5 · เข้าเกณฑ์ใช้ 3 ชิ้น: ประมาณ spread จากแท่งวัน · โครงพอร์ตหุ้นล้วน 39 ประเทศ · กลไกออมผูกจังหวะรายได้",
-  "found": 6,
+  "headline": "หามา 12 เปิดอ่าน 6 · เข้าเกณฑ์ใช้ 3 ชิ้น: Kelly เมื่อ edge เป็นค่าประมาณ · ทำตามคำแนะนำ AI แค่ 37% · ต้นทุนการ rebalance เกิน 8 bps/ปี",
+  "found": 12,
   "items": [
     {
-      "t": "A Simple Estimation of Bid-Ask Spreads from Daily Close, High, and Low Prices (Abdi & Ranaldo, ฉบับ เม.ย. 2017)",
+      "t": "The Kelly Criterion with an Estimated Edge (Crane, 14 ก.ย. 2026, Rutgers)",
       "s": "ok",
-      "d": "ใช้ — ประมาณ effective spread จาก high/low/close รายวันเท่านั้น corr 0.74 บน Daily TAQ 2003-2015 เทียบตัวอื่น 0.37-0.65 · ไม่ทดสอบ FX · https://www.alexandria.unisg.ch/server/api/core/bitstreams/dfb85399-5bcf-465c-8b63-9bfc97ad2ee0/content"
+      "d": "ใช้ — เลือก stop loss E และโอกาสเลิกผิด π ก่อน แล้วขนาดไม้ตามมาจากสูตร ᾱ = 2/(1+θmin) · E=50% π=0.10 → 46% Kelly · π=0.02 → 30% Kelly · กันเผื่อ edge สูงเกินจริง → 15-23% Kelly · ความน่าจะเป็นพอร์ตหายครึ่ง = (1/2)^(2/α−1) คือ 1/2 ที่ full Kelly · 1/8 ที่ half · 1/128 ที่ quarter · working paper ไม่ระบุ peer review สมมติ Bernoulli i.i.d. อ่าน verbatim ~41% · https://researchers.one/articles/26.09.00001.pdf"
     },
     {
-      "t": "Beyond the Status Quo: A Critical Assessment of Lifecycle Investment Advice (Anarkulova, Cederburg & O'Doherty, ฉบับ 6 ธ.ค. 2024)",
+      "t": "Do People Follow AI Advice? Evidence from a Pension Portfolio Choice Experiment (Choi, Kim, Kovach, Lee, Shin & Tzavellas, 13 ส.ค. 2026)",
       "s": "ok",
-      "d": "ใช้ — 39 ประเทศ 1890-2023 · 60/40 ต้องออม 19.3% และ TDF 16.1% เทียบกับ 10.0% ของพอร์ตหุ้นล้วน 33/67 · ความน่าจะเป็นเงินหมดใต้กฎ 4% = 16.9% / 19.7% / 7.0% · ฉบับ 2023 ให้คำตอบต่างออกไป · https://www.aeaweb.org/conference/2025/program/paper/EFddaa8b"
+      "d": "ใช้ — ลูกจ้างเกาหลี 400 คนในกองทุน DC ทำตามคำแนะนำ AI ไปแค่ 37% ของระยะทาง (pass-through 0.368 CI [0.303, 0.433]) · 81% ขยับพอร์ต และ 95% ของคนที่ขยับไปทางที่แนะนำ แต่ไปแค่ครึ่งทาง (น้ำหนัก 0.51) · คนมั่นใจว่าพอร์ตตัวเองดีกว่าปิดช่องว่างแค่ 14% เทียบ 26% · pass-through ของ Sharpe −0.173 ไม่มีนัยสำคัญ = ทำตามแล้วผลปรับความเสี่ยงไม่ดีขึ้นแบบวัดได้ · ตัดสินใจครั้งเดียว สถานการณ์สมมติ ไม่มีกลุ่มควบคุม · https://arxiv.org/pdf/2608.11371"
     },
     {
-      "t": "Save More Tomorrow: Using Behavioral Economics to Increase Employee Saving (Thaler & Benartzi, ร่าง ส.ค. 2001 + ตารางคำให้การ 2004)",
+      "t": "The Unintended Consequences of Rebalancing (Harvey, Mazzoleni & Melone, NBER WP 33554, มี.ค. 2025 แก้ ม.ค. 2026)",
       "s": "ok",
-      "d": "ใช้ — ผูกการเพิ่มเงินออมกับจังหวะรายได้ขึ้นและตั้ง default เป็นเพิ่มอัตโนมัติ: 3.5% ไป 13.6% ใน 40 เดือน ขณะที่กลุ่มรับคำแนะนำครั้งเดียวขึ้นไป 9.1% แล้วไหลลงเหลือ 8.8% · เนื้อหา JPE 2004 เปิดไม่ได้ · https://www.anderson.ucla.edu/faculty/shlomo.benartzi/savemore.htm"
+      "d": "ใช้ — ต้นทุนการ rebalance เกิน 8 bps/ปีได้ รวมตลาด 1.6 หมื่นล้าน USD/ปี · หุ้นน้ำหนักเกินเป้า → ผลตอบแทนหุ้นลด 17 bps วันถัดไป แล้วกลับคืนเกือบหมดใน 2 สัปดาห์ · สัญญาณปฏิทินแรงสุด 4 วันสุดท้ายของเดือน · ยิ่งน้ำหนักพอร์ตเบ้ ยิ่งแรง (86/14 −0.85 เทียบ 50/50 −0.41) · Adj. R² แค่ 0.02-0.03 · พอร์ต long/short จากสัญญาณนี้ Sharpe เกิน 1 = ล่า edge ห้ามทดลองถึง 25 ธ.ค. · working paper อ่าน verbatim ~36% · https://www.nber.org/system/files/working_papers/w33554/w33554.pdf"
     }
   ],
   "extra": [
-    "Hansen, Lunde & Nason — The Model Confidence Set (Econometrica 79(2) มี.ค. 2011, 453-497) · เก็บ · ตัดเพราะหมวดระเบียบวิธีทดสอบอิ่มตัวแล้ว และตัวเลขเชิงประจักษ์อ่าน verbatim ไม่ถึง · https://reinhardhansen.github.io/papers/2011HansenLundeNason-MCS-Econometrica.pdf",
-    "Chekhlov, Uryasev & Zabarankin — Portfolio Optimization with Drawdown Constraints (13 ม.ค. 2003) · เก็บ · ตัดเพราะ optimize in-sample บนเส้นทางเดียว ไม่คิดต้นทุน ต้องมี LP solver · แต่นิยาม CDaR คำนวณเองได้ทันที · https://www.cis.upenn.edu/~mkearns/finread/drawdown.pdf",
-    "Politis & Romano — The Stationary Bootstrap · เก็บ · ยังไม่ได้เปิดอ่าน จึงไม่อ้างเนื้อหา ตัวเต็งรอบหน้า · https://gnosis.library.ucy.ac.cy/handle/7/57533"
+    "NBIM Discussion Note #3-2012 — Empirical Analysis of Rebalancing Strategies · ใช้ แต่ตัดเพราะซ้ำหัวข้อ rebalancing กับ WP 33554 และเก่ากว่า 14 ปี · เก็บตาราง turnover ไว้ใช้คู่กัน: รายเดือน 26.5%/ปี · รายไตรมาส 16.4% · รายปี 9.6% · threshold 3% 9.5% · 5% 7.3% · 6% 5.5% · IR หลังหัก 100bps 0.03 / 0.10 / 0.18 / 0.18 / 0.21 / 0.23 · อ่าน verbatim ~64% · https://www.nbim.no/globalassets/documents/dicussion-paper/2012/discussionnote_3-12-final.pdf",
+    "Hou, Xue & Zhang — Replicating Anomalies (RFS 33(5) 2020) · เก็บ · ตัดเพราะเปลี่ยนสิ่งที่ทำอยู่สัปดาห์นี้ไม่ได้ การล่า edge ปิดถึง 25 ธ.ค. จึงไม่มีการทดสอบให้เอาเกณฑ์ t ไปใช้ และเป็นหุ้นรายตัวสหรัฐ ไม่ใช่ FX/CFD · 65% ของ 452 ชิ้นสอบตกที่ |t|≥1.96 และ 82% ที่ |t|≥2.78 · ถ้าใช้ BHY ตรงๆ เกณฑ์เป็น 3.47 (5%) และ 4.27 (1%) · ตัวเต็งรอบเปิดการทดสอบหลัง 25 ธ.ค. · อ่าน verbatim ~19% · https://global-q.org/uploads/1/2/2/6/122679606/houxuezhang2020rfs.pdf",
+    "Murray & Sammon — Measuring Longer-Horizon Leveraged ETF Performance (28 ต.ค. 2026, HBS) · เก็บ · ตัดเพราะตาราง drawdown ตามระดับ leverage อยู่ในส่วนที่อ่าน verbatim ไม่ถึง และเป็น LETF ที่เราไม่ได้ถือ · drag สเกลตาม L(L−1) · กองทุน 2x ที่ต้นทุนรวม 5.5%/ปี เหลือ 57.7% ของความมั่งคั่งปลายทางใน 10 ปี · อ่าน verbatim ~37% · https://arxiv.org/pdf/2610.39097",
+    "Bailey, Borwein, López de Prado & Zhu — The Probability of Backtest Overfitting · ตัด: ซ้ำ สารบัญมีงานเดียวกันอยู่สองลิงก์แล้ว · https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+    "Anand, Samadi & Sokobin — Retail Limit Orders (Review of Finance) · ตัด: ซ้ำ สารบัญมีอยู่สองลิงก์แล้ว · https://academic.oup.com/rof/advance-article-pdf/doi/10.1093/rof/rfaf049/64541530/rfaf049.pdf",
+    "Vanguard — Rational rebalancing: An analytical approach to multiasset portfolio rebalancing · ตัด: ซ้ำหัวข้อ rebalancing อิ่มตัวรอบนี้แล้ว 2 ชิ้น และสารบัญมีงาน Vanguard เรื่องนี้อยู่แล้ว 3 ชิ้น · https://www.vanguardmexico.com/content/dam/intl/americas/documents/latam/en/2022/10/mx-sa-2558523-rational-rebalancing-an-analytical-approach.pdf",
+    "On Frequency-Based Optimal Portfolio with Transaction Costs (arXiv 2301.02754) · ตัด: ยังไม่ได้เปิดอ่าน จึงไม่อ้างเนื้อหา ตัวเต็งรอบหน้าหมวดต้นทุนและการส่งคำสั่ง · https://arxiv.org/pdf/2301.02754",
+    "Caplign Know-How เล่ม 1 (มิ.ย. 2026) — The Investor Gap · ทิ้ง: หัวกระดาษระบุเองว่า Marketing Information",
+    "Russell Investments — Your value is in the numbers (Value of an Advisor ฉบับ 13) · ทิ้ง: เอกสารขายบริการที่ปรึกษา ผู้ขายวัดมูลค่าของตัวเอง",
+    "หน้าต้นทุน CFD ฝั่งโบรกและเว็บรวมโบรก (thinkinsights, lunaro, cfd.guide, northstonecapital, thebrokerexplorer, forex.com, mql5) · ทิ้ง: ไม่บอกวิธีวัด และเป็นเนื้อหาขายของ สารบัญมีงานวัด swap/financing ที่ตรวจสอบได้แล้ว (CME 3 ชิ้น, FCA, spread จริง Exness)",
+    "เครื่องคิดเลขค่าธรรมเนียมและบล็อก SEO (feecalculation, 8figures, thefinsense, pomegra, financemasters, bankquality) · ทิ้ง: ไม่ใช่งานต้นฉบับ ไม่บอกวิธีวัด",
+    "ข่าว BusinessToday 80% of mutual funds show 25%+ wealth loss in 10 years due to commissions · ทิ้ง: ข่าวรายงานต่อ ไม่ใช่งานต้นฉบับ และไม่ลิงก์ไปรายงานตัวจริง"
   ],
-  "note": "WebFetch คืน verbatim ได้แค่ ~40k อักขระแรกของแต่ละ PDF ตัวเลขที่มาจากส่วนสรุปของโมเดลถูกกำกับ [ยังไม่ยืนยัน] ไว้ในโน้ตฉบับเต็ม ห้ามใช้ก่อนเปิดตารางจริง · ไม่มีชิ้นใดเป็นกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ ตามกฎปิดการล่า edge ถึง 25 ธ.ค. 2026"
+  "note": "WebFetch คืน verbatim ได้แค่ ~40k อักขระแรกของแต่ละ PDF ตัวเลขที่มาจากส่วนสรุปของโมเดลถูกกำกับ [ยังไม่ยืนยัน] ไว้ในโน้ตฉบับเต็ม ห้ามใช้ก่อนเปิดตารางจริง และหลายชิ้นส่วนสรุปขัดกับตัวบท verbatim เอง · ไม่มีชิ้นใดเป็นกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ ตามกฎปิดการล่า edge ถึง 25 ธ.ค. 2026 · ส่วนพอร์ต long/short ใน WP 33554 ที่ให้ Sharpe เกิน 1 ถูกกำกับว่าอยู่นอกขอบเขตและห้ามนำไปทดลอง"
 }
