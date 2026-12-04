@@ -1,44 +1,52 @@
 {
-  "date": "2026-12-02",
-  "body": "ตลาดหุ้นสหรัฐฯ ปิดการซื้อขายผสมผสานในคืนที่ผ่านมา โดย S&P 500 ปิดที่ 7,712.57 จุด เพิ่มขึ้น 0.28% ดัชนี Nasdaq ปิดที่ 26,424.82 จุด ลดลง 0.02% และ Dow Jones ปิดที่ 52,495.88 จุด เพิ่มขึ้น 1.02% ส่วนดัชนีความผันผวน VIX ปิดที่ 17.3 ลดลง 0.06% ด้านหุ้นรายตัวที่เคลื่อนไหวรุนแรงได้แก่ หุ้น Salesforce ร่วงลง 10% ในการซื้อขายหลังตลาดปิด เนื่องจากคาดการณ์ผลประกอบการไตรมาสสี่ต่ำกว่าที่นักวิเคราะห์ประเมิน แม้ผลกำไรต่อหุ้นปรับฐานจะอยู่ที่ 4.14 ดอลลาร์ สูงกว่าที่คาดไว้ที่ 3.44 ดอลลาร์ก็ตาม ในทางตรงกันข้าม หุ้น Snowflake พุ่งขึ้น 10% ในการซื้อขายหลังตลาดปิด หลังรายงานรายได้ไตรมาสสามเติบโต 43% จากปีก่อนหน้า และมีการยกระดับคาดการณ์ผลประกอบการทั้งปี\n\nปัจจัยขับเคลื่อนตลาดในรอบนี้มาจากฝั่งผลประกอบการบริษัทเทคโนโลยีรายใหญ่และการตรวจสอบภาครัฐ โดยเซนเซอร์เอลิซาเบธ วอร์เรน และรอน ไวเดน ได้ทำจดหมายสอบถามซีอีโอ เจนเซน หวง ว่าบริษัท Nvidia ได้เปลี่ยนแปลงวิธีการทางบัญชีเพื่อปกปิดยอดขายที่เชื่อมโยงกับการลักลอบส่งออกชิปไปยังประเทศจีนหรือไม่ ขณะเดียวกัน ข้อมูลเศรษฐกิจสหรัฐฯ รายงานว่าภาคเอกชนมีการจ้างงานเพิ่มขึ้น 76,000 ตำแหน่งในเดือนพฤศจิกายน สูงกว่าตัวเลขที่ปรับลดแล้วของเดือนตุลาคมที่ 67,000 ตำแหน่ง และสูงกว่าตัวเลขคาดการณ์ของดาวโจนส์ที่ 75,000 ตำแหน่งเล็กน้อย ส่วนอัตราเงินเฟ้อของยูโรโซนในเดือนพฤศจิกายนชะลอตัวลงมาอยู่ที่ 3.7% จากระดับ 4% ในเดือนตุลาคม ต่ำกว่าที่ตลาดคาดการณ์ไว้ที่ 3.9% แต่ตลาดยังคงประเมินโอกาสสูงถึง 96% ที่ธนาคารกลางยุโรปจะปรับขึ้นอัตราดอกเบี้ยในเดือนธันวาคมนี้\n\nตลาดสินค้าโภคภัณฑ์และสินทรัพย์ดิจิทัลมีทิศทางเคลื่อนไหวแตกต่างกัน โดยราคาทองคำปิดที่ 4,159.4 ดอลลาร์ต่อออนซ์ เพิ่มขึ้น 0.41% ราคาน้ำมันดิบ WTI ปิดที่ 98.52 ดอลลาร์ต่อบาร์เรล ลดลง 3.21% และราคา Bitcoin ปิดที่ 83,477.86 ดอลลาร์ เพิ่มขึ้น 0.65% \n\nกำหนดการสำคัญในระยะ 24 ชั่วโมงข้างหน้าคือ การที่เจนเซน หวง ซีอีโอของ Nvidia มีกำหนดการขึ้นให้ปากคำต่อคณะกรรมาธิการการธนาคารของวุฒิสภาสหรัฐฯ ในวันพฤหัสบดีนี้ รวมถึงทำเนียบขาวมีกำหนดการลงนามในร่างกฎหมายอนุญาตด้านพลังงานในวันเดียวกัน นอกจากนี้ กระทรวงแรงงานสหรัฐฯ มีกำหนดการประกาศตัวเลขการจ้างงานนอกภาคเกษตรกรรมในวันศุกร์ โดยตลาดคาดการณ์การจ้างงานเพิ่มขึ้น 86,000 ตำแหน่ง และคาดว่าอัตราการว่างงานจะทรงตัวอยู่ที่ 4.1%\n\nมุมมอง: ความขัดแย้งระหว่างผลประกอบการของหุ้นเทคโนโลยีรายตัวที่สะท้อนการเติบโตเฉพาะกลุ่ม กับแรงกดดันด้านการตรวจสอบภาครัฐต่อประเด็นห่วงโซ่อุปทานชิป กำลังสร้างความผันผวนในกรอบจำกัด ขณะที่ตัวเลขการจ้างงานภาคเอกชนที่ออกมาใกล้เคียงคาดการณ์และเงินเฟ้อยูโรโซนที่ชะลอตัวลง ส่งผลให้ตลาดรอดูท่าทีของตัวเลขการจ้างงานนอกภาคเกษตรกรรมในวันศุกร์เพื่อประเมินทิศทางอัตราดอกเบี้ยขั้นต่อไปโดยยังไม่มีทิศทางแนวโน้มที่ชัดเจนนำตลาดในขณะนี้",
+  "date": "2026-12-04",
+  "body": "ตลาดหุ้นสหรัฐฯ ปิดทำการผสมผสานในรอบการซื้อขายล่าสุด โดยดัชนี S&P 500 ปิดที่ 7,712.57 จุด เพิ่มขึ้น 0.28% ดัชนี Nasdaq ปิดที่ 26,424.82 จุด ลดลง 0.02% และดัชนี Dow Jones ปิดที่ 52,495.88 จุด เพิ่มขึ้น 1.02% ด้านความเคลื่อนไหวของหุ้นรายตัวที่โดดเด่นคือหุ้น Anthropic ปิดตลาดปรับตัวเพิ่มขึ้น 8% มาอยู่ที่ระดับ 121.04 ดอลลาร์ ซึ่งสูงกว่าราคาเปิดตัวครั้งแรกที่ระดับ 111.50 ดอลลาร์ จากการเข้าซื้อขายบนตลาด Nasdaq เมื่อเดือนพฤศจิกายนที่ผ่านมา ขณะที่ดัชนีความผันผวน VIX ปิดที่ 17.3 จุด ลดลง 0.06%\n\nปัจจัยขับเคลื่อนตลาดในรอบนี้เกี่ยวข้องกับความกังวลด้านความปลอดภัยของระบบเข้ารหัสหลังจากบริษัทเทคโนโลยีรายใหญ่ เช่น Microsoft, Anthropic และ Cloudflare ร่วมกันออกแถลงการณ์เตือนให้องค์กรต่างๆ ย้ายไปสู่มาตรฐานการเข้ารหัสแบบหลังควอนตัม เพื่อป้องกันความเสี่ยงจากคอมพิวเตอร์ควอนตัมในอนาคต ส่งผลให้เกิดการโยกย้ายเงินลงทุนจากสินทรัพย์ดิจิทัลไปยังสินทรัพย์ปลอดภัย นอกจากนี้ ประธานาธิบดีโดนัลด์ ทรัมป์ ได้ลงนามรับรองกฎหมายปฏิรูปการออกใบอนุญาต Bipartisan American Affordability and Jobs Act เพื่อเร่งรัดโครงการด้านพลังงานและลดขั้นตอนการอนุมัติของรัฐบาลกลาง ในส่วนของข้อมูลแรงงาน บริษัท ADP รายงานตัวเลขการจ้างงานภาคเอกชนเดือนพฤศจิกายนเพิ่มขึ้น 76,000 ตำแหน่ง สูงกว่าตัวเลขที่ปรับลดของเดือนตุลาคมที่ระดับ 67,000 ตำแหน่งเล็กน้อย\n\nตลาดสินค้าโภคภัณฑ์และสินทรัพย์ดิจิทัลมีความเคลื่อนไหวที่แตกต่างกันอย่างชัดเจน โดยราคาทองคำปิดที่ 4,159.4 ดอลลาร์ต่อออนซ์ เพิ่มขึ้น 0.41% ได้รับแรงหนุนจากการไหลเข้าของเงินทุนในฐานะสินทรัพย์ปลอดภัย ท่ามกลางแรงเทขายในตลาดคริปโทเคอร์เรนซี ราคาน้ำมันดิบ WTI ปิดที่ 98.52 ดอลลาร์ต่อบาร์เรล ลดลง 3.21% และ Bitcoin ปิดที่ 83,477.86 ดอลลาร์ เพิ่มขึ้น 0.65% หลังจากเผชิญแรงเทขายรุนแรงในตลาดก่อนหน้าจากความกังวลเรื่องการเข้ารหัสข้อมูล\n\nปฏิทินเศรษฐกิจที่สำคัญในระยะ 24 ชั่วโมงข้างหน้า กระทรวงแรงงานสหรัฐฯ มีกำหนดการเผยแพร่รายงานการจ้างงานนอกภาคเกษตรประจำเดือนพฤศจิกายน โดยตัวเลขคาดการณ์จากดอลลาร์โจนส์ระบุว่าการจ้างงานจะเพิ่มขึ้น 86,000 ตำแหน่ง ชะลอตัวลงจากการเพิ่มขึ้น 165,000 ตำแหน่งในเดือนตุลาคม และคาดว่าอัตราการว่างงานจะทรงตัวอยู่ที่ระดับ 4.1% ซึ่งสำนักสถิติแรงงานมีกำหนดประกาศตัวเลขดังกล่าวอย่างเป็นทางการ\n\nมุมมอง: ความขัดแย้งระหว่างการเติบโตของเทคโนโลยีปัญญาประดิษฐ์และความกังวลด้านความปลอดภัยเชิงควอนตัมกำลังสร้างแรงกระเพื่อมให้เกิดการหมุนเวียนเม็ดเงินลงทุนข้ามสินทรัพย์อย่างรวดเร็ว โดยเฉพาะการโยกย้ายสภาพคล่องระหว่างคริปโทเคอร์เรนซีและทองคำ ขณะที่ตัวเลขการจ้างงานนอกภาคเกษตรที่จะประกาศในรอบถัดไปจะเป็นตัวแปรสำคัญในการกำหนดทิศทางอัตราดอกเบี้ยและนโยบายการเงินของธนาคารกลางสหรัฐฯ ในการประชุมที่กำลังจะมาถึง",
   "sources": [
     {
-      "name": "Salesforce stock sinks 10% on weak earnings and revenue forecast",
-      "url": "https://www.cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html"
+      "name": "Gold jumps almost 3% as bitcoin slides on latest encryption panic",
+      "url": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html"
     },
     {
-      "name": "Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
-      "url": "https://www.cnbc.com/2026/12/02/australia-gdp-q3-growth-economy-.html"
+      "name": "Regulator wants to rein in prediction markets' incentive programs, marketing practices",
+      "url": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html"
     },
     {
-      "name": "Snowflake pops 10% on Q3 revenue beat, strong forecast",
-      "url": "https://www.cnbc.com/2026/12/02/snowflake-snow-q3-earnings-report-2027.html"
+      "name": "Anthropic rises 8%, closing above $111.50 debut price",
+      "url": "https://www.cnbc.com/2026/12/03/anthropic-rises-8percent-closing-above-111point50-debut-price-.html"
     },
     {
-      "name": "Warren, Wyden question whether Nvidia changed accounting practices to hide suspect chip sales",
-      "url": "https://www.cnbc.com/2026/12/02/warren-wyden-nvidia-accounting-china-chip-smuggling.html"
+      "name": "Bitcoin vs. AI: Inside the high-stakes competition for capital",
+      "url": "https://www.cnbc.com/2026/12/03/bitcoin-vs-ai-inside-the-high-stakes-competition-for-capital.html"
     },
     {
-      "name": "Gen Z is more likely to bet on sports than invest, poll finds",
-      "url": "https://www.cnbc.com/2026/12/01/gen-z-sports-betting-investing.html"
+      "name": "Trump says he received phone call from Warsh ahead of Fed meeting",
+      "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html"
     },
     {
-      "name": "Euro zone inflation eases from three-year high — but rate hike still looms",
-      "url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html"
+      "name": "Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms",
+      "url": "https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html"
+    },
+    {
+      "name": "Major crypto political donors lend Trump Media $450 million to help repay debt",
+      "url": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html"
+    },
+    {
+      "name": "The big November jobs report will be released Friday. Here's what to expect",
+      "url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html"
     },
     {
       "name": "Private companies added 76,000 jobs in November, close to expectations",
       "url": "https://www.cnbc.com/2026/12/02/private-companies-added-76000-jobs-in-november-close-to-expectations.html"
     },
     {
-      "name": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
-      "url": "https://www.cnbc.com/2026/12/01/trump-immigration-gdp-population-growth.html"
+      "name": "Trump signs permit reform law to speed energy projects, streamline environmental reviews",
+      "url": "https://www.cnbc.com/2026/12/03/trump-energy-permitting-bill.html"
     }
   ],
   "meta": {
-    "writtenBy": "github-actions/gemini-3.5-flash-lite",
+    "writtenBy": "github-actions/gemini-flash-lite-latest",
     "grounded": false,
-    "articlesRead": 8,
+    "articlesRead": 10,
     "headlines": 70
   }
 }
