@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T20:00:00+07:00",
+  "generated": "2026-12-06T18:49:11+07:00",
   "earnings": [
     {
       "sym": "NVDA",
@@ -28,11 +28,11 @@
       "period": "Q3 FY27",
       "date": "2026-12-02",
       "when": "amc",
-      "eps": null,
-      "epsEst": 3.43,
-      "rev": null,
+      "eps": 4.14,
+      "epsEst": 3.45,
+      "rev": 11630,
       "revEst": 11460,
-      "src": "https://sg.finance.yahoo.com/news/salesforce-crm-surpasses-market-returns-214502634.html"
+      "src": "https://stockanalysis.com/news/crm-q3-fy2027-earnings-weak-forecast/"
     },
     {
       "sym": "AVGO",
@@ -40,10 +40,10 @@
       "date": "2026-12-09",
       "when": "amc",
       "eps": null,
-      "epsEst": 3.45,
+      "epsEst": 3.82,
       "rev": null,
-      "revEst": 34900,
-      "src": "https://therighttrader.com/earnings-calendar/avgo"
+      "revEst": 34860,
+      "src": "https://finviz.com/news/428866/broadcom-must-prove-its-217-billion-ai-quarter-as-margins-thin-and-sentiment-sours"
     },
     {
       "sym": "COST",
@@ -51,27 +51,13 @@
       "date": "2026-12-10",
       "when": "amc",
       "eps": null,
-      "epsEst": 4.89,
+      "epsEst": 4.91,
       "rev": null,
-      "revEst": 74440,
-      "src": "https://www.earningswhispers.com/stocks/COST"
+      "revEst": 74350,
+      "src": "https://news.ifyouspent.com/en/news/costco-earnings-what-to-watch-december-2026"
     }
   ],
   "events": [
-    {
-      "date": "2026-11-10",
-      "cat": "macro",
-      "title": "เงินเฟ้อสหรัฐฯ CPI เดือน ต.ค.",
-      "impact": "high",
-      "src": "https://nowflation.com/cpi-release-dates"
-    },
-    {
-      "date": "2026-11-11",
-      "cat": "crypto",
-      "title": "ก.ล.ต.สหรัฐฯ ตัดสินกฎออปชัน ETF คริปโตของ Nasdaq ISE",
-      "impact": "med",
-      "src": "https://cryptovot.com/sec-crypto-etf-options-rule-delayed-to-november-11"
-    },
     {
       "date": "2026-11-15",
       "cat": "crypto",
@@ -189,6 +175,20 @@
       "cat": "macro",
       "title": "ตัวเลขจ้างงานนอกภาคเกษตรสหรัฐฯ (NFP) เดือน ธ.ค.",
       "impact": "high",
+      "src": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "date": "2027-01-13",
+      "cat": "macro",
+      "title": "เงินเฟ้อสหรัฐฯ CPI เดือน ธ.ค.",
+      "impact": "high",
+      "src": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "date": "2027-01-14",
+      "cat": "macro",
+      "title": "ดัชนีราคาผู้ผลิตสหรัฐฯ (PPI) เดือน ธ.ค.",
+      "impact": "med",
       "src": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
     }
   ]
