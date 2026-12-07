@@ -1,52 +1,44 @@
 {
-  "date": "2026-12-04",
-  "body": "ตลาดหุ้นสหรัฐฯ ปิดทำการผสมผสานในรอบการซื้อขายล่าสุด โดยดัชนี S&P 500 ปิดที่ 7,712.57 จุด เพิ่มขึ้น 0.28% ดัชนี Nasdaq ปิดที่ 26,424.82 จุด ลดลง 0.02% และดัชนี Dow Jones ปิดที่ 52,495.88 จุด เพิ่มขึ้น 1.02% ด้านความเคลื่อนไหวของหุ้นรายตัวที่โดดเด่นคือหุ้น Anthropic ปิดตลาดปรับตัวเพิ่มขึ้น 8% มาอยู่ที่ระดับ 121.04 ดอลลาร์ ซึ่งสูงกว่าราคาเปิดตัวครั้งแรกที่ระดับ 111.50 ดอลลาร์ จากการเข้าซื้อขายบนตลาด Nasdaq เมื่อเดือนพฤศจิกายนที่ผ่านมา ขณะที่ดัชนีความผันผวน VIX ปิดที่ 17.3 จุด ลดลง 0.06%\n\nปัจจัยขับเคลื่อนตลาดในรอบนี้เกี่ยวข้องกับความกังวลด้านความปลอดภัยของระบบเข้ารหัสหลังจากบริษัทเทคโนโลยีรายใหญ่ เช่น Microsoft, Anthropic และ Cloudflare ร่วมกันออกแถลงการณ์เตือนให้องค์กรต่างๆ ย้ายไปสู่มาตรฐานการเข้ารหัสแบบหลังควอนตัม เพื่อป้องกันความเสี่ยงจากคอมพิวเตอร์ควอนตัมในอนาคต ส่งผลให้เกิดการโยกย้ายเงินลงทุนจากสินทรัพย์ดิจิทัลไปยังสินทรัพย์ปลอดภัย นอกจากนี้ ประธานาธิบดีโดนัลด์ ทรัมป์ ได้ลงนามรับรองกฎหมายปฏิรูปการออกใบอนุญาต Bipartisan American Affordability and Jobs Act เพื่อเร่งรัดโครงการด้านพลังงานและลดขั้นตอนการอนุมัติของรัฐบาลกลาง ในส่วนของข้อมูลแรงงาน บริษัท ADP รายงานตัวเลขการจ้างงานภาคเอกชนเดือนพฤศจิกายนเพิ่มขึ้น 76,000 ตำแหน่ง สูงกว่าตัวเลขที่ปรับลดของเดือนตุลาคมที่ระดับ 67,000 ตำแหน่งเล็กน้อย\n\nตลาดสินค้าโภคภัณฑ์และสินทรัพย์ดิจิทัลมีความเคลื่อนไหวที่แตกต่างกันอย่างชัดเจน โดยราคาทองคำปิดที่ 4,159.4 ดอลลาร์ต่อออนซ์ เพิ่มขึ้น 0.41% ได้รับแรงหนุนจากการไหลเข้าของเงินทุนในฐานะสินทรัพย์ปลอดภัย ท่ามกลางแรงเทขายในตลาดคริปโทเคอร์เรนซี ราคาน้ำมันดิบ WTI ปิดที่ 98.52 ดอลลาร์ต่อบาร์เรล ลดลง 3.21% และ Bitcoin ปิดที่ 83,477.86 ดอลลาร์ เพิ่มขึ้น 0.65% หลังจากเผชิญแรงเทขายรุนแรงในตลาดก่อนหน้าจากความกังวลเรื่องการเข้ารหัสข้อมูล\n\nปฏิทินเศรษฐกิจที่สำคัญในระยะ 24 ชั่วโมงข้างหน้า กระทรวงแรงงานสหรัฐฯ มีกำหนดการเผยแพร่รายงานการจ้างงานนอกภาคเกษตรประจำเดือนพฤศจิกายน โดยตัวเลขคาดการณ์จากดอลลาร์โจนส์ระบุว่าการจ้างงานจะเพิ่มขึ้น 86,000 ตำแหน่ง ชะลอตัวลงจากการเพิ่มขึ้น 165,000 ตำแหน่งในเดือนตุลาคม และคาดว่าอัตราการว่างงานจะทรงตัวอยู่ที่ระดับ 4.1% ซึ่งสำนักสถิติแรงงานมีกำหนดประกาศตัวเลขดังกล่าวอย่างเป็นทางการ\n\nมุมมอง: ความขัดแย้งระหว่างการเติบโตของเทคโนโลยีปัญญาประดิษฐ์และความกังวลด้านความปลอดภัยเชิงควอนตัมกำลังสร้างแรงกระเพื่อมให้เกิดการหมุนเวียนเม็ดเงินลงทุนข้ามสินทรัพย์อย่างรวดเร็ว โดยเฉพาะการโยกย้ายสภาพคล่องระหว่างคริปโทเคอร์เรนซีและทองคำ ขณะที่ตัวเลขการจ้างงานนอกภาคเกษตรที่จะประกาศในรอบถัดไปจะเป็นตัวแปรสำคัญในการกำหนดทิศทางอัตราดอกเบี้ยและนโยบายการเงินของธนาคารกลางสหรัฐฯ ในการประชุมที่กำลังจะมาถึง",
+  "date": "2026-12-07",
+  "body": "ตลาดหุ้นสหรัฐฯ ปิดทำการซื้อขายโดยดัชนี S&P 500 ปิดที่ 7,712.57 จุด เพิ่มขึ้น 0.28% ดัชนี Nasdaq ปิดที่ 26,424.82 จุด ลดลง 0.02% และดัชนี Dow Jones ปิดที่ 52,495.88 จุด เพิ่มขึ้น 1.02% ขณะที่ดัชนีความผันผวน VIX ปิดที่ 17.3 ลดลง 0.06% ด้านความเคลื่อนไหวในโครงสร้างตลาดทุน ตลาดหลักทรัพย์แนสแด็กและนิวยอร์กอาร์คาเริ่มเปิดให้บริการซื้อขายแบบ 23/5 โดยเพิ่มช่วงเวลาซื้อขายภาคดึกตั้งแต่ 21.00 น. ถึง 04.00 น. ตามเวลาตะวันออก เพื่อตอบสนองความต้องการของผู้ลงทุนทั่วโลก\n\nพัฒนาการสำคัญในภาคธุรกิจและเทคโนโลยีระบุว่า อีลอน มัสก์ เผยว่าหุ้นสเปซเอ็กซ์ล็อตแรกอาจถูกจัดสรรเข้าบัญชีทรัมป์แอคเคาท์ภายในหนึ่งสัปดาห์นี้ ขณะที่หุ้นสเปซเอ็กซ์จำนวนสูงสุด 797.6 ล้านหุ้นอาจครบกำหนดปลดล็อคการซื้อขายตามช่วงเวลาไอพีโอ 180 วัน ในวันอักษรประกาศของสำนักงานคณะกรรมการกำกับหลักทรัพย์และตลาดหลักทรัพย์ ส่วนความเคลื่อนไหวทางการเมืองและนโยบายมีการเปิดเผยจากนิวยอร์กไทม์สว่า รัฐบาลสหรัฐฯ นำเงิน 300 ล้านดอลลาร์จากคดีปรับเรื่องความเป็นส่วนตัวของติ๊กต็อกไปใช้ในโครงการก่อสร้างที่วอชิงตัน ดี.ซี. ผ่านบัญชีบริจาคของกรมอุทยานแห่งชาติ\n\nตลาดสินค้าโภคภัณฑ์และสินทรัพย์ดิจิทัลบันทึกระดับราคาปิด ณ วันที่ 2026-10-21 โดยราคาทองคำปิดที่ 4,159.4 ดอลลาร์ต่อออนซ์ เพิ่มขึ้น 0.41% ราคาน้ำมันดิบดับเบิลยูทีไอปิดที่ 98.52 ดอลลาร์ต่อบาร์เรล ลดลง 3.21% และบิตคอยน์ปิดที่ 83,477.86 ดอลลาร์ เพิ่มขึ้น 0.65% หลังจากที่ราคาบิตคอยน์ร่วงลงไปแตะระดับต่ำสุดในรอบเกือบสามปีที่ประมาณ 40,900 ดอลลาร์ในช่วงสุดสัปดาห์ก่อนหน้า จากแรงขายตื่นตระหนกต่อข่าวช่องโหว่ด้านการเข้ารหัสลับ ก่อนจะฟื้นตัวกลับขึ้นมาซื้อขายเหนือระดับ 48,000 ดอลลาร์ในเวลาต่อมา\n\nกำหนดการและเหตุการณ์สำคัญที่กำลังจะมีขึ้นในสัปดาห์นี้ ได้แก่ การประชุมประจำเดือนของอินเวสติงคลับในวันพฤหัสบดีเวลา 12.00 น. ตามเวลาตะวันออก ซึ่งจะมีการกล่าวถึงประเด็นของบริษัทเอ็นวิเดียและเจนเซ่น หวง หลังจากผ่านพ้นการให้การต่อสภาผู้แทนราษฎร รวมถึงการติดตามทิศทางอัตราดอกเบี้ยและนโยบายจากธนาคารกลางต่าง ๆ ในสัปดาห์ที่มีการประชุมธนาคารกลางญี่ปุ่นและท่าทีของธนาคารกลางยุโรป\n\nมุมมอง: การขยายเวลาซื้อขายของตลาดหุ้นสหรัฐฯ เป็น 23 ชั่วโมงต่อวันสะท้อนถึงแรงกดดันจากตลาดคริปโทเคอร์เรนซีที่ซื้อขายตลอด 24 ชั่วโมง ซึ่งอาจช่วยเพิ่มสภาพคล่องจากนักลงทุนเอเชีย แต่อาจแลกมาด้วยความผันผวนที่สูงขึ้นและการกระจายตัวของสภาพคล่องในยามวิกาล ขณะที่ตลาดคริปโทฯ เผชิญความท้าทายรอบใหม่จากมาตรฐานความปลอดภัยยุคหลังควอนตัม ซึ่งยังคงเป็นปัจจัยกดดันเพดานราคาในระยะกลาง แม้จะมีแรงซื้อคืนทางเทคนิคเกิดขึ้นหลังจากภาวะขายมากเกินไปในสัปดาห์ก่อนหน้าก็ตาม",
   "sources": [
     {
-      "name": "Gold jumps almost 3% as bitcoin slides on latest encryption panic",
-      "url": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html"
+      "name": "U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market",
+      "url": "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html"
     },
     {
-      "name": "Regulator wants to rein in prediction markets' incentive programs, marketing practices",
-      "url": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html"
+      "name": "Wall Street is no longer going to sleep. What does that mean for global investors?",
+      "url": "https://www.cnbc.com/2026/12/07/nasdaq-nyse-arca-23-5-trading-impact.html"
     },
     {
-      "name": "Anthropic rises 8%, closing above $111.50 debut price",
-      "url": "https://www.cnbc.com/2026/12/03/anthropic-rises-8percent-closing-above-111point50-debut-price-.html"
+      "name": "Bitcoin rebounds past $48,000 as AI labs calm encryption panic, but choppy trading ahead",
+      "url": "https://www.cnbc.com/2026/12/07/bitcoin-rebounds-ai-encryption.html"
     },
     {
-      "name": "Bitcoin vs. AI: Inside the high-stakes competition for capital",
-      "url": "https://www.cnbc.com/2026/12/03/bitcoin-vs-ai-inside-the-high-stakes-competition-for-capital.html"
+      "name": "Musk says SpaceX shares could reach Trump Accounts within a week",
+      "url": "https://www.cnbc.com/2026/12/07/spacex-shares-trump-accounts.html"
     },
     {
-      "name": "Trump says he received phone call from Warsh ahead of Fed meeting",
-      "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html"
+      "name": "TikTok's $300 million settlement reportedly used for Trump's D.C. makeover, NYT says",
+      "url": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html"
     },
     {
-      "name": "Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms",
-      "url": "https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html"
+      "name": "Jensen Huang’s congressional testimony deepens the Nvidia quandary. This is my plan for the stock",
+      "url": "https://www.cnbc.com/investingclub/2026/12/06/jim-cramer-jensen-huang-trump.html"
     },
     {
-      "name": "Major crypto political donors lend Trump Media $450 million to help repay debt",
-      "url": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html"
+      "name": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
+      "url": "https://www.cnbc.com/2026/12/07/china-wealth-succession-common-prosperity.html"
     },
     {
-      "name": "The big November jobs report will be released Friday. Here's what to expect",
-      "url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html"
-    },
-    {
-      "name": "Private companies added 76,000 jobs in November, close to expectations",
-      "url": "https://www.cnbc.com/2026/12/02/private-companies-added-76000-jobs-in-november-close-to-expectations.html"
-    },
-    {
-      "name": "Trump signs permit reform law to speed energy projects, streamline environmental reviews",
-      "url": "https://www.cnbc.com/2026/12/03/trump-energy-permitting-bill.html"
+      "name": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles",
+      "url": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html"
     }
   ],
   "meta": {
-    "writtenBy": "github-actions/gemini-flash-lite-latest",
+    "writtenBy": "github-actions/gemini-3.5-flash-lite",
     "grounded": false,
-    "articlesRead": 10,
-    "headlines": 70
+    "articlesRead": 8,
+    "headlines": 61
   }
 }
