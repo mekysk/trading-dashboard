@@ -1,32 +1,33 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-06T11:33:20Z",
+  "generated": "2026-12-07T11:28:46Z",
   "status": "ok",
-  "headline": "หามาได้ 8 ชิ้น เปิดอ่านได้จริง 6 เข้าเกณฑ์ใช้ 1 ชิ้น (เส้นฐานค่าธรรมเนียมกองทุน)",
-  "found": 8,
+  "headline": "หามา 9 เลือก 3 — ป้ายใช้ 3 ชิ้น: รอบรีบาลานซ์รายปีชนะ 21–28 bps · ขาดทุนจริง 30 ปี หุ้นในประเทศ 12.6% vs ต่างประเทศ 4.2% · financing ข้ามคืน CFD = prime +1–2 pp",
+  "found": 9,
   "items": [
     {
-      "t": "2026 US Fund Fee Study (Evens & McCann, Morningstar, พ.ค. 2026)",
+      "t": "Rational rebalancing: An analytical approach (Zhang, Ahluwalia, Ying, Rabinovich & Geysen · Vanguard ต.ค. 2022)",
       "s": "ok",
-      "d": "ใช้ — เส้นฐานต้นทุนกองทุนที่เอา TER พอร์ต VI มาเทียบได้สัปดาห์นี้: ถ่วงน้ำหนัก 0.32% ปี 2025 · 0.34% ปี 2024 · 0.80% ปี 2006 · index กว้าง 0.09% · active รวม 0.57% · ไม่รวมค่านายหน้าในกองและ sales charge · https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/bltceffe0d68d048b0a/6a076fcbc9bda1fb11c9f0a6/US_Fund_Fee_Study_2026.pdf"
+      "d": "ใช้ — รายปีชนะรายเดือน 21–28 bps/ปี · threshold 1–3% ที่รอบรายปี · ต้นทุนซื้อขายเป็นแค่ 10–20% ของประโยชน์ ที่เหลือ 80–90% market-driven · ผลจากการจำลองไม่ใช่ประวัติศาสตร์ ไม่คิดภาษี · https://www.vanguardsouthamerica.com/content/dam/intl/americas/documents/latam/en/2022/10/mx-sa-2558523-rational-rebalancing-an-analytical-approach.pdf"
     },
     {
-      "t": "Optimal Execution of Portfolio Transactions (Almgren & Chriss, 8 เม.ย. 1999)",
-      "s": "info",
-      "d": "เก็บ — พื้นความรู้ต้นทุนส่งคำสั่ง แยก impact ถาวรตามปริมาณกับชั่วคราวตามความเร็ว ε≈ครึ่งสเปรด+ค่าธรรมเนียม เส้นทางที่ดีที่สุดเป็น exponential และ half-life ไม่ขึ้นกับ T · แต่โจทย์คือบล็อกใหญ่ที่ขยับราคา ไม่ใช่ CFD รายย่อย และไม่มีต้นทุนเป็น bp ให้เทียบ · https://quantitativebrokers.com/s/Optimal-Execution-of-Portfolio-Transaction-_-AlmgrenChriss-1999.pdf"
+      "t": "Long-Horizon Losses in Stocks, Bonds, and Bills (Anarkulova, Cederburg & O'Doherty · ฉบับ 11 พ.ย. 2022)",
+      "s": "ok",
+      "d": "ใช้ — ความน่าจะเป็นขาดทุนจริง 30 ปี: หุ้นในประเทศ 12.6% · หุ้นต่างประเทศ 4.2% · พันธบัตร 26.8% · ตั๋วเงิน 36.9% (38 ประเทศพัฒนาแล้ว 1890–2019 · ไทยไม่อยู่ในกลุ่มตัวอย่าง) · https://www.paris-december.eu/sites/default/files//papers/2023/4393_scederburg_2023_complete.pdf"
     },
     {
-      "t": "Who Is the More Overconfident Trader? (Chuang & Susmel, ฉบับ ต.ค. 2010)",
-      "s": "info",
-      "d": "เก็บ — หลักฐานทิศ returns→volume ในไต้หวัน 1996-2007 ปฏิเสธ turnover เท่ากัน 13/16 กรณีที่ 5% พอร์ต P1l turnover 182.88%/ปี · แต่วัดระดับพอร์ตตลาด ไม่ใช่ระดับบัญชี เทียบวินัยบัญชีเดียวตรงๆ ไม่ได้ · https://www.bauer.uh.edu/rsusmel/Academic/Overconfindence-3.pdf"
+      "t": "Product Intervention Analysis — Measures on CFDs (ESMA50-162-215 · 1 มิ.ย. 2018)",
+      "s": "ok",
+      "d": "ใช้ — financing ถือข้ามคืน CFD โดยทั่วไป prime +1–2 pp · ปิดบังคับที่ 50% ของ initial margin · ไม่พบหลักฐานว่าเพดานเลเวอเรจทำให้ spread กว้างขึ้น · ตัวเลขที่บริษัทรายงานไม่ได้ถูกตรวจสอบอิสระ · https://www.esma.europa.eu/sites/default/files/library/esma50-162-215_product_intervention_analysis_cfds.pdf"
     }
   ],
   "extra": [
-    "Braga — Risk parity versus other μ-free strategies (WP n.8, Marzo 2014, University of Valle d'Aosta) · ตัดเพราะ Section 6 ผลทั้งหมดและ Table 7-12 อ่าน verbatim ไม่ได้ ตัวเลขยืนยันไม่ได้ · ตัวเต็งรอบหน้า · https://www.univda.it/wp-content/uploads/2018/12/WP-SEP-008_Braga.pdf",
-    "Scheler — How many stocks are sufficient for adequate diversification? (27 ก.ย. 2021, Amadeus Capital) · ตัดเพราะบริษัทจัดการเผยแพร่เอง ไม่ peer review ปิดท้ายโปรโมตออปทิไมเซอร์ของตัวเอง เข้าข่ายขายของ · https://uploads-ssl.webflow.com/6105a72c87ba1a22ae2131e6/61a669ad50f5ba43f5d76e52_How_many_stocks_are_sufficient_for_adequate_diversification_.pdf",
-    "Morningstar — Fund Fees Predict Future Success or Failure · ตัดเพราะไม่พิมพ์ชื่อผู้เขียนและวันที่ เป็นบทความแสดงความเห็น อ้าง white paper แต่ไม่ลิงก์ ทำซ้ำไม่ได้ · https://www.morningstar.com/funds/fund-fees-predict-future-success-or-failure",
-    "hal-01973115 / dr201813.pdf (คาดว่าเกี่ยว risk parity ยืนยันไม่ได้) · เปิดไม่ได้ body เป็นหน้ากัน bot ของ Anubis อ่านได้ 0% บล็อกถาวร · https://hal.archives-ouvertes.fr/hal-01973115/file/dr201813.pdf",
-    "Mean-variance portfolio optimization when means and covariances are unknown (ชื่อและปีมาจาก URL เท่านั้น) · เปิดไม่ได้ body เป็นหน้า Incapsula อ่านได้ 0% · ตัวเต็งรอบหน้าถ้าหา mirror ได้ · https://projecteuclid.org/journals/annals-of-applied-statistics/volume-5/issue-2A/Meanvariance-portfolio-optimization-when-means-and-covariances-are-unknown/10.1214/10-AOAS422.pdf"
+    "เก็บ · Tham — Economic News, Price Discovery and Liquidity in FX (spread กว้างขึ้นถึง 27% ที่นาทีประกาศ · ข้อมูล interbank 2003–2004) https://www.aof.org.hk/uploads/conference_detail/502/con_paper_0_491_session-3-1_tham_2sep08.pdf",
+    "เก็บ · Darmanin (ก.ค. 2026) Retail Trader's Ruin: An Anatomy of Popular Signal Failure (ไม่ผ่าน peer review · ไม่มี holdout) https://arxiv.org/pdf/2607.20093",
+    "เก็บ · Jacobs & Zorn (Vanguard มิ.ย. 2026) When and how asset location matters (ภาษีสหรัฐล้วน) https://corporate.vanguard.com/content/dam/corp/research/pdf/when_and_how_asset_location_matters.pdf",
+    "ทิ้ง · Taechapiroontong & Suecharoenkit (2008) Trading Performance on the Stock Exchange of Thailand (เปิดได้แค่บทคัดย่อ ไม่มีตัวเลข) https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1254044",
+    "ทิ้ง · Determinants of Bid-Ask Spreads in FX Futures Markets (เปิดไม่ได้ client_error) https://ink.library.smu.edu.sg/context/lkcsb_research/article/2164/viewcontent/Determinants_bid_ask_spreads_1999_av.pdf",
+    "ทิ้ง · Politis — The Impact of Bootstrap Methods on Time Series Analysis (ProjectEuclid เด้ง bot-protection) https://projecteuclid.org/journals/statistical-science/volume-18/issue-2/The-Impact-of-Bootstrap-Methods-on-Time-Series-Analysis/10.1214/ss/1063994977.pdf"
   ],
-  "note": "ไม่มีชิ้นไหนเสนอกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ — สอดคล้องกับการปิดการล่า edge ถึง 25 ธ.ค. 2026 · ชิ้นป้ายใช้ 1 ชิ้น ย้ายเข้า 32_Literature ตอนปิดสัปดาห์วันศุกร์ · เนื้อหาค่าธรรมเนียมและภาษีเป็นข้อมูล ไม่ใช่คำปรึกษาวิชาชีพ"
+  "note": "ขอบเขตวันนี้: ต้นทุน/การส่งคำสั่ง · โครงพอร์ตระยะยาว · ระเบียบวิธีทดสอบ — ไม่มีการหากลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ (ล็อกถึง 25 ธ.ค. 2026). เปิดอ่านจริง 7 ชิ้น เปิดไม่ได้ 2 ชิ้น. ตาราง/ภาคผนวกบางส่วนของ ESMA, Anarkulova et al. และ Tham อ่านได้แค่สรุปของเครื่องมือ จึงไม่ยกตัวเลขชุดนั้นมาใช้."
 }
