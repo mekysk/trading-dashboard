@@ -1,23 +1,23 @@
 {
   "agent": "system-watcher",
-  "generated": "2026-12-06T01:11:30Z",
+  "generated": "2026-12-07T01:13:00Z",
   "status": "ok",
   "headline": "ระบบปกติ · สแกน/บทสรุปข่าว/เอเจนต์ทันรอบทั้งหมด · ยังเปิด github.io จาก cloud ไม่ได้ จึงตรวจข้อ 1, 3, 5 จาก repo แทน",
   "items": [
-    {"t": "เปิดเว็บ mekysk.github.io จาก cloud ไม่ได้ (ยังเป็นอยู่ เตือนมา 25 รอบแล้ว)", "s": "warn",
-     "d": "curl: (56) CONNECT tunnel failed, response 403 (agent proxy ไม่อนุญาต host นี้) — ข้อ 1, 3, 5 ตรวจจากไฟล์ใน repo branch main แทน"},
-    {"t": "agent-coach / agent-morning ไม่อัปเดตตั้งแต่ 18–21 ต.ค. (ยังเป็นอยู่ 21 รอบ)", "s": "warn",
+    {"t": "เปิดเว็บ mekysk.github.io จาก cloud ไม่ได้ (ยังเป็นอยู่ เตือนมา 26 รอบแล้ว)", "s": "warn",
+     "d": "curl exit 56 / http_code 000 (agent proxy ไม่อนุญาต host นี้) — ข้อ 1, 3, 5 ตรวจจากไฟล์ใน repo branch main แทน"},
+    {"t": "agent-coach / agent-morning ไม่อัปเดตตั้งแต่ 18–21 ต.ค. (ยังเป็นอยู่ 22 รอบ)", "s": "warn",
      "d": "generated: coach 2026-10-18 (status blocked) · morning 2026-10-21 — ไม่อยู่ในรายการรอบรันที่กำหนด แจ้งไว้เผื่อยังตั้งใจใช้อยู่"},
     {"t": "งานอัตโนมัติบน GitHub ไม่มีรอบล้ม", "s": "ok",
      "d": "สแกนหุ้นรายคืน: run 47476933883 (5 ธ.ค. 04:07 UTC) success · เขียนบทสรุปข่าวเช้า: run 47242435403 (4 ธ.ค. 01:19 UTC) success"},
     {"t": "ข้อมูลสแกนสด (จาก repo)", "s": "ok",
      "d": "scan.json: asof 2026-12-04 (ศุกร์ล่าสุด) · scanned 524/546 = 96.0%"},
     {"t": "บทสรุปข่าวเช้าปกติ (จาก repo)", "s": "ok",
-     "d": "brief-status.json: ok=true · ranAt 2026-12-04T01:20:06Z (วันทำการล่าสุด) · qualityWarnings ว่าง"},
+     "d": "brief-status.json: ok=true · ranAt 2026-12-04T01:20:06Z (ศุกร์ วันทำการล่าสุด; รอบเช้าวันจันทร์นี้ยังไม่ถึงเวลา) · qualityWarnings ว่าง"},
     {"t": "ไฟล์ที่หน้าเว็บใช้ครบ (ใน repo)", "s": "ok",
      "d": "scan.json, styles.json, px/list.json, px/idx-spx.json, brief-latest.json, brief-status.json มีครบและ parse ได้"},
     {"t": "ผลงานเอเจนต์ทันรอบ", "s": "ok",
-     "d": "generated (เวลาไทย): scan 5 ธ.ค. 06:28 · risk 5 ธ.ค. 06:44 · bot 5 ธ.ค. 07:30 · research 5 ธ.ค. 18:37 · events 29 พ.ย. 20:00 · port 29 พ.ย. 19:48 (รอบถัดไปวันนี้ อา. 6 ธ.ค. ช่วงค่ำ) — ใช้ฟิลด์ generated แทน git log เพราะ clone แบบ depth 1 ทำให้ git log ชี้ commit เดียวกันทุกไฟล์"}
+     "d": "generated (เวลาไทย): scan 5 ธ.ค. 06:28 · risk 5 ธ.ค. 06:44 · bot 5 ธ.ค. 07:30 · research 6 ธ.ค. 18:33 · events 6 ธ.ค. 18:49 · port 6 ธ.ค. 19:48 — ใช้ฟิลด์ generated แทน git log เพราะ clone แบบ depth 1"}
   ],
   "note": "ตรวจได้เต็ม 2 จาก 5 ข้อ (2, 4) · ข้อ 1, 3, 5 ตรวจจาก repo แทนเว็บเพราะเข้า github.io ไม่ได้"
 }
