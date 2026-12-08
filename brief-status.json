@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-07T08:46:09.398Z",
+  "ranAt": "2026-12-08T11:08:14.439Z",
   "ok": true,
   "model": "gemini-3.5-flash-lite",
   "grounded": false,
@@ -10,26 +10,26 @@
     "gemini-3.8-flash+search: HTTP 429 — {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\n    \"status\": ",
     "gemini-3.8-flash: This operation was aborted"
   ],
-  "chars": 2295,
-  "paragraphs": 5,
-  "headlines": 61,
+  "chars": 1402,
+  "paragraphs": 6,
+  "headlines": 70,
   "prices": 7,
   "qualityWarnings": [
-    "มีตัวเลขเปอร์เซ็นต์แค่ 7 ตัว ถือว่าบางไป"
+    "มีตัวเลขเปอร์เซ็นต์แค่ 0 ตัว ถือว่าบางไป"
   ],
   "feedsOk": [
     "CNBC Markets (2)",
     "CNBC Top (12)",
-    "CNBC Finance (0)",
+    "CNBC Finance (1)",
     "MarketWatch Top (10)",
     "Investing หุ้น (10)",
-    "Investing โภคภัณฑ์ (5)",
-    "Investing ค่าเงิน (1)",
-    "Investing คริปโต (9)",
+    "Investing โภคภัณฑ์ (10)",
+    "Investing ค่าเงิน (8)",
+    "Investing คริปโต (10)",
     "Federal Reserve (12)"
   ],
   "feedsFailed": [
     "CoinDesk: HTTP 429"
   ],
-  "elapsed": "74.7s"
+  "elapsed": "78.2s"
 }
