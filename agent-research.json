@@ -1,33 +1,32 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-09T11:39:55Z",
+  "generated": "2026-12-10T18:31:54+07:00",
   "status": "ok",
-  "headline": "หามา 9 เลือก 3 — ป้ายใช้ 1 ชิ้น: สูตรวัดว่าผลตอบแทนส่วนไหนมาจากการรีบาลานซ์ (ตัวอย่างของเขา 1.12% ของ 4.44% = 25%) · อีก 2 ชิ้นเก็บไว้: วิธีวัดคุณภาพการจับคู่คำสั่ง E/Q และผลจริงของภาษีธุรกรรมหุ้น 20 bps",
-  "found": 9,
+  "headline": "หามา 8 ชิ้น เปิดอ่านได้จริง 5 · เข้าเกณฑ์ใช้ 3 ชิ้น — เพดาน Sharpe ตามจำนวนครั้งที่ลอง, ต้นทุน×turnover กินผลตอบแทน, p ดิบ vs p ปรับ data-snooping",
+  "found": 8,
   "items": [
     {
-      "t": "Diversification Return, Portfolio Rebalancing, and the Commodity Return Puzzle (Willenbrock · arXiv:1109.1256v1 6 ก.ย. 2011 · บรรทัดวารสารบนไฟล์ FAJ 67(4) ก.ค./ส.ค. 2011 น.42-49)",
+      "t": "López de Prado & Bailey (AMM 128(9), 2021) The False Strategy Theorem",
       "s": "ok",
-      "d": "ใช้ — ให้สูตรตรงตัว (สมการ 8-9) วัดว่าผลตอบแทนพอร์ตส่วนไหนมาจากการรีบาลานซ์: ผลตอบแทนเรขาคณิตของพอร์ตที่รีบาลานซ์ ลบ ผลรวมถ่วงน้ำหนักผลตอบแทนเรขาคณิตรายสินทรัพย์ · ตัวอย่างของเขา (50% S&P500 TR / 50% US Long Treasury TR · 2000-2009 · รีบาลานซ์ปีละครั้ง): พอร์ต 4.44% · strategic 3.32% · diversification return 1.12% ≈ 25% ของผลตอบแทนพอร์ต · สูตรประมาณให้ 1.04% · S&P500 เรขาคณิต −0.95% ผันผวน 20.03% · LT Treasury 7.59% ผันผวน 10.05% · พอร์ต 6.51% · ถ้าสินทรัพย์สหสัมพันธ์สมบูรณ์ ส่วนนี้เหลือ 0.31% · buy-and-hold ไม่มีส่วนนี้เลย · เอามารันกับ 3 พอร์ตของเราได้สัปดาห์นี้ด้วยข้อมูลที่มีอยู่ · ข้อจำกัด: ต้องการน้ำหนักเกือบคงที่ ไม่คิดต้นทุนซื้อขาย/ภาษีเลย และห้ามใช้ไปจูนความถี่รีบาลานซ์เพราะกฎล็อกถึง 25 ธ.ค. · https://arxiv.org/pdf/1109.1256"
+      "d": "ใช้ — คำนวณเพดาน Sharpe ที่ของมั่วทำได้ตามจำนวนเวอร์ชันที่เราลอง: K=1,000 → 3.26 · Sharpe 2.5 หลุด 95% เมื่อลองครบ 89 ครั้ง · https://escholarship.org/content/qt95t7k79q/qt95t7k79q.pdf"
     },
     {
-      "t": "Who is Minding the Store? Order Routing and Competition in Retail Trade Execution (Huang, Jorion, Lee & Schwarz · FEDS 2024-080, Federal Reserve Board, 20 ก.ค. 2024)",
-      "s": "info",
-      "d": "เก็บ — ~150,000 คำสั่งจริงจากบัญชีที่ผู้เขียนเปิดเอง มูลค่า ~$22.4 ล้าน 21 ธ.ค. 2021-31 พ.ค. 2023 โบรกรายย่อยสหรัฐ 6 ราย · ตัววัดคือ E/Q = effective spread ÷ quoted NBBO spread (= 1 − 2×price improvement) ไม่ใช่ spread ที่ประกาศ · คุณภาพการจับคู่ภายในโบรกรายเดียวต่างกัน 42%-151% ของค่าเฉลี่ย · ส่งคำสั่งไป wholesaler ที่ถูกสุดของเดือนก่อนลด E/Q ได้ 34% · Jane Street เข้า Robinhood แล้ว E/Q เจ้าเดิมลด 14% · Citadel+Virtu+Jane Street+G1X รับ 94% ของคำสั่ง · เก็บเพราะต้องมีราคาอ้างอิง NBBO ซึ่ง SET และ OTC FX ไม่มี ทำสัปดาห์นี้ไม่ได้ · ค่า E/Q รายโบรก (ตารางที่ 3) อ่านได้แค่จากสรุปของเครื่องมือ ยังไม่ยืนยัน · https://www.federalreserve.gov/econres/feds/files/2024080pap.pdf"
+      "t": "Barber & Odean (JF LV(2) เม.ย. 2000) Trading Is Hazardous to Your Wealth",
+      "s": "ok",
+      "d": "ใช้ — ควินไทล์ turnover สูงสุดสุทธิ 11.4% vs ต่ำสุด 18.5% ขณะที่ก่อนต้นทุนใกล้เคียงกัน · ต้นทุนไปกลับราว 3% คอม + 1% spread · https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf"
     },
     {
-      "t": "Financial transaction taxes, market composition, and liquidity (Colliard & Hoffmann · ECB Working Paper No 2030, ก.พ. 2017 · ฉบับตีพิมพ์ JF 72(6) 2017)",
-      "s": "info",
-      "d": "เก็บ — ภาษีหุ้นฝรั่งเศส 20 bps ฝั่งซื้อ เริ่ม 1 ส.ค. 2012 เก็บจากยอดสุทธิรายวันจึงแทบไม่โดนเทรดที่ปิดจบในวัน · DiD 87 หุ้นฝรั่งเศส vs 32 หุ้นควบคุม Euronext · 168 ตัว · มิ.ย.-ต.ค. 2012 · ปริมาณซื้อขาย −10% · quoted depth −20% แต่ spread/price impact/ความผันผวนแทบไม่เปลี่ยนในระดับรวม · หุ้นที่ไม่มีโปรแกรมผู้ดูแลสภาพคล่อง: ปริมาณ −20% และ spread + price impact + ความผันผวนระหว่างวันเพิ่มอย่างมีนัยสำคัญ · HFT −35% · นักลงทุนหมุนพอร์ตเร็วลดการถือ คนหมุนช้าถือเพิ่ม · รายได้จริง 198 ล้านยูโร เทียบประมาณการ 1,100 ล้านยูโร/ปี · เก็บไว้ใช้ทันทีถ้าภาษีขายหุ้นไทยกลับมา: ต้องดู depth กับ slippage ไม่ใช่ดูแค่ spread · อ่านตัวหนังสือได้ ~39,900 จาก 121,100 ตัวอักษร ตารางท้ายเป็นสรุปเครื่องมือ · https://ecb.europa.eu/pub/pdf/scpwps/ecbwp2030.es.pdf"
+      "t": "Sullivan, Timmermann & White (JF LIV(5) ต.ค. 1999) Data-Snooping and Technical Trading Rule Performance",
+      "s": "ok",
+      "d": "ใช้ — 7,846 กฎ: นอกชุด p ดิบ 0.004 แต่ p ที่ปรับ data-snooping 0.341 · จุดคุ้มทุน 0.27%/ไม้ · ห้ามใช้เป็นแหล่งกฎ · https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf"
     }
   ],
   "extra": [
-    "เก็บ · Saporta & Kan (Bank of England working paper 1997) The effects of stamp duty on the level and volatility of UK equity prices — stamp duty อังกฤษ 2%→1% (1963), 1%→2% (1974), 2%→1% (1984), →0.50% (27 ต.ค. 1986) · วันประกาศขึ้นภาษี 27 มี.ค. 1974 FTSE All-Share −3.33% วันเดียว และ −15.41% สะสม 30 วัน · วันลด 19 มี.ค. 1986 +1.054% และ +16.10% · สรุปว่าภาษีถูกฝังในราคาและไม่มีผลต่อความผันผวน · ตัดเพราะซ้ำหัวข้อกับ ECB WP 2030 ที่ระเบียบวิธีแน่นกว่า และส่วน GARCH อ่านได้แค่จากสรุปเครื่องมือ https://www.bankofengland.co.uk/-/media/boe/files/working-paper/1997/the-effects-of-stamp-duty-on-the-level-and-volatility-of-equity-prices.pdf",
-    "ทิ้ง · NBIM (Asset Manager Perspective 03/2015) The role of last look in foreign exchange markets — เปิดอ่านได้ทั้งฉบับแต่ไม่มีตัวเลข FX เลย ไม่มีอัตราปฏิเสธคำสั่ง ไม่มี hold time ไม่มี bps ไม่มีช่วงตัวอย่าง เข้าข่ายไม่บอกวิธีวัด https://www.nbim.no/en/publications/asset-manager-perspectives/2015/the-role-of-last-look-in-foreign-exchange-markets",
-    "ทิ้ง · Oomen (Quantitative Finance 17(7) 2017 น.1057-1070) Last look — เปิดได้แค่หน้าบรรณานุกรม full text จ่ายเงิน ยังไม่ได้อ่านตัวเปเปอร์จึงห้ามอ้างข้อค้นพบ https://econpapers.repec.org/RePEc:taf:quantf:v:17:y:2017:i:7:p:1057-1070",
-    "ทิ้ง · Xing Hong (Dimensional, 20 ก.ค. 2021) Finding Your Balance: Tradeoffs and Decisions in Portfolio Rebalancing — บอกว่ารีบาลานซ์ตามกรอบเบี่ยงเบนมีประสิทธิภาพกว่าตามปฏิทิน และรายไตรมาสหมุนพอร์ตราวสองเท่าของรายปีแต่เบี่ยงจากเป้าน้อยกว่าครึ่ง (60/40 สหรัฐ 1979-2019) แต่ตัวเลขจริงอยู่ในรูปที่อ่านไม่ได้ ไม่มีสูตร ไม่มีแหล่งข้อมูล และเป็นหน้าการตลาด · ตัวงานจริง SSRN 3858951 ค้างไว้รอบถัดไป https://www.dimensional.com/gb-en/insights/finding-your-balance-tradeoffs-and-decisions-in-portfolio-rebalancing",
-    "ทิ้ง · Djouad (MPRA 129364, 2026) FX Traders vs Brokers: What Retail Traders Never See — อ่านแค่หน้าบรรณานุกรม บทคัดย่อระบุเองว่าดัดแปลงจากหนังสือ Kindle เชิงพาณิชย์ ผู้เขียนคนเดียว ไม่ผ่าน peer review อ้าง friction cost 200-400% ของเงินต้นต่อปีโดยไม่มีที่มาที่ตรวจได้ เข้าข่ายขายของ https://ideas.repec.org/p/pra/mprapa/129364.html",
-    "ทิ้ง · Habermeier & Kirilenko, Securities Transaction Taxes and Financial Markets (IMF) — ดึงไฟล์ไม่สำเร็จ 2 ครั้ง (client_error ทั้ง imf.org และ www.imf.org) ไม่ได้อ่าน จึงไม่มีตัวเลขใดให้อ้าง ค้างไว้หาทางเข้าอื่นรอบถัดไป https://www.imf.org/en/Publications/WP/Issues/2016/12/30/Securities-Transaction-Taxes-and-Financial-Markets-4068"
+    "เก็บ · Finlay & Zorn (Vanguard research ธ.ค. 2026) Lump-sum versus cost averaging — ลงก้อนเดียวชนะ 66.6% ของช่วง เหลือ 61% ถ้าคิดดอกเบี้ยเงินสด · เปอร์เซ็นไทล์ 5 แพ้ราว $884 ต่อ $100,000 · เลื่อนเพราะเป็นงานของบริษัทที่มีผลประโยชน์ทางการค้าและต้องมีเงินสดก้อนรอลงจริง · https://corporate.vanguard.com/content/dam/corp/research/pdf/lump_sum_vs_cost_averaging.pdf",
+    "เก็บ · Fama & French (JF LXV(5) ต.ค. 2010) Luck versus Skill — ต้นแบบเส้นฐานสุ่ม bootstrap อัลฟาศูนย์ 10,000 รอบ 3,156 กอง · ใช้ไม่ได้ตอนนี้เพราะต้องมี cross-section หลายพันหน่วย · https://mba.tuck.dartmouth.edu/bespeneckbo/default/AFA611-Eckbo%20web%20site/AFA611-S8C-FamaFrench-LuckvSkill-JF10.pdf",
+    "ทิ้ง · Corwin & Schultz, A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices — เปิดไม่ได้ 302 ไปหน้า maintenance ของ NBER ยังไม่ได้อ่านตัวเอกสาร · https://projects.nber.org/confer/2009/mms09/Corwin_Schultz.pdf",
+    "ทิ้ง · Friesen & Sapp (JBF 31(9) 2007) Mutual fund flows and investor returns — เปิด full text ไม่ได้ครั้งที่สอง (ครั้งแรก 2026-12-08) อ่านได้แค่บทคัดย่อ 1.56%/ปี · https://digitalcommons.unl.edu/cbafacpub/48",
+    "ทิ้ง · Politis & Romano, The Stationary Bootstrap (JASA 1994) — ไฟล์ที่ดึงได้เป็นคนละเปเปอร์ (Politis, Romano & Wolf, On the Asymptotic Theory of Subsampling, WP 99-52 Carlos III มิ.ย. 1999) ยังค้างเป็นตัวเต็งรอบหน้า · https://core.ac.uk/download/30041755.pdf"
   ],
-  "note": "ขอบเขตวันนี้: ต้นทุนและการส่งคำสั่ง (ภาษีธุรกรรม · คุณภาพการจับคู่คำสั่ง) และโครงพอร์ตระยะยาว — ไม่มีการหากลยุทธ์ สัญญาณ อินดิเคเตอร์ หรือพารามิเตอร์ใหม่ (ล็อกถึง 25 ธ.ค. 2026). หัวข้อง่ายๆ ในขอบเขตถูกขุดไปเกือบหมดใน 25 วันที่ผ่านมา เช็คกับสารบัญแล้วว่า Robinhood/attention, Hansen SPA, Beyond the Status Quo, Magdon-Ismail drawdown, volatility targeting และ disposition effect มีอยู่แล้ว จึงเบนไปหามุมที่ยังว่าง. วันนี้ได้ป้ายใช้แค่ 1 ชิ้น ไม่ดันอีก 2 ชิ้นขึ้นเป็นใช้เพราะทำสัปดาห์นี้ไม่ได้จริง. FEDS 2024-080 และ ECB WP 2030 อ่านตัวหนังสือได้แค่ราวหนึ่งในสามของไฟล์ ตัวเลขตารางท้ายจึงไม่ถูกนำมาอ้าง และระบุไว้ในโน้ตฉบับเต็มแล้ว. เนื้อหาภาษีในชิ้นที่ 3 เป็นข้อมูล ไม่ใช่คำปรึกษาด้านภาษีหรือการเงินส่วนบุคคล."
+  "note": "ยังอยู่ในช่วงปิดการล่า edge ถึง 25 ธ.ค. 2026 — ทั้ง 3 ชิ้นเป็นเครื่องมือตรวจของเดิมและค่าเทียบต้นทุน ไม่มีกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ · สูตรของ False Strategy Theorem ที่สกัดจาก PDF เพี้ยนบางส่วน ต้องเปิดไฟล์จริงลอกสูตรก่อนคำนวณ · ชิ้นป้ายใช้ทั้ง 3 ต้องย้ายเข้า 2BRAIN 32_Literature ด้วยมือตอนปิดสัปดาห์วันศุกร์"
 }
