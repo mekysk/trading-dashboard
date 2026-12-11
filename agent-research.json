@@ -1,32 +1,41 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-10T18:31:54+07:00",
+  "generated": "2026-12-11T11:28:39Z",
   "status": "ok",
-  "headline": "หามา 8 ชิ้น เปิดอ่านได้จริง 5 · เข้าเกณฑ์ใช้ 3 ชิ้น — เพดาน Sharpe ตามจำนวนครั้งที่ลอง, ต้นทุน×turnover กินผลตอบแทน, p ดิบ vs p ปรับ data-snooping",
-  "found": 8,
+  "headline": "เปิดอ่าน 6 ชิ้น เข้าเกณฑ์ใช้ 3 ชิ้น — วิธีวัดต้นทุนจากราคาปิดรายวัน · ใครเทขายตกใจ · จังหวะรีบาลานซ์",
+  "found": 6,
   "items": [
     {
-      "t": "López de Prado & Bailey (AMM 128(9), 2021) The False Strategy Theorem",
+      "t": "Hasbrouck (JF 2009) Trading Costs and Returns for U.S. Equities",
       "s": "ok",
-      "d": "ใช้ — คำนวณเพดาน Sharpe ที่ของมั่วทำได้ตามจำนวนเวอร์ชันที่เราลอง: K=1,000 → 3.26 · Sharpe 2.5 หลุด 95% เมื่อลองครบ 89 ครั้ง · https://escholarship.org/content/qt95t7k79q/qt95t7k79q.pdf"
+      "d": "ใช้ — ประมาณต้นทุนจริงจากราคาปิดรายวันด้วย Gibbs ได้ corr 0.965 กับ TAQ (c เฉลี่ย 1.06-1.12%) แต่เปเปอร์เตือนเองว่าหน้าต่างรายเดือน ~20 จุดเอียงหนักจนใช้ไม่ได้ · https://pages.stern.nyu.edu/~jhasbrou/Research/GibbsCurrent/HasbrouckJF.pdf"
     },
     {
-      "t": "Barber & Odean (JF LV(2) เม.ย. 2000) Trading Is Hazardous to Your Wealth",
+      "t": "Elkind, Kaminski, Lo, Siah & Wong (ร่าง ส.ค. 2021) When Do Investors Freak Out?",
       "s": "ok",
-      "d": "ใช้ — ควินไทล์ turnover สูงสุดสุทธิ 11.4% vs ต่ำสุด 18.5% ขณะที่ก่อนต้นทุนใกล้เคียงกัน · ต้นทุนไปกลับราว 3% คอม + 1% spread · https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf"
+      "d": "ใช้ — 298,556 ครัวเรือน 2003-2015 · 9.0% เทขายตกใจ และ 30.9% ของคนกลุ่มนั้นไม่กลับมาถือสินทรัพย์เสี่ยงอีกเลย · คนที่ประเมินตัวเองว่าความรู้ดีเลิศเสี่ยง 1.80-2.12 เท่าฐาน · https://www.strictlybiz.co.nz/wp-content/uploads/2022/12/when_do_investors_freak_out.pdf"
     },
     {
-      "t": "Sullivan, Timmermann & White (JF LIV(5) ต.ค. 1999) Data-Snooping and Technical Trading Rule Performance",
+      "t": "Zhang และคณะ (Vanguard research ต.ค. 2022) Rational rebalancing",
       "s": "ok",
-      "d": "ใช้ — 7,846 กฎ: นอกชุด p ดิบ 0.004 แต่ p ที่ปรับ data-snooping 0.341 · จุดคุ้มทุน 0.27%/ไม้ · ห้ามใช้เป็นแหล่งกฎ · https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf"
+      "d": "ใช้ — รีบาลานซ์รายปีคุ้มสุด CFE 51 bp/ปี เทียบรายวัน (60/40) และ 80-90% ของประโยชน์มาจากผลตลาดไม่ใช่ค่าธรรมเนียม · เป็นการจำลองของบริษัท ตัดภาษีกับเงินเข้าออกพอร์ตทิ้ง · https://www.vanguardsouthamerica.com/content/dam/intl/americas/documents/latam/en/2022/10/mx-sa-2558523-rational-rebalancing-an-analytical-approach.pdf"
     }
   ],
   "extra": [
-    "เก็บ · Finlay & Zorn (Vanguard research ธ.ค. 2026) Lump-sum versus cost averaging — ลงก้อนเดียวชนะ 66.6% ของช่วง เหลือ 61% ถ้าคิดดอกเบี้ยเงินสด · เปอร์เซ็นไทล์ 5 แพ้ราว $884 ต่อ $100,000 · เลื่อนเพราะเป็นงานของบริษัทที่มีผลประโยชน์ทางการค้าและต้องมีเงินสดก้อนรอลงจริง · https://corporate.vanguard.com/content/dam/corp/research/pdf/lump_sum_vs_cost_averaging.pdf",
-    "เก็บ · Fama & French (JF LXV(5) ต.ค. 2010) Luck versus Skill — ต้นแบบเส้นฐานสุ่ม bootstrap อัลฟาศูนย์ 10,000 รอบ 3,156 กอง · ใช้ไม่ได้ตอนนี้เพราะต้องมี cross-section หลายพันหน่วย · https://mba.tuck.dartmouth.edu/bespeneckbo/default/AFA611-Eckbo%20web%20site/AFA611-S8C-FamaFrench-LuckvSkill-JF10.pdf",
-    "ทิ้ง · Corwin & Schultz, A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices — เปิดไม่ได้ 302 ไปหน้า maintenance ของ NBER ยังไม่ได้อ่านตัวเอกสาร · https://projects.nber.org/confer/2009/mms09/Corwin_Schultz.pdf",
-    "ทิ้ง · Friesen & Sapp (JBF 31(9) 2007) Mutual fund flows and investor returns — เปิด full text ไม่ได้ครั้งที่สอง (ครั้งแรก 2026-12-08) อ่านได้แค่บทคัดย่อ 1.56%/ปี · https://digitalcommons.unl.edu/cbafacpub/48",
-    "ทิ้ง · Politis & Romano, The Stationary Bootstrap (JASA 1994) — ไฟล์ที่ดึงได้เป็นคนละเปเปอร์ (Politis, Romano & Wolf, On the Asymptotic Theory of Subsampling, WP 99-52 Carlos III มิ.ย. 1999) ยังค้างเป็นตัวเต็งรอบหน้า · https://core.ac.uk/download/30041755.pdf"
+    "เก็บ — FCA PS19/18 (ก.ค. 2019) Restricting CFD products sold to retail clients: เลเวอเรจ 30:1 ถึง 2:1 · ปิดบังคับที่ 50% ของมาร์จิ้น · ประหยัด GBP 267-451 ล้าน/ปี แต่สัดส่วนบัญชีรายย่อยที่ขาดทุนเป็นช่องว่างให้โบรกเกอร์เติมเอง และไม่มีตัวเลข spread/financing · https://www.fca.org.uk/publication/policy/ps19-18.pdf",
+    "ทิ้ง — ITG / Mittal (2005) Implementation Shortfall – One Objective, Many Algorithms: ตั้งใจเปิด Perold 1988 แต่ได้เอกสารขายของผู้ขายปี 2005 ไม่มีตัวเลขต้นทุนเป็น bp ค่าบนกราฟอ่านไม่ได้ · https://www.cis.upenn.edu/~mkearns/finread/impshort.pdf",
+    "ทิ้งรอบนี้ — Dichev (AER 97(1) 2007 น.386-401) What Are Stock Investors' Actual Historical Returns?: อ่านได้แค่บทคัดย่อ ลอง aeaweb/RePEc/JSTOR แล้วเข้าตัวเต็มไม่ได้ จึงไม่อ้างตัวเลขใด · https://www.aeaweb.org/articles?id=10.1257%2Faer.97.1.386",
+    "ตัดก่อนเปิดเพราะซ้ำ — Romano & Wolf, Econometrica 73(4) 2005 (อ่านฉบับร่างไปแล้ว 20 พ.ย. และ 1 ธ.ค.) · https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1468-0262.2005.00615.x",
+    "ตัดก่อนเปิดเพราะซ้ำ — Bailey & Lopez de Prado, The Sharpe Ratio Efficient Frontier (อ่านแล้ว 27 พ.ย.) · https://www.davidhbailey.com/dhbpapers/sharpe-frontier.pdf",
+    "ตัดก่อนเปิดเพราะซ้ำ — Harvey, Hoyle และคณะ The Impact of Volatility Targeting (อ่านแล้ว 1 ธ.ค.) · https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf",
+    "ตัดก่อนเปิดเพราะซ้ำ — Bongaerts, Kang & van Dijk, Conditional Volatility Targeting (อ่านแล้ว 1 ธ.ค.) · https://repub.eur.nl/pub/130215/Bongaerts-Kang-van-Dijk-Conditional-volatility-targeting-2020-FAJ.pdf",
+    "ตัดก่อนเปิดเพราะซ้ำ — Harvey, Mazzoleni & Melone, The Unintended Consequences of Rebalancing (อ่านแล้ว 3 ธ.ค.) · https://afajof.org/management/viewp.php?n=144452",
+    "ตัดก่อนเปิดเพราะซ้ำ — Goyenko, Holden & Trzcinka, Do liquidity measures measure liquidity? (อ่านแล้ว 4 ธ.ค.)",
+    "ตัดก่อนเปิดเพราะซ้ำ — SEC Investor Bulletin How Fees and Expenses Affect Your Investment Portfolio (อ่านแล้ว 20 พ.ย.) · https://www.sec.gov/investor/alerts/ib_fees_expenses.pdf",
+    "ตัดก่อนเปิดเพราะซ้ำ — ESMA50-162-215 Product Intervention Analysis CFDs (อ่านแล้ว 7 ธ.ค.) · https://www.esma.europa.eu/sites/default/files/library/esma50-162-215_product_intervention_analysis_cfds.pdf",
+    "ตัดเพราะ URL เสีย — Vanguard Rational rebalancing ที่โฮสต์ corporate.vanguard.com คืนหน้า 404 ของ Vanguard เอง เลยไปอ่านไฟล์เดียวกันที่โฮสต์ vanguardsouthamerica.com สำเร็จ (= ชิ้นที่ 3)",
+    "หาไม่เจอของที่ใช้ได้ — ภาษีเงินได้จากแหล่งต่างประเทศของผู้มีถิ่นที่อยู่ในไทย (ป.161/2566): ผลค้นหน้าแรกเป็นบล็อกสำนักงานกฎหมาย/ที่ปรึกษาภาษีเชิงพาณิชย์ทั้งหมด ไม่เจอหน้าของกรมสรรพากรเอง จึงไม่เปิดและไม่อ้างอิง",
+    "หาไม่เจอของที่ใช้ได้ — variance drain / volatility drag: ผลค้นเป็นบล็อกและวิกิทั้งหน้า ไม่มีงานที่บอกวิธีวัด จึงไม่เปิด"
   ],
-  "note": "ยังอยู่ในช่วงปิดการล่า edge ถึง 25 ธ.ค. 2026 — ทั้ง 3 ชิ้นเป็นเครื่องมือตรวจของเดิมและค่าเทียบต้นทุน ไม่มีกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ · สูตรของ False Strategy Theorem ที่สกัดจาก PDF เพี้ยนบางส่วน ต้องเปิดไฟล์จริงลอกสูตรก่อนคำนวณ · ชิ้นป้ายใช้ทั้ง 3 ต้องย้ายเข้า 2BRAIN 32_Literature ด้วยมือตอนปิดสัปดาห์วันศุกร์"
+  "note": "ไม่มีชิ้นไหนในรอบนี้เป็นกลยุทธ์เข้าออก สัญญาณ อินดิเคเตอร์ หรือพารามิเตอร์ที่ควรปรับ ตามกฎปิดการล่า edge ถึง 25 ธ.ค. 2026 ทั้งสามชิ้นที่เลือกอยู่ในหมวดวิธีวัดต้นทุน วินัยพฤติกรรม และจังหวะรีบาลานซ์ ชิ้นที่ได้ป้ายใช้ต้องย้ายเข้า 32_Literature ด้วยมือตอนปิดสัปดาห์วันศุกร์ เนื้อหาภาษีและการเงินส่วนบุคคลเป็นข้อมูลที่อ่านจากเอกสาร ไม่ใช่คำปรึกษาวิชาชีพ"
 }
