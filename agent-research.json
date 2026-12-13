@@ -1,39 +1,35 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-12T11:35:27Z",
+  "generated": "2026-12-13T18:36:40.232065+07:00",
   "status": "ok",
-  "headline": "เปิดอ่าน 5 ชิ้นจาก 7 ที่หามา เข้าเกณฑ์ใช้ 2 ชิ้น — อัตราส่วนเปิดดูพอร์ตต่อการเทรด 21 เท่า · หุ้นเดี่ยวแพ้ตั๋วเงินคลัง 73% ของการจำลอง",
+  "headline": "ตีเลขช่องว่างพฤติกรรม 1.2%/ปี ลงเหลือ 0.10%/ปี และได้เลขว่าต้องมีข้อมูล ~40 ปีกว่าจะประมาณขนาดไม้ที่เหมาะสมได้",
   "found": 7,
   "items": [
     {
-      "t": "Quispe-Torreblanca, Gathergood, Loewenstein & Stewart (Review of Economic Studies 2025) Attention Utility",
+      "t": "Bad Timing Does Not Cost Investors 15% of Their Funds' Returns (Fulkerson, Jordan, Riley & Yan, FAJ 82(3) 2026)",
       "s": "ok",
-      "d": "ใช้ — 97,385 บัญชี Barclays UK 2012-2016 · ล็อกอินทุกวัน 5.4% อย่างน้อยสัปดาห์ละครั้ง 45.3% แต่เทรดอย่างน้อยสัปดาห์ละครั้งเพียง 3.4% · อัตราส่วนวันเปิดดู:วันทำรายการ 21.2 เท่า (มัธยฐาน 9.9) · ขาดทุนทำให้หยุดดูแลทั้งพอร์ต ไม่ใช่แค่ตัวที่เจ็บ · https://eprints.whiterose.ac.uk/id/eprint/219205/14/rdaf028.pdf"
+      "d": "ใช้ — Morningstar Mind the Gap รายงานช่องว่าง 1.2%/ปี (2015-2024) แต่งานนี้ใช้ตัวอย่างชุดเดียวกันได้ 0.10%/ปี ต่างกันราว 12 เท่า · อ่านได้แค่บทคัดย่อ เนื้อเต็มติด paywall จึงยังไม่รู้กลไก · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4904652"
     },
     {
-      "t": "Bessembinder (accepted manuscript พ.ค. 2018, forthcoming JFE) Do Stocks Outperform Treasury bills?",
+      "t": "Leverage efficiency (Peters & Adamou, 14 ก.ค. 2017, arXiv 1101.4548v2)",
       "s": "ok",
-      "d": "ใช้ — CRSP 25,967 ตัว 3.58 ล้านผลตอบแทนรายเดือน 1926-2016 · ชนะตั๋วเงินคลัง 1 เดือนตลอดอายุเพียง 42.6% · มัธยฐานผลตอบแทนตลอดอายุ -2.29% · 1,092 บริษัท (4%) สร้างความมั่งคั่งสุทธิทั้งหมด · สุ่มหุ้น 1 ตัวถือ 90 ปี แพ้ตลาด 96% แพ้ตั๋วเงินคลัง 73% ของการจำลอง · https://r.jordan.im/download/investing/bessembinder2018.pdf"
+      "d": "ใช้ — ต้องมีข้อมูลยาวราว 40 ปีกว่าความคลาดเคลื่อนของเลเวอเรจที่เหมาะสมจะลงมาเท่ากับ 1 · บน S&P 500 62 ปี ได้ 1.17 (กรณีง่าย) / 1.00 (กรณีซับซ้อน) · https://arxiv.org/pdf/1101.4548v2"
     },
     {
-      "t": "Baynes & Aliaga-Díaz (Vanguard research พ.ค. 2026) The FX dimension: currency hedging",
+      "t": "The Measurement of Sequence of Returns Risk (Clare, Glover, Seaton, Smith & Thomas, 30 ม.ค. 2020)",
       "s": "info",
-      "d": "เก็บ — กฎ hedge ตราสารหนี้ ปล่อยหุ้นไม่ป้องกัน · ต้นทุนป้องกัน 0.25-0.50%/ปี · ผลต่อความผันผวน 10 ปีแกว่งจากลด 7.1% ถึงเพิ่ม 3.5% เฉลี่ย -1.7% · อัตราป้องกัน 70-80% ในพอร์ตหุ้น 20% vs 10-20% ในพอร์ตหุ้น 80% · เก็บเพราะไม่มีเงินบาทในตัวอย่างและเป็น marketing communication ของบริษัท · https://www.vanguard.co.uk/content/dam/intl/europe/documents/en/fas-fx-hedging-whitepaper-en-eu.pdf"
+      "d": "เก็บ — ผลตอบแทนทบต้น 5% เท่ากัน แต่ลำดับต่างกันทำให้อัตราถอนได้ 12.33% / 6.28% / 22.77% · พันธบัตรล้วนมีโอกาสถอนต่ำกว่า 5% ถึง 19.07% แย่กว่าหุ้นล้วน 11.14% · โจทย์เป็นการถอนช่วงเกษียณ และข้อสรุปพิงตัวกรองแนวโน้มซึ่งเป็นสัญญาณ · https://eprints.whiterose.ac.uk/id/eprint/161455/1/The_Meaurement_of_Sequence_Risk.pdf"
     }
   ],
   "extra": [
-    "ทิ้งรอบนี้ — Pojarliev (CFA Institute Research Foundation, ลิขสิทธิ์ 2018) Some Like It Hedged: ซ้ำหัวข้อกับ Vanguard ที่หามารอบเดียวกันและใหม่กว่า 8 ปี · ไม่มี THB · ไม่ใช่ peer review · ตัวเลขที่น่าจดไว้ ตาราง 2003-2017 ญี่ปุ่นผันผวน 12.54/9.05/6.53% (ไม่ป้องกัน/50%/100%) และต้นทุน forward ฐานยูโร ~3.25%/ปี ณ ก.ย. 2018 · https://rpc.cfainstitute.org/-/media/documents/article/rf-brief/some-like-it-hedged.pdf",
-    "ทิ้งรอบนี้ — Bernardini & Lima de Castro (arXiv 2101.07217v2, ITA บราซิล) Is it a great Autonomous Trading Strategy or you are just fooling yourself: ห่อ PSR+MinTRL ที่อ่านตัวต้นฉบับและให้ป้ายใช้ไปแล้ว 27 พ.ย. · จำนวน scenario ในไฟล์ขัดกันเอง (20 vs มากกว่า 300) · ไม่ให้สมมติฐาน spread/commission · ที่ยืนยันได้ EURUSD 2017-2019 PSR ที่เกณฑ์ Sharpe 0.1 เท่ากับ 0.000 ทั้งห้ากลยุทธ์ และดัชนี HFR 33 ตัวผ่าน PSR(0.5) เพียง 9 ตัว · https://arxiv.org/pdf/2101.07217",
-    "ทิ้ง ตัดก่อนเปิด — Deloitte Thailand Tax Highlights 2026: ซ้ำหัวข้อกับ PwC Thai Tax 2026/27 Booklet ที่อ่านแล้ว 23 พ.ย. และเป็นเอกสารสรุปของบริษัทที่ปรึกษาเหมือนกัน ไม่ใช่หน้าของกรมสรรพากร · https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-thailandhighlights-2026.pdf",
-    "ทิ้ง ตัดก่อนเปิด — MSCI To Hedge or Not to Hedge? Lessons from History for US Equity Investors: blog post ของผู้ขายดัชนี ไม่ใช่เปเปอร์ ซ้ำหัวข้อกับ Vanguard · https://www.msci.com/research-and-insights/blog-post/to-hedge-or-not-to-hedge-lessons-from-history-for-us-equity-investors",
-    "ตัดก่อนเปิดเพราะซ้ำ — Bailey & Lopez de Prado, The Sharpe Ratio Efficient Frontier (PSR + MinTRL) อ่านแล้ว 27 พ.ย. · Deflated Sharpe Ratio อ่านแล้ว 17 พ.ย.",
-    "ตัดก่อนเปิดเพราะซ้ำ — Gneezy & Potters (QJE 1997) An Experiment on Risk Taking and Evaluation Periods อ่านแล้ว 27 พ.ย.",
-    "ตัดก่อนเปิดเพราะซ้ำ — Goldberg & Mahmoud (arXiv 1404.7493) On a Convex Measure of Drawdown Risk อ่านแล้ว 21 พ.ย. · Magdon-Ismail & Atiya maximum drawdown อยู่ในสารบัญแล้ว",
-    "ตัดก่อนเปิดเพราะซ้ำ — Burbau (CME Group มิ.ย. 2026) FX Swap Fees: Spotting Inconsistencies อ่านแล้ว 23 พ.ย. · PwC Thailand Thai Tax 2026/27 Booklet อ่านแล้ว 23 พ.ย.",
-    "ตัดก่อนเปิดเพราะซ้ำ — Barber, Huang, Odean & Schwarz Attention-Induced Trading: Robinhood อ่านแล้ว 29 พ.ย. · Chaudhuri, Burnham & Lo tax-loss harvesting อ่านแล้ว 30 พ.ย. · Dewan (Vanguard Canada) Canadian home bias อ่านแล้ว 23 พ.ย.",
-    "ปิดช่องว่างที่ค้างสองรอบ — URL ของ wpcarey.asu.edu ที่หน้าค้นเสนอสำหรับเปเปอร์ Bessembinder คืน HTTP 200 แต่เป็นบทความนิตยสารปี 2018 ไม่ใช่ตัวเปเปอร์ ตรงกับที่ตัดเป็นทิ้งไปแล้ว 5 ธ.ค. และ 8 ธ.ค. · รอบนี้อ่านจากไฟล์ accepted manuscript สำเร็จและไม่ได้ใช้ตัวเลขจากหน้านิตยสารเลย",
-    "หาไม่เจอของที่ใช้ได้ — ต้นทุน swap/financing ของบัญชี FX รายย่อยที่มีการวัดเป็นตัวเลข: ผลค้นทั้งหน้าเป็นหน้าราคาและหน้าช่วยเหลือของโบรกเกอร์ (OANDA, FXCM, forex.com, Schwab, fxnx) เข้าข่ายเพจขายของตามกฎคัดกรอง จึงไม่เปิดและไม่อ้างอิง",
-    "หาไม่เจอของที่ใช้ได้ — การป้องกันความเสี่ยงค่าเงินสำหรับนักลงทุนฐานเงินบาท: ไม่เจองานที่มี THB เป็นสกุลฐานเลย ทั้งสองชิ้นที่เปิดครอบคลุมแค่ G10 · ถ้าจะตามต่อควรค้นที่ ธปท. หรือวารสารวิชาการไทยโดยตรง"
+    "Hsieh & Wong, On Frequency Dependent Log-Optimal Portfolio with Transaction Costs (arXiv 2301.02754v1) — ทิ้ง: ฐานเชิงประจักษ์เป็นข้อมูลนาทีของวันเดียว ตาราง 2-7 อ่านไม่ได้ · https://arxiv.org/pdf/2301.02754",
+    "Lee & Veld-Merkoulova, Myopic Loss Aversion and Stock Investments (JBF 70:235-246, 2016) — ทิ้งรอบนี้: สัมประสิทธิ์ตาราง 5-7 อ่านไม่ได้ ผู้เขียนเองว่าไม่ใช่ความเป็นเหตุเป็นผล · https://dspace.stir.ac.uk/bitstream/1893/23318/1/1-s2.0-S0378426616300401-main.pdf",
+    "Pegoraro, Sammon & Shim, Optimal Index-Linked Rebalancing with Anticipatory Trading (1 ส.ค. 2026) — ทิ้งรอบนี้: เป็นต้นทุนวันปรับดัชนีของกองทุนดัชนี ไม่ใช่ของบัญชีรายย่อย · https://www.financetheory.org/storage/pdf/papers/events/35th-meeting-at-carnegie-mellon-university-fall-2026/F26.S.Pegoraro.pdf",
+    "Hayley, Further Biases in Using Dollar-Weighted Returns (SSRN 3129701) — ทิ้งรอบนี้: อ่านได้แค่บทคัดย่อ และบทคัดย่อไม่มีตัวเลขเลย · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3129701",
+    "Chaudhuri, Burnham & Lo, An Empirical Evaluation of Tax-Loss Harvesting Alpha — ทิ้ง: ซ้ำ อ่านแล้ว 30 พ.ย. 2026 · https://dspace.mit.edu/bitstream/handle/1721.1/135992/SSRN-id3351382.pdf",
+    "Morningstar, Mind the Gap 2026 — ทิ้ง: ซ้ำกับสารบัญที่มีอยู่แล้ว 4 รอบ และรอบนี้ได้ฝั่งที่วิจารณ์มันมาแล้ว · https://www.morningstar.com/business/insights/research/mind-the-gap",
+    "Neuberger Berman, Tax Alpha — ทิ้ง: เอกสารการตลาดของบริษัทจัดการกองทุน",
+    "ไม่นับเป็นของที่หามาได้เพราะไม่เข้าเกณฑ์แหล่งตั้งแต่แรก: หน้าอธิบาย swap/overnight financing ของ CFD ทั้งชุด (lunaro, tradetime, cfd.guide, mql5 ฯลฯ) · หน้าอธิบายอคติผู้รอดชีวิตทั้งชุด (susanpotter, inferensys, quantmemo ฯลฯ) · Meketa Rebalancing · T. Rowe Price sequence-of-returns · Pfau & Kitces rising equity glide path"
   ],
-  "note": "ไม่มีชิ้นไหนในรอบนี้เป็นกลยุทธ์เข้าออก สัญญาณ อินดิเคเตอร์ หรือพารามิเตอร์ที่ควรปรับ ตามกฎปิดการล่า edge ถึง 25 ธ.ค. 2026 สองชิ้นที่ได้ป้ายใช้อยู่ในหมวดวินัยพฤติกรรมและโครงพอร์ตระยะยาว ข้อควรระวังของรอบนี้ ไฟล์ PDF สองชิ้นเครื่องมือคืนข้อความคำต่อคำได้แค่ราว 40,000 ตัวอักษรแรก ตัวเลขทุกตัวในโน้ตมาจากส่วนคำต่อคำเท่านั้น ตารางจำลองที่สำคัญสองตาราง (Bessembinder ตาราง 4 พอร์ต 1/5/25/50/100 ตัว และ Attention Utility ตาราง 2) ยังไม่ได้เปิดคำต่อคำ ตัวเลขในนั้นไม่อยู่ในโน้ตและต้องเปิดไฟล์เองก่อนใช้ ชิ้นที่ได้ป้ายใช้ต้องย้ายเข้า 32_Literature ด้วยมือตอนปิดสัปดาห์วันศุกร์ เนื้อหาภาษีและการเงินส่วนบุคคลเป็นข้อมูลที่อ่านจากเอกสาร ไม่ใช่คำปรึกษาวิชาชีพ"
+  "note": "ข้อควรระวัง: ชิ้นที่ได้ป้ายใช้ชิ้นที่ 1 อ่านได้แค่บทคัดย่อ เลข 0.10%/ปี มาจากบทคัดย่อของงานที่ผ่าน peer review แต่ยังไม่เห็นวิธีคำนวณ ก่อนเอาไปเขียนในเอกสารแผนควรหาเนื้อเต็มก่อน · ชิ้นที่ 2 อ่านคำต่อคำได้ ~39,900/53,800 ตัวอักษร ตัวเลขจากส่วนสรุปของเครื่องมือไม่ถูกนำมาใช้ · ชิ้นที่ 3 มีตัวกรองแนวโน้ม 10 เดือนอยู่ในตัวงาน ตัวเลขฝั่งนั้นถูกกันออกโดยเจตนาตามกฎปิดการล่า edge ถึง 25 ธ.ค. 2026 · ยังหางานที่วัดต้นทุน swap ของบัญชี CFD รายย่อยเป็นตัวเลขไม่ได้ สองวันติด"
 }
