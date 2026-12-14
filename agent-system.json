@@ -1,14 +1,14 @@
 {
   "agent": "system-watcher",
-  "generated": "2026-12-13T01:12:00Z",
+  "generated": "2026-12-14T01:11:44Z",
   "status": "ok",
   "headline": "ระบบปกติเป็นส่วนใหญ่ · สแกนคืนยังรันช้ากว่ากำหนด ~13 ชม. · ยังเปิด github.io จาก cloud ไม่ได้",
   "items": [
-    {"t": "สแกนหุ้นรายคืนรันช้ากว่ากำหนด (ยังเป็นอยู่ 6 รอบ)", "s": "warn",
+    {"t": "สแกนหุ้นรายคืนรันช้ากว่ากำหนด (ยังเป็นอยู่ 7 รอบ)", "s": "warn",
      "d": "cron 23:00 UTC · รอบล่าสุด run 48972764651 เริ่ม 12 ธ.ค. 12:12 UTC (success, ช้า ~13 ชม.) · ก่อนหน้า 11 ธ.ค. 11:56 และ 10 ธ.ค. 11:08 UTC — ข้อมูลยังไม่เกินเกณฑ์ แต่ GitHub เลื่อน schedule ต่อเนื่อง ควรพิจารณาย้ายเวลา cron"},
-    {"t": "เปิดเว็บ mekysk.github.io จาก cloud ไม่ได้ (ยังเป็นอยู่ 32 รอบ)", "s": "warn",
+    {"t": "เปิดเว็บ mekysk.github.io จาก cloud ไม่ได้ (ยังเป็นอยู่ 33 รอบ)", "s": "warn",
      "d": "curl exit 56 / http_code 000 · proxy: connect_rejected HTTP 403 (host ไม่อยู่ใน allowlist) — ข้อ 1, 3, 5 ตรวจจากไฟล์ใน repo branch main แทน · แก้ได้โดยเพิ่ม mekysk.github.io ใน Settings > Capabilities"},
-    {"t": "agent-coach / agent-morning ไม่อัปเดตตั้งแต่ 20–21 ต.ค. (ยังเป็นอยู่ 28 รอบ)", "s": "warn",
+    {"t": "agent-coach / agent-morning ไม่อัปเดตตั้งแต่ 20–21 ต.ค. (ยังเป็นอยู่ 29 รอบ)", "s": "warn",
      "d": "commit ล่าสุด: coach 2026-10-20 · morning 2026-10-21 — ไม่อยู่ในรายการรอบรันที่กำหนด แจ้งไว้เผื่อยังตั้งใจใช้อยู่"},
     {"t": "งานอัตโนมัติบน GitHub ไม่มีรอบล้ม", "s": "ok",
      "d": "สแกนหุ้นรายคืน: run 48972764651 (12 ธ.ค. 12:12 UTC) success · เขียนบทสรุปข่าวเช้า: run 48814763241 (11 ธ.ค. 15:32 UTC) success"},
@@ -19,7 +19,7 @@
     {"t": "ไฟล์ที่หน้าเว็บใช้ครบ (ใน repo)", "s": "ok",
      "d": "scan.json, styles.json, px/list.json, px/idx-spx.json, brief-latest.json, brief-status.json มีครบและ parse ได้"},
     {"t": "ผลงานเอเจนต์ทันรอบ", "s": "ok",
-     "d": "commit ล่าสุด (UTC): scan 11 ธ.ค. 23:28 · risk 11 ธ.ค. 23:45 · bot 12 ธ.ค. 00:23 · research 12 ธ.ค. 11:35 · events 6 ธ.ค. 11:49 · port 6 ธ.ค. 12:48 (รอบอาทิตย์นี้ยังไม่ถึงเวลา) — ดึงผ่าน GitHub API"}
+     "d": "commit ล่าสุด (UTC): scan 11 ธ.ค. 23:28 · risk 11 ธ.ค. 23:45 · bot 12 ธ.ค. 00:23 · research 13 ธ.ค. 11:37 · events 13 ธ.ค. 11:53 · port 13 ธ.ค. 12:48 (รอบอาทิตย์ครบ) — ดึงผ่าน GitHub API"}
   ],
   "note": "ตรวจได้เต็ม 2 จาก 5 ข้อ (2, 4) · ข้อ 1, 3, 5 ตรวจจาก repo แทนเว็บเพราะเข้า github.io ไม่ได้"
 }
