@@ -1,60 +1,44 @@
 {
-  "date": "2026-12-11",
-  "body": "ตลาดหุ้นสหรัฐฯ ปิดทำการซื้อขายโดยดัชนี S&P 500 ปิดที่ 7,712.57 จุด เพิ่มขึ้น 0.28% ดัชนี Nasdaq ปิดที่ 26,424.82 จุด ลดลง 0.02% และดัชนี Dow Jones ปิดที่ 52,495.88 จุด เพิ่มขึ้น 1.02% ขณะที่ดัชนีความผันผวน VIX ปิดที่ 17.3 ลดลง 0.06% ด้านความเคลื่อนไหวในตลาดทุนพบว่าหุ้นกลุ่มคุณค่ามีผลงานนำหน้าหุ้นกลุ่มเติบโตอย่างมาก โดยกองทุน iShares Russell 1000 Value ETF ปรับตัวขึ้นราว 20% ในปีนี้ ขณะที่กองทุน iShares Russell 1000 Growth ETF ปรับตัวลดลงราว 10.5%\n\nกระทรวงแรงงานสหรัฐฯ เปิดเผยว่าดัชนีราคาผู้บริโภคประจำเดือนพฤศจิกายนลดลง 0.1% ส่งให้อัตราเงินเฟ้อรายปีอยู่ที่ 3.7% ขณะที่เงินเฟ้อพื้นฐานที่ไม่รวมพลังงานและอาหารเพิ่มขึ้น 0.2% ส่งให้อัตราเงินเฟ้อพื้นฐานรายปีอยู่ที่ 2.9% ซึ่งตัวเลขทั้งหมดสอดคล้องกับที่ตลาดคาดการณ์ไว้ นอกจากนี้ กระทรวงการคลังสหรัฐฯ รายงานว่าตัวเลขขาดดุลงบประมาณในเดือนพฤศจิกายนอยู่ที่กว่า 182,000 ล้านดอลลาร์ ส่งผลให้ยอดขาดดุลรวมสองเดือนแรกของปีงบประมาณพุ่งขึ้นถึง 586,600 ล้านดอลลาร์ หรือเพิ่มขึ้น 28% จากช่วงเดียวกันของปีก่อนหน้า โดยมีภาระดอกเบี้ยจ่ายสุทธิรวม 210,000 ล้านดอลลาร์ ซึ่งเป็นรายการที่มีมูลค่าสูงที่สุดรองจากงบประมาณด้านสวัสดิการสังคม\n\nด้านภาคการค้าปลีก รายงานจากศูนย์ติดตามข้อมูลค้าปลีกระบุว่ายอดค้าปลีกสหรัฐฯ ในเดือนพฤศจิกายนเพิ่มขึ้น 0.2% สู่ระดับ 562,800 ล้านดอลลาร์ ทำให้อัตราการเติบโตรายปีชะลอตัวลงเหลือ 3.4% ซึ่งเป็นระดับต่ำสุดในรอบ 18 เดือน ขณะที่ยอดค้าปลีกพื้นฐานเพิ่มขึ้น 0.3% สู่ระดับ 455,600 ล้านดอลลาร์ คิดเป็นการเติบโตรายปีที่ 3.3% ส่วนในภาคอุตสาหกรรมรถยนต์ นิสสัน มอเตอร์ ประกาศแผนลงทุน 1.4 หมื่นล้านดอลลาร์ในโรงงานสหรัฐฯ เพื่อรองรับการผลิตรถยนต์ไฮบริดและรถบรรทุกรุ่นใหม่ภายในปี 2030\n\nราคาทองคำปิดที่ 4,159.4 ดอลลาร์ต่อออนซ์ เพิ่มขึ้น 0.41% ราคาน้ำมันดิบ WTI ปิดที่ 98.52 ดอลลาร์ต่อบาร์เรล ลดลง 3.21% โดยปรับตัวลดลงจากความคาดหวังเรื่องการผ่อนคลายสถานการณ์ความขัดแย้งในอิหร่าน หลังจากสภาผู้แทนราษฎรสหรัฐฯ ผ่านมติระงับการใช้กำลังทหารในอิหร่าน และสภาอิสราเอลอนุมัติรัฐบาลเสียงข้างน้อย ขณะที่บิตคอยน์ปิดที่ 83,477.86 ดอลลาร์ เพิ่มขึ้น 0.65%\n\nมุมมอง: ตลาดการเงินกำลังเผชิญแรงกดดันจากต้นทุนการชำระหนี้ภาครัฐที่พุ่งสูงขึ้นท่ามกลางอัตราดอกเบี้ยทรงตัว ประกอบกับสัญญาณเงินเฟ้อที่ยังทรงตัวในระดับที่ทำให้ธนาคารกลางสหรัฐฯ ต้องดำเนินนโยบายการเงินด้วยความระมัดระวัง ส่งผลให้นักลงทุนให้น้ำหนักกับการถือครองสินทรัพย์กลุ่มคุณค่าและกระจายความเสี่ยงท่ามกลางความไม่แน่นอนทางภูมิรัฐศาสตร์และโครงสร้างเศรษฐกิจมหภาค",
+  "date": "2026-12-14",
+  "body": "ตลาดหุ้นสหรัฐฯ ปิดการซื้อขายเมื่อวันที่ 20 ตุลาคม 2026 โดย S&P 500 ปิดที่ 7,712.57 เพิ่มขึ้น 0.28% ดัชนี Nasdaq ปิดที่ 26,424.82 ลดลง 0.02% และ Dow Jones ปิดที่ 52,495.88 เพิ่มขึ้น 1.02% ด้านดัชนีความผันผวน VIX ปิดที่ 17.3 ลดลง 0.06% ณ วันที่ 21 ตุลาคม 2026\n\nบรรยากาศการลงทุนขับเคลื่อนด้วยมุมมองจากภาคธนาคารกลาง โดยประธานธนาคารกลางสหรัฐฯ สาขาเซนต์หลุยส์ อัลเบอร์โต มูซาเลม ระบุว่ามีความจำเป็นต้องปรับขึ้นอัตราดอกเบี้ยอีกสักระยะผ่านช่วงฤดูใบไม้ผลิปีนี้เพื่อให้เงินเฟ้อกลับสู่เป้าหมาย ขณะเดียวกันอินเดียรายงานตัวเลขเงินเฟ้อค้าปลีกเดือนพฤศจิกายนอยู่ที่ 6.17% เพิ่มขึ้นจาก 6.09% ในเดือนตุลาคม แต่ต่ำกว่าที่นักเศรษฐศาสตร์คาดการณ์ไว้ที่ 6.30% ส่วนประเด็นในทำเนียบขาวมีการไต่สวนกรณีการกล่าวหาการฉ้อโกงสินเชื่อที่อยู่อาศัยของลิซ คุก ผู้ว่าการธนาคารกลางสหรัฐฯ ซึ่งที่ปรึกษาเศรษฐกิจระบุว่าไม่มีการสอบสวนคดีอาญาจากกระทรวงยุติธรรมในเรื่องดังกล่าว\n\nภาคอุตสาหกรรมและพลังงานมีความเคลื่อนไหวสำคัญโดยริโอทินโตประกาศแผนลงทุนเพิ่ม 4,000 ล้านดอลลาร์ในโครงการทองแดงเพื่อรองรับความต้องการจากศูนย์ข้อมูล ขณะที่ประธานาธิบดีโดนัลด์ ทรัมป์ ระบุว่าสหรัฐฯ อาจใช้มาตรการเชิงรุกต่ออิหร่าน ท่ามกลางสถานการณ์ความขัดแย้งที่ดำเนินมาถึงเดือนที่สิบ\n\nราคาทองคำปิดที่ 4,159.4 ดอลลาร์ต่อออนซ์ เพิ่มขึ้น 0.41% ราคาน้ำมันดิบ WTI ปิดที่ 98.52 ดอลลาร์ต่อบาร์เรล ลดลง 3.21% และบิตคอยน์ปิดที่ 83,477.86 ดอลลาร์ เพิ่มขึ้น 0.65% ณ วันที่ 21 ตุลาคม 2026\n\nตารางเวลานโยบายการเงินและการเมืองในระยะถัดไปประกอบด้วยการพิจารณาร่างกฎหมายกลาโหมประจำปีของสหรัฐฯ และการติดตามผลกระทบจากมาตรการอัตราดอกเบี้ยของธนาคารกลางสหรัฐฯ\n\nมุมมอง: ตลาดหุ้นและสินทรัพย์ทางเลือกกำลังเคลื่อนไหวท่ามกลางแรงกดดันจากทิศทางนโยบายการเงินที่ยังคงมีความเข้มงวดและความเสี่ยงด้านภูมิรัฐศาสตร์ ขณะที่ตัวเลขเศรษฐกิจและท่าทีของเจ้าหน้าที่ธนาคารกลางยังคงเป็นปัจจัยหลักในการกำหนดทิศทางราคาของสินทรัพย์เสี่ยงและสินค้าโภคภัณฑ์ในช่วงเวลานี้",
   "sources": [
     {
-      "name": "U.S. consumer prices dip in November, but annual rate still 3.7%",
-      "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
+      "name": "Nvidia should do the chip sector a favor and cut its guidance, analyst says as peers slash earnings estimates",
+      "url": "https://www.cnbc.com/2026/12/14/an-nvidia-guidance-cut-could-help-chip-stocks-find-a-floor-klay-group.html"
     },
     {
-      "name": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-      "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html"
+      "name": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
+      "url": "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html"
     },
     {
-      "name": "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
-      "url": "https://www.cnbc.com/2026/12/11/government-stock-trading-ban-cnbc-survey.html"
+      "name": "Should you add gold to your portfolio in 2027?",
+      "url": "https://www.cnbc.com/2026/12/14/should-you-invest-in-gold-in-2027.html"
     },
     {
-      "name": "Prediction markets whiff on Time ‘Person of the Year’ after Dario Amodei revealed as winner",
-      "url": "https://www.cnbc.com/2026/12/10/time-person-year-dario-amodei-prediction-markets.html"
+      "name": "Fed's Warsh may not be able to avoid the Cook case much longer",
+      "url": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html"
     },
     {
-      "name": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
-      "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html"
+      "name": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+      "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html"
     },
     {
-      "name": "U.S. budget deficit jumped in November, now up 28% from a year ago on debt financing burden",
-      "url": "https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html"
+      "name": "Rio Tinto bets $4 billion on copper growth despite AI jitters",
+      "url": "https://www.cnbc.com/2026/12/14/rio-tinto-copper-investment-ai-data-centers-simon-trott.html"
     },
     {
-      "name": "Retail sales growth hits 18-month low, but holiday spending is on, CNBC/NRF monitor shows",
-      "url": "https://www.cnbc.com/2026/12/10/november-retail-sales-holiday-spending.html"
+      "name": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
+      "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html"
     },
     {
-      "name": "Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
-      "url": "https://www.cnbc.com/2026/12/10/ai-entry-level-jobs-us-economy.html"
-    },
-    {
-      "name": "White House, Lisa Cook lawyer clash over evidence sharing as clock ticks before hearing",
-      "url": "https://www.cnbc.com/2026/12/10/lisa-cook-fed-trump-committee-hearing-evidence.html"
-    },
-    {
-      "name": "Nvidia-backed Nscale signed $100 billion in AI deals. Now it’s scrambling for financing",
-      "url": "https://www.cnbc.com/2026/12/11/the-tech-download-nscale-financing.html"
-    },
-    {
-      "name": "Nissan to invest $1.4 billion in U.S. plants for new hybrid SUVs, trucks",
-      "url": "https://www.cnbc.com/2026/12/11/nissan-us-manufacturing-investment.html"
-    },
-    {
-      "name": "Last-mile delivery companies gain ground as retailers diversify carriers",
-      "url": "https://www.cnbc.com/2026/12/11/why-retailers-are-turning-to-more-last-mile-delivery-companies.html"
+      "name": "Last-minute revelation in Lisa Cook hearing: There’s no DOJ case against her",
+      "url": "https://www.cnbc.com/2026/12/14/lisa-cook-kevin-hassett-doj-investigation-fed.html"
     }
   ],
   "meta": {
-    "writtenBy": "github-actions/gemini-3.5-flash-lite",
+    "writtenBy": "github-actions/gemini-flash-lite-latest",
     "grounded": false,
-    "articlesRead": 12,
-    "headlines": 65
+    "articlesRead": 8,
+    "headlines": 66
   }
 }
