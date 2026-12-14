@@ -1,35 +1,20 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-13T18:36:40.232065+07:00",
+  "generated": "2026-12-14T11:27:31Z",
   "status": "ok",
-  "headline": "ตีเลขช่องว่างพฤติกรรม 1.2%/ปี ลงเหลือ 0.10%/ปี และได้เลขว่าต้องมีข้อมูล ~40 ปีกว่าจะประมาณขนาดไม้ที่เหมาะสมได้",
-  "found": 7,
+  "headline": "หามาได้ 8 ชิ้น เลือก 3 — เข้าเกณฑ์ใช้ 2 ชิ้น (ช่องว่างพฤติกรรมจากการตั้งฝากอัตโนมัติ · power ของการทดสอบ Sharpe) · หัวข้อต้นทุน ETF เสียทั้งสามแหล่ง",
+  "found": 8,
   "items": [
-    {
-      "t": "Bad Timing Does Not Cost Investors 15% of Their Funds' Returns (Fulkerson, Jordan, Riley & Yan, FAJ 82(3) 2026)",
-      "s": "ok",
-      "d": "ใช้ — Morningstar Mind the Gap รายงานช่องว่าง 1.2%/ปี (2015-2024) แต่งานนี้ใช้ตัวอย่างชุดเดียวกันได้ 0.10%/ปี ต่างกันราว 12 เท่า · อ่านได้แค่บทคัดย่อ เนื้อเต็มติด paywall จึงยังไม่รู้กลไก · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4904652"
-    },
-    {
-      "t": "Leverage efficiency (Peters & Adamou, 14 ก.ค. 2017, arXiv 1101.4548v2)",
-      "s": "ok",
-      "d": "ใช้ — ต้องมีข้อมูลยาวราว 40 ปีกว่าความคลาดเคลื่อนของเลเวอเรจที่เหมาะสมจะลงมาเท่ากับ 1 · บน S&P 500 62 ปี ได้ 1.17 (กรณีง่าย) / 1.00 (กรณีซับซ้อน) · https://arxiv.org/pdf/1101.4548v2"
-    },
-    {
-      "t": "The Measurement of Sequence of Returns Risk (Clare, Glover, Seaton, Smith & Thomas, 30 ม.ค. 2020)",
-      "s": "info",
-      "d": "เก็บ — ผลตอบแทนทบต้น 5% เท่ากัน แต่ลำดับต่างกันทำให้อัตราถอนได้ 12.33% / 6.28% / 22.77% · พันธบัตรล้วนมีโอกาสถอนต่ำกว่า 5% ถึง 19.07% แย่กว่าหุ้นล้วน 11.14% · โจทย์เป็นการถอนช่วงเกษียณ และข้อสรุปพิงตัวกรองแนวโน้มซึ่งเป็นสัญญาณ · https://eprints.whiterose.ac.uk/id/eprint/161455/1/The_Meaurement_of_Sequence_Risk.pdf"
-    }
+    { "t": "Set it and Forget it: Engineering Investment Habits with FinTech", "s": "ok", "d": "ใช้ — Gargano & Rossi (6 ต.ค. 2025) ข้อมูลแอปจริง 2021-2024: ช่องว่างผลตอบแทนคนฝากมือ 1.5%/ปี เทียบอัตโนมัติเต็มรูปแบบ 0%/ปี · การฝากมือวิ่งตามผลย้อนหลังถึง 6 เดือน การฝากตามกฎแทบไม่สัมพันธ์ · https://www.business.rutgers.edu/sites/default/files/documents/set-it-and-forget-it.pdf" },
+    { "t": "Revisiting Hypothesis Testing with the Sharpe Ratio", "s": "ok", "d": "ใช้ — O'Connor (Econ Journal Watch 21(1) มี.ค. 2024 น.113-155): Sharpe รายเดือน 0.15 vs 0.10 ที่ 30 ปีและ corr 0.80 ได้ power แค่ 0.32 · ต้อง 100 ปีถึงได้ 0.78 · https://econjwatch.org/file_download/1300/OConnorMar2024.pdf" },
+    { "t": "Dynamic Tracking Error and the Total Portfolio Approach", "s": "info", "d": "เก็บ — Alankar และคณะ (Janus Henderson, arXiv 2603.03213) เพดานความเสี่ยง 0.5-5% ต่างกัน 12 เท่าแต่ Sharpe ขยับแค่ 0.522-0.525 และ CI 95% ของ Sharpe กว้างราว 0.78 หน่วย · ไม่ผ่าน peer review ช่วงข้อมูลในเปเปอร์ไม่ตรงกันเอง · https://arxiv.org/pdf/2603.03213" }
   ],
   "extra": [
-    "Hsieh & Wong, On Frequency Dependent Log-Optimal Portfolio with Transaction Costs (arXiv 2301.02754v1) — ทิ้ง: ฐานเชิงประจักษ์เป็นข้อมูลนาทีของวันเดียว ตาราง 2-7 อ่านไม่ได้ · https://arxiv.org/pdf/2301.02754",
-    "Lee & Veld-Merkoulova, Myopic Loss Aversion and Stock Investments (JBF 70:235-246, 2016) — ทิ้งรอบนี้: สัมประสิทธิ์ตาราง 5-7 อ่านไม่ได้ ผู้เขียนเองว่าไม่ใช่ความเป็นเหตุเป็นผล · https://dspace.stir.ac.uk/bitstream/1893/23318/1/1-s2.0-S0378426616300401-main.pdf",
-    "Pegoraro, Sammon & Shim, Optimal Index-Linked Rebalancing with Anticipatory Trading (1 ส.ค. 2026) — ทิ้งรอบนี้: เป็นต้นทุนวันปรับดัชนีของกองทุนดัชนี ไม่ใช่ของบัญชีรายย่อย · https://www.financetheory.org/storage/pdf/papers/events/35th-meeting-at-carnegie-mellon-university-fall-2026/F26.S.Pegoraro.pdf",
-    "Hayley, Further Biases in Using Dollar-Weighted Returns (SSRN 3129701) — ทิ้งรอบนี้: อ่านได้แค่บทคัดย่อ และบทคัดย่อไม่มีตัวเลขเลย · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3129701",
-    "Chaudhuri, Burnham & Lo, An Empirical Evaluation of Tax-Loss Harvesting Alpha — ทิ้ง: ซ้ำ อ่านแล้ว 30 พ.ย. 2026 · https://dspace.mit.edu/bitstream/handle/1721.1/135992/SSRN-id3351382.pdf",
-    "Morningstar, Mind the Gap 2026 — ทิ้ง: ซ้ำกับสารบัญที่มีอยู่แล้ว 4 รอบ และรอบนี้ได้ฝั่งที่วิจารณ์มันมาแล้ว · https://www.morningstar.com/business/insights/research/mind-the-gap",
-    "Neuberger Berman, Tax Alpha — ทิ้ง: เอกสารการตลาดของบริษัทจัดการกองทุน",
-    "ไม่นับเป็นของที่หามาได้เพราะไม่เข้าเกณฑ์แหล่งตั้งแต่แรก: หน้าอธิบาย swap/overnight financing ของ CFD ทั้งชุด (lunaro, tradetime, cfd.guide, mql5 ฯลฯ) · หน้าอธิบายอคติผู้รอดชีวิตทั้งชุด (susanpotter, inferensys, quantmemo ฯลฯ) · Meketa Rebalancing · T. Rowe Price sequence-of-returns · Pfau & Kitces rising equity glide path"
+    "Harvey & Liu, Evaluating Trading Strategies, JPM 40(5) 2014 น.108-118 — เปิดอ่านครบ แต่วิธี haircut ซ้ำกับฉบับ 2015 ที่เก็บไว้แล้ว · ใหม่คือ haircut จริง 37/100/49% บน 484 กลยุทธ์ S&P Capital IQ และ PBO 0.45 ของ 200 กลยุทธ์สุ่ม · https://people.duke.edu/~charvey/Research/Published_Papers/P116_Evaluating_trading_strategies.pdf",
+    "Krohn, Mueller & Whelan, Foreign Exchange Fixings and Returns Around the Clock, Bank of Canada SWP 2021-48 — ทิ้ง เพราะเนื้อหลักเป็นสัญญาณเข้าออกระหว่างวันรอบเวลา fixing ขัดกฎปิดการล่า edge · https://www.bankofcanada.ca/wp-content/uploads/2021/10/swp2021-48.pdf",
+    "Morningstar, What Is the Total Cost of Owning an ETF? — ทิ้ง เปิดไม่ได้ client_error · https://www.morningstar.com/funds/what-is-total-cost-owning-an-etf",
+    "Vanguard ISGTAP_112022 เอกสารพอร์ตที่คำนึงภาษี — ทิ้ง ลิงก์คืนหน้า 404 ของ Vanguard เอง · https://corporate.vanguard.com/content/dam/corp/research/pdf/ISGTAP_112022_online.pdf",
+    "Vanguard, five factors make up total ETF costs — ทิ้ง URL คืนหน้ารวมบทความ ไม่ใช่ตัวบทความ · https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/five-factors-make-up-total-etf-costs.html"
   ],
-  "note": "ข้อควรระวัง: ชิ้นที่ได้ป้ายใช้ชิ้นที่ 1 อ่านได้แค่บทคัดย่อ เลข 0.10%/ปี มาจากบทคัดย่อของงานที่ผ่าน peer review แต่ยังไม่เห็นวิธีคำนวณ ก่อนเอาไปเขียนในเอกสารแผนควรหาเนื้อเต็มก่อน · ชิ้นที่ 2 อ่านคำต่อคำได้ ~39,900/53,800 ตัวอักษร ตัวเลขจากส่วนสรุปของเครื่องมือไม่ถูกนำมาใช้ · ชิ้นที่ 3 มีตัวกรองแนวโน้ม 10 เดือนอยู่ในตัวงาน ตัวเลขฝั่งนั้นถูกกันออกโดยเจตนาตามกฎปิดการล่า edge ถึง 25 ธ.ค. 2026 · ยังหางานที่วัดต้นทุน swap ของบัญชี CFD รายย่อยเป็นตัวเลขไม่ได้ สองวันติด"
+  "note": "ตัวเลขทุกตัวมาจากไฟล์ที่เปิดอ่านจริง ตัวที่อ่านได้แค่สรุปของเครื่องมือถูกทำเครื่องหมายห้ามอ้างไว้ในโน้ตฉบับเต็ม 2026-12-14.md · หัวข้อต้นทุนรวมของการถือ ETF ยังไม่มีผลรายงาน เพราะทั้งสามแหล่งที่พยายามเปิดเสียหมด ไม่ใช่เพราะไม่มีของ · ชิ้นที่ได้ป้ายใช้ 2 ชิ้นต้องย้ายเข้า 32_Literature ด้วยมือตอนปิดสัปดาห์วันศุกร์"
 }
