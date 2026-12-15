@@ -1,20 +1,33 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-14T11:27:31Z",
+  "generated": "2026-12-15T11:30:28.546747+00:00",
   "status": "ok",
-  "headline": "หามาได้ 8 ชิ้น เลือก 3 — เข้าเกณฑ์ใช้ 2 ชิ้น (ช่องว่างพฤติกรรมจากการตั้งฝากอัตโนมัติ · power ของการทดสอบ Sharpe) · หัวข้อต้นทุน ETF เสียทั้งสามแหล่ง",
-  "found": 8,
+  "headline": "หามาได้ 9 ชิ้น เลือก 3 — เข้าเกณฑ์ใช้ครบ 3: จำนวนหุ้นที่พอสำหรับการกระจาย · รายได้ปล่อยยืมหุ้นของ ETF · ภาษีและ VAT ค่านายหน้าฝั่งไทย",
+  "found": 9,
   "items": [
-    { "t": "Set it and Forget it: Engineering Investment Habits with FinTech", "s": "ok", "d": "ใช้ — Gargano & Rossi (6 ต.ค. 2025) ข้อมูลแอปจริง 2021-2024: ช่องว่างผลตอบแทนคนฝากมือ 1.5%/ปี เทียบอัตโนมัติเต็มรูปแบบ 0%/ปี · การฝากมือวิ่งตามผลย้อนหลังถึง 6 เดือน การฝากตามกฎแทบไม่สัมพันธ์ · https://www.business.rutgers.edu/sites/default/files/documents/set-it-and-forget-it.pdf" },
-    { "t": "Revisiting Hypothesis Testing with the Sharpe Ratio", "s": "ok", "d": "ใช้ — O'Connor (Econ Journal Watch 21(1) มี.ค. 2024 น.113-155): Sharpe รายเดือน 0.15 vs 0.10 ที่ 30 ปีและ corr 0.80 ได้ power แค่ 0.32 · ต้อง 100 ปีถึงได้ 0.78 · https://econjwatch.org/file_download/1300/OConnorMar2024.pdf" },
-    { "t": "Dynamic Tracking Error and the Total Portfolio Approach", "s": "info", "d": "เก็บ — Alankar และคณะ (Janus Henderson, arXiv 2603.03213) เพดานความเสี่ยง 0.5-5% ต่างกัน 12 เท่าแต่ Sharpe ขยับแค่ 0.522-0.525 และ CI 95% ของ Sharpe กว้างราว 0.78 หน่วย · ไม่ผ่าน peer review ช่วงข้อมูลในเปเปอร์ไม่ตรงกันเอง · https://arxiv.org/pdf/2603.03213" }
+    {
+      "t": "Raju & Agarwalla (IIMA WP 2021-02-02) — จำนวนหุ้นที่พอสำหรับการกระจาย (อินเดีย)",
+      "s": "ok",
+      "d": "ใช้ — ลดความเสี่ยงที่กระจายได้ 90%: เฉลี่ย 20 ตัว แต่ระดับมั่นใจ 90% ต้อง 43-44 ตัว · ลด 95% ต้อง 96-98 ตัว · เทียบกับหุ้นรายตัว 13 ตัวใน VI ได้ตรง · https://www.iima.ac.in/sites/default/files/rnpfiles/8646889802021-02-02.pdf"
+    },
+    {
+      "t": "Blocher & Whaley (Vanderbilt 2014) — Passive Investing: The Role of Securities Lending",
+      "s": "ok",
+      "d": "ใช้ — ETF หารายได้ปล่อยยืมหุ้น 23-28 bps/ปี เทียบกับค่าธรรมเนียมถ่วงน้ำหนัก 26 bps และอาจไม่ถูกคืนเข้ากอง · ตรวจงบ SCHD/QQQM/SCHG ได้สัปดาห์นี้ · ข้อมูลเก่า 10 ปี · https://acfr.aut.ac.nz/__data/assets/pdf_file/0010/29917/WhaleyPassive-Investing.pdf"
+    },
+    {
+      "t": "SET — หน้าภาษีหลักทรัพย์ ตลาดหลักทรัพย์แห่งประเทศไทย",
+      "s": "ok",
+      "d": "ใช้ — VAT 7% บนค่านายหน้าซื้อขายหลักทรัพย์ เอาไปตรวจประตู G4 (ค่าธรรมเนียม DIME 0.13%) ว่ารวม VAT แล้วหรือยัง · เป็นข้อมูล ไม่ใช่คำปรึกษาภาษี · https://www.set.or.th/en/market/information/tax"
+    }
   ],
   "extra": [
-    "Harvey & Liu, Evaluating Trading Strategies, JPM 40(5) 2014 น.108-118 — เปิดอ่านครบ แต่วิธี haircut ซ้ำกับฉบับ 2015 ที่เก็บไว้แล้ว · ใหม่คือ haircut จริง 37/100/49% บน 484 กลยุทธ์ S&P Capital IQ และ PBO 0.45 ของ 200 กลยุทธ์สุ่ม · https://people.duke.edu/~charvey/Research/Published_Papers/P116_Evaluating_trading_strategies.pdf",
-    "Krohn, Mueller & Whelan, Foreign Exchange Fixings and Returns Around the Clock, Bank of Canada SWP 2021-48 — ทิ้ง เพราะเนื้อหลักเป็นสัญญาณเข้าออกระหว่างวันรอบเวลา fixing ขัดกฎปิดการล่า edge · https://www.bankofcanada.ca/wp-content/uploads/2021/10/swp2021-48.pdf",
-    "Morningstar, What Is the Total Cost of Owning an ETF? — ทิ้ง เปิดไม่ได้ client_error · https://www.morningstar.com/funds/what-is-total-cost-owning-an-etf",
-    "Vanguard ISGTAP_112022 เอกสารพอร์ตที่คำนึงภาษี — ทิ้ง ลิงก์คืนหน้า 404 ของ Vanguard เอง · https://corporate.vanguard.com/content/dam/corp/research/pdf/ISGTAP_112022_online.pdf",
-    "Vanguard, five factors make up total ETF costs — ทิ้ง URL คืนหน้ารวมบทความ ไม่ใช่ตัวบทความ · https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/five-factors-make-up-total-etf-costs.html"
+    "Blitz, Hanauer & Lohre — (I Cant Get No) Diversification: Why Twenty Stocks Are Not Enough (SSRN 7771338) · เก็บ-ไม่เลือก: เปิดได้แค่หน้า abstract ไม่มีตัวเลข ซ้ำหัวข้อกับชิ้นที่เลือก · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7771338",
+    "Honkanen — Securities Lending and Trading by Active and Passive Funds (HEC Paris, ม.ค. 2020) · เก็บ-ไม่เลือก: อ่านได้แค่ส่วนแรก เลขในส่วนสรุปขัดกันเอง · https://www.qmul.ac.uk/sef/media/econ/events/PekkaHONKANEN_jmp.pdf",
+    "Shaw — Portfolio Diversification Revisited (arXiv 2204.13398v1) · ทิ้ง: ผลเป็นจำนวน PCA component ไม่ใช่จำนวนหุ้น และตัวเลขในไฟล์ขัดกันเอง · https://arxiv.org/pdf/2204.13398",
+    "Alexeev & Tapon — Equity Portfolio Diversification: Evidence from Five Developed Markets (DP 2013-16) · ทิ้ง: เปิดไม่ได้ robots.txt ไม่อนุญาต · https://www.utas.edu.au/__data/assets/pdf_file/0020/436511/2013-16_Alexeev-and-Tapon-Equity-portfolio-diversification.pdf",
+    "Majumdar — How Noisy Is Your Tax Alpha? (SSRN 7699081) · ทิ้ง: เปิดไม่ได้ client_error ไม่ได้แม้แต่บทคัดย่อ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7699081",
+    "Chaudhuri, Burnham & Lo — An Empirical Evaluation of Tax-Loss Harvesting Alpha · ทิ้ง: ซ้ำ มีใน research-index.md อยู่แล้ว · https://dspace.mit.edu/bitstream/handle/1721.1/135992/SSRN-id3351382.pdf"
   ],
-  "note": "ตัวเลขทุกตัวมาจากไฟล์ที่เปิดอ่านจริง ตัวที่อ่านได้แค่สรุปของเครื่องมือถูกทำเครื่องหมายห้ามอ้างไว้ในโน้ตฉบับเต็ม 2026-12-14.md · หัวข้อต้นทุนรวมของการถือ ETF ยังไม่มีผลรายงาน เพราะทั้งสามแหล่งที่พยายามเปิดเสียหมด ไม่ใช่เพราะไม่มีของ · ชิ้นที่ได้ป้ายใช้ 2 ชิ้นต้องย้ายเข้า 32_Literature ด้วยมือตอนปิดสัปดาห์วันศุกร์"
+  "note": "ขอบเขตรอบนี้จำกัดที่ต้นทุน/ภาษี การกระจาย และโครงพอร์ตระยะยาว ตามกฎปิดการล่า edge ถึง 25 ธ.ค. 2026 — ไม่มีการหากลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ · 2 ใน 9 ชิ้นเปิดอ่านไม่ได้เลยจึงตัดทิ้ง ไม่ได้อ้างอิงเนื้อหา · ชิ้นที่ได้ป้ายใช้ทั้ง 3 ต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
 }
