@@ -1,35 +1,37 @@
 {
-  "ranAt": "2026-12-14T14:41:11.528Z",
+  "ranAt": "2026-12-15T19:46:31.588Z",
   "ok": true,
-  "model": "gemini-flash-lite-latest",
+  "model": "gemini-flash-latest",
   "grounded": false,
-  "articlesRead": 8,
+  "articlesRead": 10,
   "articlesFailed": [],
-  "citedUrls": 8,
+  "citedUrls": 10,
   "modelsFailed": [
     "gemini-3.8-flash+search: HTTP 429 — {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \",\n ",
-    "gemini-3.8-flash: HTTP 503 — {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "gemini-3.5-flash-lite: HTTP 503 — {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "gemini-flash-latest: HTTP 503 — {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    "gemini-3.8-flash: This operation was aborted",
+    "gemini-3.5-flash-lite: HTTP 503 — {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
   ],
-  "chars": 1747,
-  "paragraphs": 6,
-  "headlines": 66,
+  "chars": 868,
+  "paragraphs": 2,
+  "headlines": 70,
   "prices": 7,
-  "qualityWarnings": [],
+  "qualityWarnings": [
+    "ไม่มีย่อหน้า \"มุมมอง:\" ที่แยกการตีความออกมา",
+    "ได้แค่ 2 ย่อหน้า"
+  ],
   "feedsOk": [
-    "CNBC Markets (3)",
+    "CNBC Markets (6)",
     "CNBC Top (12)",
-    "CNBC Finance (1)",
+    "CNBC Finance (3)",
     "MarketWatch Top (10)",
     "Investing หุ้น (10)",
     "Investing โภคภัณฑ์ (10)",
-    "Investing ค่าเงิน (4)",
-    "Investing คริปโต (4)",
+    "Investing ค่าเงิน (8)",
+    "Investing คริปโต (9)",
     "Federal Reserve (12)"
   ],
   "feedsFailed": [
     "CoinDesk: HTTP 429"
   ],
-  "elapsed": "10.7s"
+  "elapsed": "139.3s"
 }
