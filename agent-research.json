@@ -1,33 +1,41 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-15T11:30:28.546747+00:00",
+  "generated": "2026-12-16T11:31:23+00:00",
   "status": "ok",
-  "headline": "หามาได้ 9 ชิ้น เลือก 3 — เข้าเกณฑ์ใช้ครบ 3: จำนวนหุ้นที่พอสำหรับการกระจาย · รายได้ปล่อยยืมหุ้นของ ETF · ภาษีและ VAT ค่านายหน้าฝั่งไทย",
-  "found": 9,
+  "headline": "หามาได้ 14 ชิ้น เปิดอ่านจริง 5 · เข้าเกณฑ์ใช้ 2 ชิ้น: ต้นทุนคำสั่ง limit ของรายย่อย กับเส้นฐาน drawdown ที่ควรเป็น",
+  "found": 14,
   "items": [
     {
-      "t": "Raju & Agarwalla (IIMA WP 2021-02-02) — จำนวนหุ้นที่พอสำหรับการกระจาย (อินเดีย)",
+      "t": "Retail Limit Orders (Anand, Samadi, Sokobin & Venkataraman, Review of Finance 30(2) 2026)",
       "s": "ok",
-      "d": "ใช้ — ลดความเสี่ยงที่กระจายได้ 90%: เฉลี่ย 20 ตัว แต่ระดับมั่นใจ 90% ต้อง 43-44 ตัว · ลด 95% ต้อง 96-98 ตัว · เทียบกับหุ้นรายตัว 13 ตัวใน VI ได้ตรง · https://www.iima.ac.in/sites/default/files/rnpfiles/8646889802021-02-02.pdf"
+      "d": "ใช้ — IS ของ limit −8 bp เทียบ marketable +1.1 bp แต่ฟิลล์แค่ 65% เทียบใกล้ 100% · ส่วนต่าง 5 bp เมื่อวางหลังราคาในระยะ 5× spread และ 22 bp เมื่อวางไกลกว่านั้น · เอาไปเทียบ IS ของตัวเองได้ · https://portal.northernfinanceassociation.org/viewp.php?n=2240186032"
     },
     {
-      "t": "Blocher & Whaley (Vanderbilt 2014) — Passive Investing: The Role of Securities Lending",
+      "t": "On the Maximum Drawdown of a Brownian Motion (Magdon-Ismail, Atiya, Pratap & Abu-Mostafa, 2003)",
       "s": "ok",
-      "d": "ใช้ — ETF หารายได้ปล่อยยืมหุ้น 23-28 bps/ปี เทียบกับค่าธรรมเนียมถ่วงน้ำหนัก 26 bps และอาจไม่ถูกคืนเข้ากอง · ตรวจงบ SCHD/QQQM/SCHG ได้สัปดาห์นี้ · ข้อมูลเก่า 10 ปี · https://acfr.aut.ac.nz/__data/assets/pdf_file/0010/29917/WhaleyPassive-Investing.pdf"
+      "d": "ใช้ — drift ศูนย์ E[MDD] = 1.2533·σ√T · drawdown คาดหวังโตแบบ T → √T → log T ตาม drift · ตัวอย่าง S&P500 MDD จริง 46.28 เทียบคาดหวัง 44.56 · เทียบ drawdown จริงของพอร์ตกับเส้นฐานได้สัปดาห์นี้ · https://www.cs.rpi.edu/~magdon/ps/journal/drawdown_journal.pdf"
     },
     {
-      "t": "SET — หน้าภาษีหลักทรัพย์ ตลาดหลักทรัพย์แห่งประเทศไทย",
-      "s": "ok",
-      "d": "ใช้ — VAT 7% บนค่านายหน้าซื้อขายหลักทรัพย์ เอาไปตรวจประตู G4 (ค่าธรรมเนียม DIME 0.13%) ว่ารวม VAT แล้วหรือยัง · เป็นข้อมูล ไม่ใช่คำปรึกษาภาษี · https://www.set.or.th/en/market/information/tax"
+      "t": "Sequence Risk: Is It Really a Big Deal? (Estrada, IESE, ต.ค. 2020)",
+      "s": "info",
+      "d": "เก็บ — เป็นช่วงถอนเงินหลังเกษียณ ยังไม่ใช่สถานะตอนนี้ แต่วิธีสับลำดับผลตอบแทนหมื่นรอบยืมมาทดสอบ equity curve ได้หลัง 25 ธ.ค. · ล้มเหลว 4/91 ช่วง = 4.4% · สหสัมพันธ์กับ 15 ปีแรก 0.91 · https://blog.iese.edu/jestrada/files/2020/09/SoRR.pdf"
     }
   ],
   "extra": [
-    "Blitz, Hanauer & Lohre — (I Cant Get No) Diversification: Why Twenty Stocks Are Not Enough (SSRN 7771338) · เก็บ-ไม่เลือก: เปิดได้แค่หน้า abstract ไม่มีตัวเลข ซ้ำหัวข้อกับชิ้นที่เลือก · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7771338",
-    "Honkanen — Securities Lending and Trading by Active and Passive Funds (HEC Paris, ม.ค. 2020) · เก็บ-ไม่เลือก: อ่านได้แค่ส่วนแรก เลขในส่วนสรุปขัดกันเอง · https://www.qmul.ac.uk/sef/media/econ/events/PekkaHONKANEN_jmp.pdf",
-    "Shaw — Portfolio Diversification Revisited (arXiv 2204.13398v1) · ทิ้ง: ผลเป็นจำนวน PCA component ไม่ใช่จำนวนหุ้น และตัวเลขในไฟล์ขัดกันเอง · https://arxiv.org/pdf/2204.13398",
-    "Alexeev & Tapon — Equity Portfolio Diversification: Evidence from Five Developed Markets (DP 2013-16) · ทิ้ง: เปิดไม่ได้ robots.txt ไม่อนุญาต · https://www.utas.edu.au/__data/assets/pdf_file/0020/436511/2013-16_Alexeev-and-Tapon-Equity-portfolio-diversification.pdf",
-    "Majumdar — How Noisy Is Your Tax Alpha? (SSRN 7699081) · ทิ้ง: เปิดไม่ได้ client_error ไม่ได้แม้แต่บทคัดย่อ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7699081",
-    "Chaudhuri, Burnham & Lo — An Empirical Evaluation of Tax-Loss Harvesting Alpha · ทิ้ง: ซ้ำ มีใน research-index.md อยู่แล้ว · https://dspace.mit.edu/bitstream/handle/1721.1/135992/SSRN-id3351382.pdf"
+    "Chaudhuri, Burnham & Lo — An Empirical Evaluation of Tax-Loss-Harvesting Alpha (เปิดอ่านแล้ว · ป้ายเก็บ เพราะอิงภาษีสหรัฐ+wash-sale ใช้กับพอร์ตไทยไม่ได้ · กฎที่ยืมได้: 1% turnover/ปี = 0.5 bp) https://dspace.mit.edu/bitstream/handle/1721.1/135992/SSRN-id3351382.pdf",
+    "NBIM Discussion Note 01/2018 — No-Trade Band Rebalancing Rules (เปิดอ่านแล้ว · ป้ายเก็บ เพราะตัวเลขแบนด์กลางๆ อ่านไม่ได้ และเอกสารห้ามใช้เป็นค่าประมาณระดับ) https://www.nbim.no/contentassets/8cb41f89dce345f5a6a295238f7872fb/no-trade-band-rebalancing-rules-expected-returns-and-transaction-costs.pdf",
+    "Choufani — Maximum Drawdown Under Power Laws (ตัดก่อนเปิด · ซ้ำหมวดกับ Magdon-Ismail) https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7025058",
+    "Leland — Optimal Asset Rebalancing in the Presence of Transactions Costs (ตัดก่อนเปิด · ซ้ำหมวด rebalancing) https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7958",
+    "Clare & Glover — The Measurement of Sequence Risk (ตัด · ทีมนี้เข้าสารบัญแล้ว 2026-12-13 และ 2026-12-04) https://eprints.whiterose.ac.uk/id/eprint/161455/1/The_Meaurement_of_Sequence_Risk.pdf",
+    "The Impact of Rebalancing Strategies on ETF Portfolio Performance, JRFM 17(12) 533 (ตัดก่อนเปิด · ซ้ำหมวด rebalancing) https://www.mdpi.com/1911-8074/17/12/533",
+    "Albota — Optimal Rebalancing Strategy Using Dynamic Programming, MIT WP (ตัดก่อนเปิด · ซ้ำหมวด rebalancing) https://web.mit.edu/albota/www/SSRN-id639284.pdf",
+    "Optimal Rebalancing for Institutional Portfolios, JPM Winter 2006 (ตัดก่อนเปิด · ซ้ำหมวด rebalancing) https://people.csail.mit.edu/fan/papers/JPM_Winter2006_opt_rebalancing.pdf",
+    "The Kitces Report Vol.2 2015 — Rebalancing Strategies For Your Portfolios (ตัด · practitioner ไม่ peer review) https://benchmarkfg.com/wp-content/uploads/2025/05/Rebalancing-Strategies-For-Your-Portfolios-1.pdf",
+    "Daryanani — Opportunistic Rebalancing, FPA Journal (ตัดก่อนเปิด · นิตยสารวิชาชีพ ซ้ำหมวด) https://www.financialplanningassociation.org/sites/default/files/2020-05/9%20Opportunistic%20Rebalancing%20A%20New%20Paradigm%20for%20Wealth%20Managers.pdf",
+    "Frank & Blanchett, JFP มิ.ย. 2010 (ตัดก่อนเปิด · ซ้ำหมวด sequence risk) https://www.financialplanningassociation.org/sites/default/files/2021-10/JUN10%20JFP%20Frank%20and%20Blanchett%20PDF.pdf",
+    "Lipson — Stock Splits, Liquidity and Limit Orders (ทิ้ง · นอกขอบเขต) https://www.darden.virginia.edu/sites/default/files/inline-files/Splits_2001_WP.pdf",
+    "FCA Says Only 12% of CFD Firms Changed Charges, Finance Magnates + ฉบับคัดลอกที่ coinspectator (ทิ้ง · ข่าวการค้า ไม่มีวิธีวัด · ต้นเรื่อง FCA review ทิ้งไปแล้ว 2026-11-14) https://www.financemagnates.com/forex/fca-says-only-12-of-cfd-firms-changed-charges-how-does-overnight-financing-fees-work/",
+    "หน้าอธิบายค่า swap/overnight financing ของเว็บโบรกและเว็บรีวิวโบรก — thinkinsights, thebrokerexplorer, topfxbrokersreview, fxnx, fxvexx, brokeratech (ทิ้ง · ขายของ ไม่มีวิธีวัด)"
   ],
-  "note": "ขอบเขตรอบนี้จำกัดที่ต้นทุน/ภาษี การกระจาย และโครงพอร์ตระยะยาว ตามกฎปิดการล่า edge ถึง 25 ธ.ค. 2026 — ไม่มีการหากลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ · 2 ใน 9 ชิ้นเปิดอ่านไม่ได้เลยจึงตัดทิ้ง ไม่ได้อ้างอิงเนื้อหา · ชิ้นที่ได้ป้ายใช้ทั้ง 3 ต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
+  "note": "ขอบเขตรอบนี้ไม่แตะกลยุทธ์ สัญญาณ หรือพารามิเตอร์ ตามคำสั่งปิดการล่า edge ถึง 25 ธ.ค. 2026 · เปิดอ่านเอกสารจริงทั้ง 5 ชิ้น ตัวเลขที่อ่านไม่ได้เขียนกำกับไว้ในโน้ตฉบับเต็ม · สูตรกรณี drift เป็นบวกของ Magdon-Ismail มีสัญลักษณ์เพี้ยนตอนสกัด ต้องเปิด PDF ยืนยันก่อนใช้ · 2 ชิ้นป้ายใช้ต้องย้ายเข้า 2BRAIN 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
 }
