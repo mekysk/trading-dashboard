@@ -1,41 +1,40 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-16T11:31:23+00:00",
+  "generated": "2026-12-17T18:31:09.915308+07:00",
   "status": "ok",
-  "headline": "หามาได้ 14 ชิ้น เปิดอ่านจริง 5 · เข้าเกณฑ์ใช้ 2 ชิ้น: ต้นทุนคำสั่ง limit ของรายย่อย กับเส้นฐาน drawdown ที่ควรเป็น",
-  "found": 14,
+  "headline": "หามาได้ 16 ชิ้น เปิดอ่านจริง 5 เลือก 3 — ใช้ 2 (ส่วนลดผลตอบแทนหลังตีพิมพ์ ~35% · เส้นฐานค่าธรรมเนียมกองทุนสหรัฐ 0.32%) เก็บ 1",
+  "found": 16,
   "items": [
     {
-      "t": "Retail Limit Orders (Anand, Samadi, Sokobin & Venkataraman, Review of Finance 30(2) 2026)",
+      "t": "Does Academic Research Destroy Stock Return Predictability?",
       "s": "ok",
-      "d": "ใช้ — IS ของ limit −8 bp เทียบ marketable +1.1 bp แต่ฟิลล์แค่ 65% เทียบใกล้ 100% · ส่วนต่าง 5 bp เมื่อวางหลังราคาในระยะ 5× spread และ 22 bp เมื่อวางไกลกว่านั้น · เอาไปเทียบ IS ของตัวเองได้ · https://portal.northernfinanceassociation.org/viewp.php?n=2240186032"
+      "d": "ใช้ — McLean & Pontiff (16 พ.ค. 2013, working paper) 82 ตัวแปรจาก 68 งาน ทำซ้ำได้ 72 ตัว: เสื่อมนอกกลุ่มตัวอย่าง ~10% (ไม่ต่างจากศูนย์) แต่หลังตีพิมพ์ ~35% → ใช้เป็นส่วนลดเวลาอ่านผลของสัญญาณที่มีเปเปอร์รองรับ · https://ivey.uwo.ca/media/3775549/pontiff.pdf"
     },
     {
-      "t": "On the Maximum Drawdown of a Brownian Motion (Magdon-Ismail, Atiya, Pratap & Abu-Mostafa, 2003)",
+      "t": "2026 US Fund Fee Study",
       "s": "ok",
-      "d": "ใช้ — drift ศูนย์ E[MDD] = 1.2533·σ√T · drawdown คาดหวังโตแบบ T → √T → log T ตาม drift · ตัวอย่าง S&P500 MDD จริง 46.28 เทียบคาดหวัง 44.56 · เทียบ drawdown จริงของพอร์ตกับเส้นฐานได้สัปดาห์นี้ · https://www.cs.rpi.edu/~magdon/ps/journal/drawdown_journal.pdf"
+      "d": "ใช้ — Evens & McCann (Morningstar, พ.ค. 2026, ข้อมูล ณ 31 ธ.ค. 2025) ค่าธรรมเนียมถ่วงน้ำหนักสินทรัพย์ 0.32% (จาก 0.80% ปี 2006) · passive 0.10% · ดัชนีกว้าง 0.09% · active 0.57% → เส้นฐานทาบกองที่ถืออยู่ · https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/bltceffe0d68d048b0a/6a076fcbc9bda1fb11c9f0a6/US_Fund_Fee_Study_2026.pdf"
     },
     {
-      "t": "Sequence Risk: Is It Really a Big Deal? (Estrada, IESE, ต.ค. 2020)",
+      "t": "Survivorship Bias in Emerging Market Small-Cap Indices (NIFTY Smallcap 250)",
       "s": "info",
-      "d": "เก็บ — เป็นช่วงถอนเงินหลังเกษียณ ยังไม่ใช่สถานะตอนนี้ แต่วิธีสับลำดับผลตอบแทนหมื่นรอบยืมมาทดสอบ equity curve ได้หลัง 25 ธ.ค. · ล้มเหลว 4/91 ช่วง = 4.4% · สหสัมพันธ์กับ 15 ปีแรก 0.91 · https://blog.iese.edu/jestrada/files/2020/09/SoRR.pdf"
+      "d": "เก็บ — Ranse (พ.ย. 2025, arXiv 2603.19380, ไม่ผ่าน peer review) ผลตอบแทนต่อปีสูงเกินจริง +4.94pp และ max DD ตื้นเกินจริง 6.4pp ถ้าใช้รายชื่อวันนี้ย้อนหลัง แต่ตัวเลขในไฟล์ขัดกันเองหลายจุด · https://arxiv.org/pdf/2603.19380"
     }
   ],
   "extra": [
-    "Chaudhuri, Burnham & Lo — An Empirical Evaluation of Tax-Loss-Harvesting Alpha (เปิดอ่านแล้ว · ป้ายเก็บ เพราะอิงภาษีสหรัฐ+wash-sale ใช้กับพอร์ตไทยไม่ได้ · กฎที่ยืมได้: 1% turnover/ปี = 0.5 bp) https://dspace.mit.edu/bitstream/handle/1721.1/135992/SSRN-id3351382.pdf",
-    "NBIM Discussion Note 01/2018 — No-Trade Band Rebalancing Rules (เปิดอ่านแล้ว · ป้ายเก็บ เพราะตัวเลขแบนด์กลางๆ อ่านไม่ได้ และเอกสารห้ามใช้เป็นค่าประมาณระดับ) https://www.nbim.no/contentassets/8cb41f89dce345f5a6a295238f7872fb/no-trade-band-rebalancing-rules-expected-returns-and-transaction-costs.pdf",
-    "Choufani — Maximum Drawdown Under Power Laws (ตัดก่อนเปิด · ซ้ำหมวดกับ Magdon-Ismail) https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7025058",
-    "Leland — Optimal Asset Rebalancing in the Presence of Transactions Costs (ตัดก่อนเปิด · ซ้ำหมวด rebalancing) https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7958",
-    "Clare & Glover — The Measurement of Sequence Risk (ตัด · ทีมนี้เข้าสารบัญแล้ว 2026-12-13 และ 2026-12-04) https://eprints.whiterose.ac.uk/id/eprint/161455/1/The_Meaurement_of_Sequence_Risk.pdf",
-    "The Impact of Rebalancing Strategies on ETF Portfolio Performance, JRFM 17(12) 533 (ตัดก่อนเปิด · ซ้ำหมวด rebalancing) https://www.mdpi.com/1911-8074/17/12/533",
-    "Albota — Optimal Rebalancing Strategy Using Dynamic Programming, MIT WP (ตัดก่อนเปิด · ซ้ำหมวด rebalancing) https://web.mit.edu/albota/www/SSRN-id639284.pdf",
-    "Optimal Rebalancing for Institutional Portfolios, JPM Winter 2006 (ตัดก่อนเปิด · ซ้ำหมวด rebalancing) https://people.csail.mit.edu/fan/papers/JPM_Winter2006_opt_rebalancing.pdf",
-    "The Kitces Report Vol.2 2015 — Rebalancing Strategies For Your Portfolios (ตัด · practitioner ไม่ peer review) https://benchmarkfg.com/wp-content/uploads/2025/05/Rebalancing-Strategies-For-Your-Portfolios-1.pdf",
-    "Daryanani — Opportunistic Rebalancing, FPA Journal (ตัดก่อนเปิด · นิตยสารวิชาชีพ ซ้ำหมวด) https://www.financialplanningassociation.org/sites/default/files/2020-05/9%20Opportunistic%20Rebalancing%20A%20New%20Paradigm%20for%20Wealth%20Managers.pdf",
-    "Frank & Blanchett, JFP มิ.ย. 2010 (ตัดก่อนเปิด · ซ้ำหมวด sequence risk) https://www.financialplanningassociation.org/sites/default/files/2021-10/JUN10%20JFP%20Frank%20and%20Blanchett%20PDF.pdf",
-    "Lipson — Stock Splits, Liquidity and Limit Orders (ทิ้ง · นอกขอบเขต) https://www.darden.virginia.edu/sites/default/files/inline-files/Splits_2001_WP.pdf",
-    "FCA Says Only 12% of CFD Firms Changed Charges, Finance Magnates + ฉบับคัดลอกที่ coinspectator (ทิ้ง · ข่าวการค้า ไม่มีวิธีวัด · ต้นเรื่อง FCA review ทิ้งไปแล้ว 2026-11-14) https://www.financemagnates.com/forex/fca-says-only-12-of-cfd-firms-changed-charges-how-does-overnight-financing-fees-work/",
-    "หน้าอธิบายค่า swap/overnight financing ของเว็บโบรกและเว็บรีวิวโบรก — thinkinsights, thebrokerexplorer, topfxbrokersreview, fxnx, fxvexx, brokeratech (ทิ้ง · ขายของ ไม่มีวิธีวัด)"
+    "Wu & Yang — Look-Ahead Bias and Point-in-Time Modeling in LLM-Based Financial Forecasting: A Survey (arXiv 2612.13003) — เก็บ-ไม่เลือก: สำรวจเชิงคุณภาพ ไม่มีตัวเลขว่าผลหดเท่าไรเมื่อตัด look-ahead ออก · https://arxiv.org/pdf/2612.13003",
+    "Gargano & Rossi — Set it and Forget it (6 ต.ค. 2025) — ทิ้ง: ซ้ำกับรายการ 2026-12-14 · https://www.business.rutgers.edu/sites/default/files/documents/set-it-and-forget-it.pdf",
+    "Does Peer-Reviewed Research Help Predict Stock Returns (arXiv 2212.10317) — ทิ้ง: ตัดก่อนเปิด ทับซ้อนชิ้นที่เลือกแล้ว · https://arxiv.org/pdf/2212.10317",
+    "arXiv 2601.13770 (เรื่อง look-ahead bias ตามผลค้น ยืนยันชื่อไม่ได้) — ทิ้ง: ยืนยันตัวงานไม่ได้ · https://arxiv.org/abs/2601.13770",
+    "Carhart, Carpenter, Lynch & Musto — survivor bias กองทุนรวม — ทิ้ง: ซ้ำหัวข้อ + เป็นฝั่งกองทุนรวม · https://pages.stern.nyu.edu/~jcarpen0/pdfs/CarhartCarpenterLynchMusto.pdf",
+    "On Drawdown-Modulated Feedback Control in Stock Trading (arXiv 1710.01503) — ทิ้ง: เป็นกฎปรับขนาดสถานะ ขัดกฎปิดล่า edge ถึง 25 ธ.ค. · https://arxiv.org/pdf/1710.01503",
+    "Busseti, Ryu & Boyd — Risk-Constrained Kelly Gambling (arXiv 1603.06183) — ทิ้ง: ซ้ำกับ 2026-11-19 · https://arxiv.org/pdf/1603.06183",
+    "arXiv 2603.09219 (walk-forward/overfitting 2026) — ทิ้ง: ยืนยันผู้เขียนไม่ได้ + หมวดนี้มีของแล้ว 3 ชิ้น · https://arxiv.org/pdf/2603.09219",
+    "arXiv 2604.15531 — ทิ้ง: ยืนยันชื่อเรื่อง/ผู้เขียนไม่ได้ก่อนเปิด · https://arxiv.org/pdf/2604.15531.pdf",
+    "Vanguard — Tuning frequency for rebalancing (หน้าสรุปบนเว็บ) — ทิ้ง: ไม่ใช่ตัวเปเปอร์ + หมวดรีบาลานซ์ซ้ำ 5 รายการ · https://externalcrewnet.vanguard.com/content/corporatesite/us/en/corp/articles/tuning-frequency-for-rebalancing.html",
+    "OSC — Retail Execution Quality (ต.ค. 2026) — ทิ้ง: ประกาศหัวข้อให้ทุนวิจัย ไม่มีตัวเลข · https://www.osc.ca/sites/default/files/2026-10/research-grant-competition-2026-retail-execution-quality.pdf",
+    "FCA — Consumer engagement evidence review — ทิ้ง: ทบทวนเชิงนโยบาย ไม่มีตัวเลขเทียบพอร์ตได้ · https://www.fca.org.uk/publication/external-research/consumer-engagement-evidence-review.pdf",
+    "Duffy et al. — Retirement Planning (UC Irvine) — ทิ้ง: ทดลองในแล็บเรื่องวางแผนเกษียณ นอกห้าหัวข้อในขอบเขต · https://sites.socsci.uci.edu/~duffy/papers/RetirementPlanning.pdf"
   ],
-  "note": "ขอบเขตรอบนี้ไม่แตะกลยุทธ์ สัญญาณ หรือพารามิเตอร์ ตามคำสั่งปิดการล่า edge ถึง 25 ธ.ค. 2026 · เปิดอ่านเอกสารจริงทั้ง 5 ชิ้น ตัวเลขที่อ่านไม่ได้เขียนกำกับไว้ในโน้ตฉบับเต็ม · สูตรกรณี drift เป็นบวกของ Magdon-Ismail มีสัญลักษณ์เพี้ยนตอนสกัด ต้องเปิด PDF ยืนยันก่อนใช้ · 2 ชิ้นป้ายใช้ต้องย้ายเข้า 2BRAIN 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
+  "note": "ขอบเขตจำกัดที่ ต้นทุน/ช่องว่างพฤติกรรม/การจัดขนาดความเสี่ยง/ระเบียบวิธีทดสอบ/โครงพอร์ตระยะยาว — ปิดการล่า edge ถึง 25 ธ.ค. 2026 จึงไม่เสนอกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ · ตัวเลขทุกตัวอ่านจากไฟล์จริง ส่วนที่อ่านไม่ได้ระบุไว้ในโน้ตฉบับเต็มว่าห้ามอ้าง · ค่าธรรมเนียม/ภาษีเป็นข้อมูล ไม่ใช่คำปรึกษาวิชาชีพ · ชิ้นป้ายใช้ 2 ชิ้นต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
 }
