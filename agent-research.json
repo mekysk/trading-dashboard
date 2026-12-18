@@ -1,40 +1,36 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-17T18:31:09.915308+07:00",
+  "generated": "2026-12-18T11:32:46Z",
   "status": "ok",
-  "headline": "หามาได้ 16 ชิ้น เปิดอ่านจริง 5 เลือก 3 — ใช้ 2 (ส่วนลดผลตอบแทนหลังตีพิมพ์ ~35% · เส้นฐานค่าธรรมเนียมกองทุนสหรัฐ 0.32%) เก็บ 1",
-  "found": 16,
+  "headline": "หามา 6 เปิดอ่านครบ 6 · เข้าเกณฑ์ใช้ 2 ชิ้น (ต้นทุนปรับสมดุลระดับ bp · ไม้บรรทัดค่าธรรมเนียมกองทุน ESMA) · เก็บ 1 · ทิ้ง 3",
+  "found": 6,
   "items": [
     {
-      "t": "Does Academic Research Destroy Stock Return Predictability?",
+      "t": "El Bernoussi & Rockinger (2023) Rebalancing with transaction costs — FMPM 37:121-160",
       "s": "ok",
-      "d": "ใช้ — McLean & Pontiff (16 พ.ค. 2013, working paper) 82 ตัวแปรจาก 68 งาน ทำซ้ำได้ 72 ตัว: เสื่อมนอกกลุ่มตัวอย่าง ~10% (ไม่ต่างจากศูนย์) แต่หลังตีพิมพ์ ~35% → ใช้เป็นส่วนลดเวลาอ่านผลของสัญญาณที่มีเปเปอร์รองรับ · https://ivey.uwo.ca/media/3775549/pontiff.pdf"
+      "d": "ใช้ — กำไรจากการปรับสมดุลอยู่ระดับ bp (1.35 bp/ปี กรณีแกว่ง 3%/เดือน · ~60 bp/ปี จาก autocorrelation) และแพ้ถือเฉยเมื่อ ρ > −(Sharpe)² เอาไปวางเทียบกับค่าธรรมเนียมต่อรอบของพอร์ตได้เลย · https://link.springer.com/content/pdf/10.1007/s11408-022-00419-6.pdf"
     },
     {
-      "t": "2026 US Fund Fee Study",
+      "t": "ESMA (6 พ.ย. 2025) Report on total costs of investing in UCITS and AIFs",
       "s": "ok",
-      "d": "ใช้ — Evens & McCann (Morningstar, พ.ค. 2026, ข้อมูล ณ 31 ธ.ค. 2025) ค่าธรรมเนียมถ่วงน้ำหนักสินทรัพย์ 0.32% (จาก 0.80% ปี 2006) · passive 0.10% · ดัชนีกว้าง 0.09% · active 0.57% → เส้นฐานทาบกองที่ถืออยู่ · https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/bltceffe0d68d048b0a/6a076fcbc9bda1fb11c9f0a6/US_Fund_Fee_Study_2026.pdf"
+      "d": "ใช้ — ไม้บรรทัดต้นทุนรวมต่อปี: UCITS รายย่อย 0.5% (passive bond) ถึง 2% (active equity) · 50-200 ยูโรต่อเงิน 10,000 · ค่าจัดจำหน่ายกิน 48% ของต้นทุนรวม · https://www.esma.europa.eu/sites/default/files/2025-11/ESMA50-1949966494-3918_Report_on_total_costs_of_investing_in_UCITS_and_AIFs.pdf"
     },
     {
-      "t": "Survivorship Bias in Emerging Market Small-Cap Indices (NIFTY Smallcap 250)",
+      "t": "Hsieh, Chang & Chen (arXiv 2504.20116v1) Compounding Effects in Leveraged ETFs",
       "s": "info",
-      "d": "เก็บ — Ranse (พ.ย. 2025, arXiv 2603.19380, ไม่ผ่าน peer review) ผลตอบแทนต่อปีสูงเกินจริง +4.94pp และ max DD ตื้นเกินจริง 6.4pp ถ้าใช้รายชื่อวันนี้ย้อนหลัง แต่ตัวเลขในไฟล์ขัดกันเองหลายจุด · https://arxiv.org/pdf/2603.19380"
+      "d": "เก็บ — เครื่องหมายของผลทบต้นตาม autocorrelation ไม่ใช่ติดลบเสมอ และ SD > mean ทุกช่อง แต่ทฤษฎีสมมติว่าไม่มีค่าธรรมเนียมและไม่มี tracking error เทียบของจริงไม่ได้ · https://arxiv.org/abs/2504.20116v1"
     }
   ],
   "extra": [
-    "Wu & Yang — Look-Ahead Bias and Point-in-Time Modeling in LLM-Based Financial Forecasting: A Survey (arXiv 2612.13003) — เก็บ-ไม่เลือก: สำรวจเชิงคุณภาพ ไม่มีตัวเลขว่าผลหดเท่าไรเมื่อตัด look-ahead ออก · https://arxiv.org/pdf/2612.13003",
-    "Gargano & Rossi — Set it and Forget it (6 ต.ค. 2025) — ทิ้ง: ซ้ำกับรายการ 2026-12-14 · https://www.business.rutgers.edu/sites/default/files/documents/set-it-and-forget-it.pdf",
-    "Does Peer-Reviewed Research Help Predict Stock Returns (arXiv 2212.10317) — ทิ้ง: ตัดก่อนเปิด ทับซ้อนชิ้นที่เลือกแล้ว · https://arxiv.org/pdf/2212.10317",
-    "arXiv 2601.13770 (เรื่อง look-ahead bias ตามผลค้น ยืนยันชื่อไม่ได้) — ทิ้ง: ยืนยันตัวงานไม่ได้ · https://arxiv.org/abs/2601.13770",
-    "Carhart, Carpenter, Lynch & Musto — survivor bias กองทุนรวม — ทิ้ง: ซ้ำหัวข้อ + เป็นฝั่งกองทุนรวม · https://pages.stern.nyu.edu/~jcarpen0/pdfs/CarhartCarpenterLynchMusto.pdf",
-    "On Drawdown-Modulated Feedback Control in Stock Trading (arXiv 1710.01503) — ทิ้ง: เป็นกฎปรับขนาดสถานะ ขัดกฎปิดล่า edge ถึง 25 ธ.ค. · https://arxiv.org/pdf/1710.01503",
-    "Busseti, Ryu & Boyd — Risk-Constrained Kelly Gambling (arXiv 1603.06183) — ทิ้ง: ซ้ำกับ 2026-11-19 · https://arxiv.org/pdf/1603.06183",
-    "arXiv 2603.09219 (walk-forward/overfitting 2026) — ทิ้ง: ยืนยันผู้เขียนไม่ได้ + หมวดนี้มีของแล้ว 3 ชิ้น · https://arxiv.org/pdf/2603.09219",
-    "arXiv 2604.15531 — ทิ้ง: ยืนยันชื่อเรื่อง/ผู้เขียนไม่ได้ก่อนเปิด · https://arxiv.org/pdf/2604.15531.pdf",
-    "Vanguard — Tuning frequency for rebalancing (หน้าสรุปบนเว็บ) — ทิ้ง: ไม่ใช่ตัวเปเปอร์ + หมวดรีบาลานซ์ซ้ำ 5 รายการ · https://externalcrewnet.vanguard.com/content/corporatesite/us/en/corp/articles/tuning-frequency-for-rebalancing.html",
-    "OSC — Retail Execution Quality (ต.ค. 2026) — ทิ้ง: ประกาศหัวข้อให้ทุนวิจัย ไม่มีตัวเลข · https://www.osc.ca/sites/default/files/2026-10/research-grant-competition-2026-retail-execution-quality.pdf",
-    "FCA — Consumer engagement evidence review — ทิ้ง: ทบทวนเชิงนโยบาย ไม่มีตัวเลขเทียบพอร์ตได้ · https://www.fca.org.uk/publication/external-research/consumer-engagement-evidence-review.pdf",
-    "Duffy et al. — Retirement Planning (UC Irvine) — ทิ้ง: ทดลองในแล็บเรื่องวางแผนเกษียณ นอกห้าหัวข้อในขอบเขต · https://sites.socsci.uci.edu/~duffy/papers/RetirementPlanning.pdf"
+    "White, A Reality Check for Data Snooping — Econometrica 68(5) ก.ย. 2000 น.1097-1126 · ทิ้ง ซ้ำกับ Sullivan Timmermann & White 1999 (โน้ต 2026-11-16) และ Romano & Wolf StepM (2026-11-20) · ส่วนที่อ่านยืนยันได้ไม่มีผลเชิงประจักษ์ · https://users.ssc.wisc.edu/~bhansen/718/White2000.pdf",
+    "Padmanabhan, Panis & Tardiff (2017) Ability of Investors to Time Purchases and Sales of Mutual Funds · ทิ้ง ซ้ำกับรายการ 2026-11-21 (ได้เพิ่มว่ากองเป้าหมายวันเกษียณช่องว่างติดลบ −0.60%) · https://www.dol.gov/sites/dolgov/files/EBSA/researchers/analysis/retirement/the-ability-of-investors-to-time-purchases-and-sales-of-mutual-funds.pdf",
+    "Russ, Social trading, correlated retail investing and non-fundamental speculation — Bundesbank DP 29/2025 · ทิ้ง เปิด PDF ไม่ได้ อ่านได้แค่หน้าแนะนำ จึงไม่อ้างเนื้อหา · https://www.bundesbank.de/en/publications/research/discussion-papers/social-trading-correlated-retail-investing-and-non-fundamental-speculation-967886",
+    "ไม่ได้เปิดอ่าน: Annexes to Market Report — Costs and Performance of EU Retail Investment Products (ESMA50-1949966494-4048, มี.ค. 2026) · คิวแรกของพรุ่งนี้ น่าจะมีผลตอบแทนสุทธิตามช่วงถือครองที่ฉบับ 3918 ไม่มี · https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4048_Annexes_to_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf",
+    "ไม่ได้เปิดอ่าน: Morningstar, The More Investors Traded, the Worse They Performed · เสี่ยงซ้ำ Mind the Gap · https://global.morningstar.com/en-nd/personal-finance/more-investors-traded-worse-they-performed",
+    "ไม่ได้เปิดอ่าน: Morningstar, Vanguard Target-Date Fund Investors Bought (and Sold) Themselves an Extra $23 Billion · https://www.morningstar.com/funds/vanguard-target-date-fund-investors-bought-sold-themselves-an-extra-23-billion",
+    "ไม่ได้เปิดอ่าน: CEPR, Copy trading platforms and risk taking (บทความแนะนำงาน ไม่ใช่ตัวเปเปอร์) · https://cepr.org/article/copy-trading-platforms-and-risk-taking",
+    "ไม่ได้เปิดอ่าน: VoxEU, Social media interactions and biases in investment decisions · https://voxeu.org/system/files/2023-02/Social%20media%20interactions%20and%20biases%20in%20investment%20decisions.pdf",
+    "ไม่ได้เปิดอ่าน: OSC, Gamification Revisited: New Experimental Findings in Retail Investing · https://osc.ca/en/gamification-revisited-new-experimental-findings-retail-investing"
   ],
-  "note": "ขอบเขตจำกัดที่ ต้นทุน/ช่องว่างพฤติกรรม/การจัดขนาดความเสี่ยง/ระเบียบวิธีทดสอบ/โครงพอร์ตระยะยาว — ปิดการล่า edge ถึง 25 ธ.ค. 2026 จึงไม่เสนอกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ · ตัวเลขทุกตัวอ่านจากไฟล์จริง ส่วนที่อ่านไม่ได้ระบุไว้ในโน้ตฉบับเต็มว่าห้ามอ้าง · ค่าธรรมเนียม/ภาษีเป็นข้อมูล ไม่ใช่คำปรึกษาวิชาชีพ · ชิ้นป้ายใช้ 2 ชิ้นต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
+  "note": "เครื่องมือดึง PDF ได้ข้อความจริงแค่ส่วนต้นของแต่ละไฟล์ ตัวเลขที่ยกมาในรายงานคือส่วนที่ยืนยันจากข้อความจริง ส่วนที่มาจากบทสรุปเครื่องสกัดทำเครื่องหมาย [ยังไม่ยืนยัน] ไว้ในโน้ตฉบับเต็ม ห้ามใช้ก่อนเปิดตรวจเอง · ไม่มีชิ้นไหนเสนอสัญญาณหรือพารามิเตอร์ใหม่ ตามคำสั่งปิดการล่า edge ถึง 25 ธ.ค. 2026 · ชิ้นป้ายใช้ 2 ชิ้นต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
 }
