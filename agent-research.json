@@ -1,36 +1,31 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-18T11:32:46Z",
+  "generated": "2026-12-19T11:36:17.521539Z",
   "status": "ok",
-  "headline": "หามา 6 เปิดอ่านครบ 6 · เข้าเกณฑ์ใช้ 2 ชิ้น (ต้นทุนปรับสมดุลระดับ bp · ไม้บรรทัดค่าธรรมเนียมกองทุน ESMA) · เก็บ 1 · ทิ้ง 3",
-  "found": 6,
+  "headline": "หามา 7 เปิดอ่านได้จริง 4 · ใช้ 1 เก็บ 2 ทิ้ง 4 · ชิ้นเด่นให้อสมการวัดชุดทดสอบ walk-forward ของตัวเองได้",
+  "found": 7,
   "items": [
     {
-      "t": "El Bernoussi & Rockinger (2023) Rebalancing with transaction costs — FMPM 37:121-160",
+      "t": "The Impossible Trinity of Time-Series Validation (Li, ก.ย. 2026)",
       "s": "ok",
-      "d": "ใช้ — กำไรจากการปรับสมดุลอยู่ระดับ bp (1.35 bp/ปี กรณีแกว่ง 3%/เดือน · ~60 bp/ปี จาก autocorrelation) และแพ้ถือเฉยเมื่อ ρ > −(Sharpe)² เอาไปวางเทียบกับค่าธรรมเนียมต่อรอบของพอร์ตได้เลย · https://link.springer.com/content/pdf/10.1007/s11408-022-00419-6.pdf"
+      "d": "ใช้ — strictly causal ต้อง α + β ≤ 1 · แบ่ง m ก้อนครอบคลุมทั้งเส้นได้ข้อมูลเทรนเฉลี่ยไม่เกิน (m−1)/(2m) < 1/2 · เอาไปวัด walk-forward ของตัวเองได้สัปดาห์นี้ · https://arxiv.org/html/2609.29530"
     },
     {
-      "t": "ESMA (6 พ.ย. 2025) Report on total costs of investing in UCITS and AIFs",
-      "s": "ok",
-      "d": "ใช้ — ไม้บรรทัดต้นทุนรวมต่อปี: UCITS รายย่อย 0.5% (passive bond) ถึง 2% (active equity) · 50-200 ยูโรต่อเงิน 10,000 · ค่าจัดจำหน่ายกิน 48% ของต้นทุนรวม · https://www.esma.europa.eu/sites/default/files/2025-11/ESMA50-1949966494-3918_Report_on_total_costs_of_investing_in_UCITS_and_AIFs.pdf"
-    },
-    {
-      "t": "Hsieh, Chang & Chen (arXiv 2504.20116v1) Compounding Effects in Leveraged ETFs",
+      "t": "Fractional Growth Portfolio Investment (Brockwell, 2021)",
       "s": "info",
-      "d": "เก็บ — เครื่องหมายของผลทบต้นตาม autocorrelation ไม่ใช่ติดลบเสมอ และ SD > mean ทุกช่อง แต่ทฤษฎีสมมติว่าไม่มีค่าธรรมเนียมและไม่มี tracking error เทียบของจริงไม่ได้ · https://arxiv.org/abs/2504.20116v1"
+      "d": "เก็บ — α=0.30 ผันผวน 0.176 maxDD 41.9% เทียบ Kelly เต็ม 0.594/89.8% · หุ้น 3 เท่าได้อัตราเติบโตเท่าหุ้นเปล่าแต่ maxDD 96.4% · ตัดต้นทุนธุรกรรมและความคลาดเคลื่อนการประมาณทิ้งหมด · https://arxiv.org/pdf/2109.10814"
+    },
+    {
+      "t": "Beyond Agent Architecture: Execution Assumptions (Yao & Zheng, มิ.ย. 2026)",
+      "s": "info",
+      "d": "เก็บ — โครงไล่ต้นทุน 0/10/25 bps บน turnover ลอกมาใช้ได้ แต่ตารางผลอ่านไม่ได้ เปิด PDF ซ้ำติด PROVENANCE_REQUIRED · https://arxiv.org/html/2606.08285v1"
     }
   ],
   "extra": [
-    "White, A Reality Check for Data Snooping — Econometrica 68(5) ก.ย. 2000 น.1097-1126 · ทิ้ง ซ้ำกับ Sullivan Timmermann & White 1999 (โน้ต 2026-11-16) และ Romano & Wolf StepM (2026-11-20) · ส่วนที่อ่านยืนยันได้ไม่มีผลเชิงประจักษ์ · https://users.ssc.wisc.edu/~bhansen/718/White2000.pdf",
-    "Padmanabhan, Panis & Tardiff (2017) Ability of Investors to Time Purchases and Sales of Mutual Funds · ทิ้ง ซ้ำกับรายการ 2026-11-21 (ได้เพิ่มว่ากองเป้าหมายวันเกษียณช่องว่างติดลบ −0.60%) · https://www.dol.gov/sites/dolgov/files/EBSA/researchers/analysis/retirement/the-ability-of-investors-to-time-purchases-and-sales-of-mutual-funds.pdf",
-    "Russ, Social trading, correlated retail investing and non-fundamental speculation — Bundesbank DP 29/2025 · ทิ้ง เปิด PDF ไม่ได้ อ่านได้แค่หน้าแนะนำ จึงไม่อ้างเนื้อหา · https://www.bundesbank.de/en/publications/research/discussion-papers/social-trading-correlated-retail-investing-and-non-fundamental-speculation-967886",
-    "ไม่ได้เปิดอ่าน: Annexes to Market Report — Costs and Performance of EU Retail Investment Products (ESMA50-1949966494-4048, มี.ค. 2026) · คิวแรกของพรุ่งนี้ น่าจะมีผลตอบแทนสุทธิตามช่วงถือครองที่ฉบับ 3918 ไม่มี · https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4048_Annexes_to_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf",
-    "ไม่ได้เปิดอ่าน: Morningstar, The More Investors Traded, the Worse They Performed · เสี่ยงซ้ำ Mind the Gap · https://global.morningstar.com/en-nd/personal-finance/more-investors-traded-worse-they-performed",
-    "ไม่ได้เปิดอ่าน: Morningstar, Vanguard Target-Date Fund Investors Bought (and Sold) Themselves an Extra $23 Billion · https://www.morningstar.com/funds/vanguard-target-date-fund-investors-bought-sold-themselves-an-extra-23-billion",
-    "ไม่ได้เปิดอ่าน: CEPR, Copy trading platforms and risk taking (บทความแนะนำงาน ไม่ใช่ตัวเปเปอร์) · https://cepr.org/article/copy-trading-platforms-and-risk-taking",
-    "ไม่ได้เปิดอ่าน: VoxEU, Social media interactions and biases in investment decisions · https://voxeu.org/system/files/2023-02/Social%20media%20interactions%20and%20biases%20in%20investment%20decisions.pdf",
-    "ไม่ได้เปิดอ่าน: OSC, Gamification Revisited: New Experimental Findings in Retail Investing · https://osc.ca/en/gamification-revisited-new-experimental-findings-retail-investing"
+    "Sullivan, Timmermann & White (ต.ค. 1998) LSE FMG DP 303 Data-Snooping and the Bootstrap — ทิ้ง ซ้ำกับที่เข้าสารบัญแล้ว 2026-11-16 และ 2026-12-10 · https://eprints.lse.ac.uk/119144/1/dp303.pdf",
+    "Arian, Norouzi Mobarekeh & Seco (พ.ย. 2024) Backtest Overfitting in the Machine Learning Era — ทิ้งรอบนี้ เปิดได้แค่บทคัดย่อ ไม่มีตัวเลข ยังเป็นตัวเต็งรอบหน้า · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4778909",
+    "Abbade & Costa (มี.ค. 2026) Realistic Market Impact Modeling for RL Trading Environments — ทิ้งรอบนี้ ตัวเต็มติด PROVENANCE_REQUIRED · https://arxiv.org/abs/2603.29086",
+    "Souza (มี.ค. 2026) Performance-Driven Causal Signal Engineering — ทิ้ง เป็นงานสร้างสัญญาณ ชนคำสั่งปิดล่า edge · ผลทั้งหมดต้นทุนศูนย์ · ไม่มีการแก้ multiple testing · https://arxiv.org/pdf/2603.13638"
   ],
-  "note": "เครื่องมือดึง PDF ได้ข้อความจริงแค่ส่วนต้นของแต่ละไฟล์ ตัวเลขที่ยกมาในรายงานคือส่วนที่ยืนยันจากข้อความจริง ส่วนที่มาจากบทสรุปเครื่องสกัดทำเครื่องหมาย [ยังไม่ยืนยัน] ไว้ในโน้ตฉบับเต็ม ห้ามใช้ก่อนเปิดตรวจเอง · ไม่มีชิ้นไหนเสนอสัญญาณหรือพารามิเตอร์ใหม่ ตามคำสั่งปิดการล่า edge ถึง 25 ธ.ค. 2026 · ชิ้นป้ายใช้ 2 ชิ้นต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
+  "note": "รอบนี้ขอเปิด PDF ซ้ำเพื่อยืนยันตาราง 2 ครั้งแล้วไม่ผ่าน (PROVENANCE_REQUIRED — รอบที่รันเองไม่มีคนกดอนุมัติ) ตัวเลขในโน้ตจึงกำกับ [ยืนยัน]/[ยังไม่ยืนยัน]/[อ่านไม่ได้] ไว้ทุกตัว · ชิ้นที่ได้ป้ายใช้ 1 ชิ้น ต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
 }
