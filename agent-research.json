@@ -1,31 +1,36 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-19T11:36:17.521539Z",
+  "generated": "2026-12-20T11:32:59Z",
   "status": "ok",
-  "headline": "หามา 7 เปิดอ่านได้จริง 4 · ใช้ 1 เก็บ 2 ทิ้ง 4 · ชิ้นเด่นให้อสมการวัดชุดทดสอบ walk-forward ของตัวเองได้",
-  "found": 7,
+  "headline": "หามา 12 เปิดอ่านจริงได้ 5 · ใช้ 2 (ตัววัด spread จาก OHLC ของ JFE 2024 · ไวท์เปเปอร์ปรับสัดส่วนพอร์ตของ Meketa) · เก็บ 1 (เพดานขนาดไม้จาก drawdown)",
+  "found": 12,
   "items": [
     {
-      "t": "The Impossible Trinity of Time-Series Validation (Li, ก.ย. 2026)",
+      "t": "EDGE — วัด bid-ask spread จากราคา เปิด/สูง/ต่ำ/ปิด (Ardia, Guidotti & Kroencke, JFE 161 (2024) 103916)",
       "s": "ok",
-      "d": "ใช้ — strictly causal ต้อง α + β ≤ 1 · แบ่ง m ก้อนครอบคลุมทั้งเส้นได้ข้อมูลเทรนเฉลี่ยไม่เกิน (m−1)/(2m) < 1/2 · เอาไปวัด walk-forward ของตัวเองได้สัปดาห์นี้ · https://arxiv.org/html/2609.29530"
+      "d": "ใช้ — peer review จริงชิ้นเดียวของรอบนี้ · วัดต้นทุนที่จ่ายจริงได้จากข้อมูล OHLC ที่มีอยู่แล้ว ไม่ต้องซื้อ tick · spread ที่ประกาศเป็นราวสองเท่าของที่จ่ายจริง · รายนาทีให้สหสัมพันธ์ 88.79% เทียบรายวัน 56.17% · โค้ดฟรี · ข้อควรระวัง ไม่มีตัวเลข FX เลย · https://irf.fhnw.ch/bitstreams/e8c469d2-9c64-4004-8e87-53ee091f0cb1/download"
     },
     {
-      "t": "Fractional Growth Portfolio Investment (Brockwell, 2021)",
-      "s": "info",
-      "d": "เก็บ — α=0.30 ผันผวน 0.176 maxDD 41.9% เทียบ Kelly เต็ม 0.594/89.8% · หุ้น 3 เท่าได้อัตราเติบโตเท่าหุ้นเปล่าแต่ maxDD 96.4% · ตัดต้นทุนธุรกรรมและความคลาดเคลื่อนการประมาณทิ้งหมด · https://arxiv.org/pdf/2109.10814"
+      "t": "Rebalancing — ไวท์เปเปอร์ Meketa ต.ค. 2026 (Benham & Shaw)",
+      "s": "ok",
+      "d": "ใช้ — 60/40 ปี 1979-2026 · รายปีให้ผลตอบแทนหลังหักต้นทุนสูงสุดในแบบปฏิทิน รายเดือนไวต่อค่าธรรมเนียมที่สุด · ถ้าไม่ปรับเลย หุ้นเกิน 65% ใน 85% ของเดือน · ผู้เขียนย้ำเองว่าเป้าหมายคือคุมความเสี่ยง ไม่ใช่เพิ่มผลตอบแทน · ไม่ใช่ peer review และตัวเลขตารางยังไม่ยืนยัน · https://meketa.com/wp-content/uploads/2026/10/MEKETA_Rebalancing.pdf"
     },
     {
-      "t": "Beyond Agent Architecture: Execution Assumptions (Yao & Zheng, มิ.ย. 2026)",
+      "t": "On Control of Drawdown: Robust Invariance and Optimality (Hsieh, arXiv 2609.23272v1, ก.ย. 2026)",
       "s": "info",
-      "d": "เก็บ — โครงไล่ต้นทุน 0/10/25 bps บน turnover ลอกมาใช้ได้ แต่ตารางผลอ่านไม่ได้ เปิด PDF ซ้ำติด PROVENANCE_REQUIRED · https://arxiv.org/html/2606.08285v1"
+      "d": "เก็บ — ให้เพดานขนาดไม้ต่อก้าว M(k) = (dmax - d(k))/(1 - d(k)) ที่หดเองเมื่อ drawdown ลึกขึ้น ใช้เป็นกฎคุมความเสี่ยงได้ ไม่ใช่กลยุทธ์ · แต่งานไม่รายงานตัวเลขผลลัพธ์เลยและทดสอบ in-sample คู่เดียว · การรับประกันขาดทันทีถ้าตลาดหลุดช่วงที่กำหนด · https://arxiv.org/pdf/2609.23272"
     }
   ],
   "extra": [
-    "Sullivan, Timmermann & White (ต.ค. 1998) LSE FMG DP 303 Data-Snooping and the Bootstrap — ทิ้ง ซ้ำกับที่เข้าสารบัญแล้ว 2026-11-16 และ 2026-12-10 · https://eprints.lse.ac.uk/119144/1/dp303.pdf",
-    "Arian, Norouzi Mobarekeh & Seco (พ.ย. 2024) Backtest Overfitting in the Machine Learning Era — ทิ้งรอบนี้ เปิดได้แค่บทคัดย่อ ไม่มีตัวเลข ยังเป็นตัวเต็งรอบหน้า · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4778909",
-    "Abbade & Costa (มี.ค. 2026) Realistic Market Impact Modeling for RL Trading Environments — ทิ้งรอบนี้ ตัวเต็มติด PROVENANCE_REQUIRED · https://arxiv.org/abs/2603.29086",
-    "Souza (มี.ค. 2026) Performance-Driven Causal Signal Engineering — ทิ้ง เป็นงานสร้างสัญญาณ ชนคำสั่งปิดล่า edge · ผลทั้งหมดต้นทุนศูนย์ · ไม่มีการแก้ multiple testing · https://arxiv.org/pdf/2603.13638"
+    "Chen — The Economic Consequences of Lower Retail Trading Costs · ทิ้ง: เปิดไม่ได้เลย (client_error) น่าเสียดายเพราะตรงขอบเขตอันดับ 1 · https://chingtsechen.com/papers/JMP_draft.pdf",
+    "Mir & Shrestha — Quantifying Backtest Overfitting from Information Leakage (SSRN 7029819) · ทิ้ง: เปิดได้แค่หน้า landing อ่านได้เฉพาะบทคัดย่อ · รอบหน้าถ้าเปิด PDF ได้มีโอกาสขึ้นเป็นใช้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7029819",
+    "Yin & Zou — Buying the Dip in Retail Trading (ก.ค. 2026) · ทิ้ง: อ่านได้จริงแต่วัดแค่กระแสเงินรวม ไม่มีผลตอบแทนหรือต้นทุนของนักลงทุนให้เทียบ · https://www.econ.cuhk.edu.hk/wp-content/uploads/2026/09/XiaoYin.pdf",
+    "Sekine & Wunsch — Minimizing Benchmark-Relative Drawdown Duration (arXiv 2607.11335v1) · ทิ้ง: ชื่อเรื่องใน abstract กับ PDF ไม่ตรงกัน ตัวเลขยืนยันไม่ได้ และโจทย์เป็นของผู้จัดการกองทุน · https://arxiv.org/abs/2607.11335v1",
+    "Drawdown Risk Beyond Brownian Motion (arXiv 2608.00127) · ทิ้ง: ตัดก่อนเปิด ซ้ำหัวข้อกับ Hsieh ที่อ่านตัวจริงแล้ว · https://arxiv.org/abs/2608.00127",
+    "Odegaard — Trading costs, Spread measures (บันทึกคำบรรยาย 23 พ.ย. 2026) · ทิ้ง: ตัดก่อนเปิด เป็นสไลด์สอน ซ้ำหัวข้อกับ EDGE · https://ba-odegaard.no/teach/notes/liquidity_estimators/spread/spread_lectures.pdf",
+    "de Silva et al. — Losing is optional: retail option trading · ทิ้ง: ตัดก่อนเปิด ออปชันไม่ใช่เครื่องมือในพอร์ต · https://www.timdesilva.me/files/papers/losing_optional.pdf",
+    "Glover — Heterogeneous Retail Investors and their Trading Behavior (SSRN 7435979) · ทิ้ง: ตัดก่อนเปิด ลิงก์ SSRN แบบเดียวกับที่พิสูจน์แล้วว่าเปิดตัวเต็มไม่ได้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7435979",
+    "arXiv 2602.00080 · ทิ้ง: ตัดก่อนเปิด ชื่อเรื่องเป็นข้อความตัวอย่างในแม่แบบวารสารที่ยังไม่ได้กรอก · https://arxiv.org/pdf/2602.00080"
   ],
-  "note": "รอบนี้ขอเปิด PDF ซ้ำเพื่อยืนยันตาราง 2 ครั้งแล้วไม่ผ่าน (PROVENANCE_REQUIRED — รอบที่รันเองไม่มีคนกดอนุมัติ) ตัวเลขในโน้ตจึงกำกับ [ยืนยัน]/[ยังไม่ยืนยัน]/[อ่านไม่ได้] ไว้ทุกตัว · ชิ้นที่ได้ป้ายใช้ 1 ชิ้น ต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์"
+  "note": "เปิดอ่านเป็นข้อความจริงได้ 5 จาก 7 ชิ้นที่พยายามเปิด · เครื่องมือดึง PDF ได้เป็นข้อความจริงแค่ราว 40,000 ตัวอักษรแรก ส่วนที่เหลือเป็นบทสรุปที่เครื่องสกัด ตัวเลขที่ยังไม่ยืนยันถูกกำกับไว้ในโน้ตฉบับเต็มแล้ว ห้ามนำไปใช้ก่อนเปิดตรวจเอง · ชิ้นที่ได้ป้ายใช้ 2 ชิ้น ต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์ · ปิดการล่า edge ถึง 25 ธ.ค. 2026 ไม่มีชิ้นไหนที่เลือกเสนอสัญญาณ กลยุทธ์ หรือพารามิเตอร์เข้าออกใหม่"
 }
