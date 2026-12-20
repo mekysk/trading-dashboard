@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T19:10:00+07:00",
+  "generated": "2026-12-20T19:20:00+07:00",
   "earnings": [
     {
       "sym": "CRM",
@@ -39,35 +39,25 @@
       "period": "Q2 FY27",
       "date": "2026-12-14",
       "when": "amc",
+      "eps": 2.04,
+      "epsEst": 1.89,
+      "rev": 22089,
+      "revEst": 21320,
+      "src": "https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/"
+    },
+    {
+      "sym": "NFLX",
+      "period": "Q4 2026",
+      "date": "2027-01-21",
+      "when": "amc",
       "eps": null,
-      "epsEst": 1.88,
+      "epsEst": 0.67,
       "rev": null,
-      "revEst": 21310,
-      "src": "https://finviz.com/news/431409/oracles-cloud-surge-faces-cash-flow-test-after-stocks-42-plunge-since-last-report"
+      "revEst": 13450,
+      "src": "https://earningswhispers.com/stocks/NFLX"
     }
   ],
   "events": [
-    {
-      "date": "2026-11-25",
-      "cat": "macro",
-      "title": "เงินเฟ้อ PCE เดือน ต.ค. (ดัชนีที่เฟดใช้อ้างอิง)",
-      "impact": "high",
-      "src": "https://www.bea.gov/index.php/news/schedule/full"
-    },
-    {
-      "date": "2026-11-25",
-      "cat": "macro",
-      "title": "GDP สหรัฐฯ Q3 2026 (ประมาณการครั้งที่สอง)",
-      "impact": "med",
-      "src": "https://www.bea.gov/index.php/news/schedule/full"
-    },
-    {
-      "date": "2026-11-27",
-      "cat": "crypto",
-      "title": "วันหมดอายุออปชัน Bitcoin รายเดือน (Deribit)",
-      "impact": "low",
-      "src": "https://www.mexc.com/crypto-pulse/article/bitcoin-options-expiry-calendar-162666"
-    },
     {
       "date": "2026-12-04",
       "cat": "macro",
@@ -165,6 +155,13 @@
       "title": "ดัชนีราคาผู้ผลิตสหรัฐฯ (PPI) เดือน ธ.ค.",
       "impact": "med",
       "src": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "date": "2027-01-27",
+      "cat": "macro",
+      "title": "FOMC ประกาศดอกเบี้ย + แถลงข่าว (ประชุม 26-27 ม.ค.)",
+      "impact": "high",
+      "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     }
   ]
 }
