@@ -1,36 +1,35 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-20T11:32:59Z",
+  "generated": "2026-12-21T18:32:17+07:00",
   "status": "ok",
-  "headline": "หามา 12 เปิดอ่านจริงได้ 5 · ใช้ 2 (ตัววัด spread จาก OHLC ของ JFE 2024 · ไวท์เปเปอร์ปรับสัดส่วนพอร์ตของ Meketa) · เก็บ 1 (เพดานขนาดไม้จาก drawdown)",
-  "found": 12,
+  "headline": "หามา 11 เปิดอ่านจริง 7 เลือก 3 — ต้นทุนการส่งคำสั่งรายย่อย 1 ชิ้น ระเบียบวิธีทดสอบ 2 ชิ้นที่เถียงกันเอง",
+  "found": 11,
   "items": [
     {
-      "t": "EDGE — วัด bid-ask spread จากราคา เปิด/สูง/ต่ำ/ปิด (Ardia, Guidotti & Kroencke, JFE 161 (2024) 103916)",
+      "t": "Dyhrberg, Shkilko & Werner — The Retail Execution Quality Landscape (29 ก.ย. 2023)",
       "s": "ok",
-      "d": "ใช้ — peer review จริงชิ้นเดียวของรอบนี้ · วัดต้นทุนที่จ่ายจริงได้จากข้อมูล OHLC ที่มีอยู่แล้ว ไม่ต้องซื้อ tick · spread ที่ประกาศเป็นราวสองเท่าของที่จ่ายจริง · รายนาทีให้สหสัมพันธ์ 88.79% เทียบรายวัน 56.17% · โค้ดฟรี · ข้อควรระวัง ไม่มีตัวเลข FX เลย · https://irf.fhnw.ch/bitstreams/e8c469d2-9c64-4004-8e87-53ee091f0cb1/download"
+      "d": "ใช้ — วัดราคาที่ดีขึ้นเป็น % ของ spread ที่ประกาศ: 24% ผ่าน wholesaler (S&P 500 47%) vs 3% ผ่านตลาด · spread ที่จ่ายจริง 49.06 vs 46.98 bps · คำสั่ง <$5,000 ได้ NBBO หรือดีกว่า 99% แต่ >$64,000 เหลือ 86% · http://faculty.bus.olemiss.edu/rvanness/Speakers/Presentations%202023-2024/Shkilko-retail_new.pdf"
     },
     {
-      "t": "Rebalancing — ไวท์เปเปอร์ Meketa ต.ค. 2026 (Benham & Shaw)",
+      "t": "Coqueret — Forking paths in financial economics (arXiv 2401.08606)",
       "s": "ok",
-      "d": "ใช้ — 60/40 ปี 1979-2026 · รายปีให้ผลตอบแทนหลังหักต้นทุนสูงสุดในแบบปฏิทิน รายเดือนไวต่อค่าธรรมเนียมที่สุด · ถ้าไม่ปรับเลย หุ้นเกิน 65% ใน 85% ของเดือน · ผู้เขียนย้ำเองว่าเป้าหมายคือคุมความเสี่ยง ไม่ใช่เพิ่มผลตอบแทน · ไม่ใช่ peer review และตัวเลขตารางยังไม่ยืนยัน · https://meketa.com/wp-content/uploads/2026/10/MEKETA_Rebalancing.pdf"
+      "d": "ใช้ — เพิ่มองศาอิสระ 1 ข้อ ช่วงค่า t กว้างขึ้นอย่างน้อย 30% · เกณฑ์ t ที่ 5%: bootstrap 4.5 → ใช้ทางเดินทั้งหมดอย่างน้อย 8.2 เทียบ Harvey et al. 3.0 · https://arxiv.org/pdf/2401.08606"
     },
     {
-      "t": "On Control of Drawdown: Robust Invariance and Optimality (Hsieh, arXiv 2609.23272v1, ก.ย. 2026)",
-      "s": "info",
-      "d": "เก็บ — ให้เพดานขนาดไม้ต่อก้าว M(k) = (dmax - d(k))/(1 - d(k)) ที่หดเองเมื่อ drawdown ลึกขึ้น ใช้เป็นกฎคุมความเสี่ยงได้ ไม่ใช่กลยุทธ์ · แต่งานไม่รายงานตัวเลขผลลัพธ์เลยและทดสอบ in-sample คู่เดียว · การรับประกันขาดทันทีถ้าตลาดหลุดช่วงที่กำหนด · https://arxiv.org/pdf/2609.23272"
+      "t": "Chen — Do t-Statistic Hurdles Need to be Raised? (arXiv 2204.10275v4)",
+      "s": "ok",
+      "d": "ใช้ — อีกฝั่งของชิ้นบน: FDR มากสุด 22% ที่ 95% · ค่า t เอนขึ้นมากสุด 28% · เกณฑ์คุม FDR 5% ช่วง 0-3.0 (90% CI) ทำให้ 1.96 ตกกลางช่วง · https://arxiv.org/pdf/2204.10275"
     }
   ],
   "extra": [
-    "Chen — The Economic Consequences of Lower Retail Trading Costs · ทิ้ง: เปิดไม่ได้เลย (client_error) น่าเสียดายเพราะตรงขอบเขตอันดับ 1 · https://chingtsechen.com/papers/JMP_draft.pdf",
-    "Mir & Shrestha — Quantifying Backtest Overfitting from Information Leakage (SSRN 7029819) · ทิ้ง: เปิดได้แค่หน้า landing อ่านได้เฉพาะบทคัดย่อ · รอบหน้าถ้าเปิด PDF ได้มีโอกาสขึ้นเป็นใช้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7029819",
-    "Yin & Zou — Buying the Dip in Retail Trading (ก.ค. 2026) · ทิ้ง: อ่านได้จริงแต่วัดแค่กระแสเงินรวม ไม่มีผลตอบแทนหรือต้นทุนของนักลงทุนให้เทียบ · https://www.econ.cuhk.edu.hk/wp-content/uploads/2026/09/XiaoYin.pdf",
-    "Sekine & Wunsch — Minimizing Benchmark-Relative Drawdown Duration (arXiv 2607.11335v1) · ทิ้ง: ชื่อเรื่องใน abstract กับ PDF ไม่ตรงกัน ตัวเลขยืนยันไม่ได้ และโจทย์เป็นของผู้จัดการกองทุน · https://arxiv.org/abs/2607.11335v1",
-    "Drawdown Risk Beyond Brownian Motion (arXiv 2608.00127) · ทิ้ง: ตัดก่อนเปิด ซ้ำหัวข้อกับ Hsieh ที่อ่านตัวจริงแล้ว · https://arxiv.org/abs/2608.00127",
-    "Odegaard — Trading costs, Spread measures (บันทึกคำบรรยาย 23 พ.ย. 2026) · ทิ้ง: ตัดก่อนเปิด เป็นสไลด์สอน ซ้ำหัวข้อกับ EDGE · https://ba-odegaard.no/teach/notes/liquidity_estimators/spread/spread_lectures.pdf",
-    "de Silva et al. — Losing is optional: retail option trading · ทิ้ง: ตัดก่อนเปิด ออปชันไม่ใช่เครื่องมือในพอร์ต · https://www.timdesilva.me/files/papers/losing_optional.pdf",
-    "Glover — Heterogeneous Retail Investors and their Trading Behavior (SSRN 7435979) · ทิ้ง: ตัดก่อนเปิด ลิงก์ SSRN แบบเดียวกับที่พิสูจน์แล้วว่าเปิดตัวเต็มไม่ได้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7435979",
-    "arXiv 2602.00080 · ทิ้ง: ตัดก่อนเปิด ชื่อเรื่องเป็นข้อความตัวอย่างในแม่แบบวารสารที่ยังไม่ได้กรอก · https://arxiv.org/pdf/2602.00080"
+    "López de Prado — What is the False Discovery Rate in Finance? (SSRN 6543458) · เก็บ อ่านได้แค่บทคัดย่อ FDR \"สูงกว่า 80%\" · https://papers.ssrn.com/abstract=6543458",
+    "Quantica Capital — The Investor Timing Gap in Trend-Following (ก.ย. 2026) · ทิ้ง ปกพิมพ์ FOR MARKETING PURPOSES ONLY · https://www.belmontinvestments.com/cimg/file/articles/pdf/260930%20-%20quantica%20timing%20gap.pdf",
+    "Ernst & Spatt — Retail Investors and Trading Execution (Annu. Rev. Fin. Econ. 18:547-562, 2026) · ทิ้ง เปิดได้แค่บทคัดย่อ ไม่มีตัวเลข · https://www.annualreviews.org/content/journals/10.1146/annurev-financial-111424-124712",
+    "Yin, Miki, Lesnichenko & Gural — Implementation Risk in Portfolio Backtesting (arXiv 2603.20319v1) · ทิ้ง ซ้ำกับ 2026-11-19 · https://arxiv.org/html/2603.20319v1",
+    "Clapham, Ewald & Gomber — Retail Order Flow Segmentation, Price Improvements and Market Quality: Xetra (SSRN 6414558) · ทิ้ง ตัดก่อนเปิด ทับหัวข้อกับชิ้นที่เลือก · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6414558",
+    "Guimaraes & Kimura — The Factor Zoo Revisited (SSRN 6628840) · ทิ้ง ตัดก่อนเปิด เอนไปทางหาปัจจัย ชนขอบเขตที่ล็อกไว้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6628840",
+    "Öner — The Factor Zoo and the Replication Debate (SSRN 7744680) · ทิ้ง ตัดก่อนเปิด ซ้ำหัวข้อกับ Hou, Xue & Zhang · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7744680",
+    "Backtest overfitting in the machine learning era (ScienceDirect S0950705124011110) · ทิ้ง ตัดก่อนเปิด หน้า abs + ซ้ำกับ Arian et al. 2026-12-19 · https://www.sciencedirect.com/science/article/abs/pii/S0950705124011110"
   ],
-  "note": "เปิดอ่านเป็นข้อความจริงได้ 5 จาก 7 ชิ้นที่พยายามเปิด · เครื่องมือดึง PDF ได้เป็นข้อความจริงแค่ราว 40,000 ตัวอักษรแรก ส่วนที่เหลือเป็นบทสรุปที่เครื่องสกัด ตัวเลขที่ยังไม่ยืนยันถูกกำกับไว้ในโน้ตฉบับเต็มแล้ว ห้ามนำไปใช้ก่อนเปิดตรวจเอง · ชิ้นที่ได้ป้ายใช้ 2 ชิ้น ต้องย้ายเข้า 32_Literature เองตอนปิดสัปดาห์วันศุกร์ · ปิดการล่า edge ถึง 25 ธ.ค. 2026 ไม่มีชิ้นไหนที่เลือกเสนอสัญญาณ กลยุทธ์ หรือพารามิเตอร์เข้าออกใหม่"
+  "note": "ขอบเขตวันนี้จำกัดที่ต้นทุน/การส่งคำสั่ง และระเบียบวิธีทดสอบ ไม่มีการหากลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ (ปิดการล่า edge ถึง 25 ธ.ค. 2026) · ทั้ง 3 ชิ้นอ่านคำต่อคำได้ไม่ครบไฟล์ ตัวเลขที่ยังไม่ยืนยันแยกไว้ในโน้ตฉบับเต็มแล้วและห้ามอ้าง · ชิ้นป้ายใช้ต้องย้ายเข้า 32_Literature ด้วยมือตอนปิดสัปดาห์วันศุกร์"
 }
