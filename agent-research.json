@@ -1,35 +1,32 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-21T18:32:17+07:00",
+  "generated": "2026-12-22T11:31:06Z",
   "status": "ok",
-  "headline": "หามา 11 เปิดอ่านจริง 7 เลือก 3 — ต้นทุนการส่งคำสั่งรายย่อย 1 ชิ้น ระเบียบวิธีทดสอบ 2 ชิ้นที่เถียงกันเอง",
-  "found": 11,
+  "headline": "หามาได้ 7 ชิ้น เปิดอ่านจริง 4 · ใช้ 2 ชิ้น — วิธีสั่ง AI ตรวจ backtest และสมมติฐานต้นทุน spread",
+  "found": 7,
   "items": [
     {
-      "t": "Dyhrberg, Shkilko & Werner — The Retail Execution Quality Landscape (29 ก.ย. 2023)",
+      "t": "Can LLMs Catch a Rigged Backtest? A Clean-Control Calibration Benchmark (Ulesov et al. 2026)",
       "s": "ok",
-      "d": "ใช้ — วัดราคาที่ดีขึ้นเป็น % ของ spread ที่ประกาศ: 24% ผ่าน wholesaler (S&P 500 47%) vs 3% ผ่านตลาด · spread ที่จ่ายจริง 49.06 vs 46.98 bps · คำสั่ง <$5,000 ได้ NBBO หรือดีกว่า 99% แต่ >$64,000 เหลือ 86% · http://faculty.bus.olemiss.edu/rvanness/Speakers/Presentations%202023-2024/Shkilko-retail_new.pdf"
+      "d": "ใช้ — ใส่รายการข้อบกพร่องลงใน prompt ของ agent ตรวจงาน: ไม่บอกจับ full-sample preprocessing ได้ 0/6 บอกแล้วได้ 6/6 · ความมั่นใจ >0.85 ยัง false positive 35.0% · preprint · https://arxiv.org/pdf/2609.28090"
     },
     {
-      "t": "Coqueret — Forking paths in financial economics (arXiv 2401.08606)",
+      "t": "Equity trading costs have fallen less than commonly thought (Klova & Ødegaard 2019)",
       "s": "ok",
-      "d": "ใช้ — เพิ่มองศาอิสระ 1 ข้อ ช่วงค่า t กว้างขึ้นอย่างน้อย 30% · เกณฑ์ t ที่ 5%: bootstrap 4.5 → ใช้ทางเดินทั้งหมดอย่างน้อย 8.2 เทียบ Harvey et al. 3.0 · https://arxiv.org/pdf/2401.08606"
+      "d": "ใช้ — quoted spread NYSE ร่วง 2.4% เหลือ 0.18% แต่ตัวประมาณ high-low แทบไม่ขยับ (CS 0.74 เหลือ 0.65) เพราะ spread ไวต่อขนาดคำสั่ง · เป็นหุ้น ไม่ใช่ FX/CFD · https://www.ba-odegaard.no/wps/2019_high_low/index.html"
     },
     {
-      "t": "Chen — Do t-Statistic Hurdles Need to be Raised? (arXiv 2204.10275v4)",
-      "s": "ok",
-      "d": "ใช้ — อีกฝั่งของชิ้นบน: FDR มากสุด 22% ที่ 95% · ค่า t เอนขึ้นมากสุด 28% · เกณฑ์คุม FDR 5% ช่วง 0-3.0 (90% CI) ทำให้ 1.96 ตกกลางช่วง · https://arxiv.org/pdf/2204.10275"
+      "t": "Spurious Predictability in Financial Machine Learning (Nikolopoulos 2026)",
+      "s": "info",
+      "d": "เก็บ — falsification audit บน null สังเคราะห์ 5 แบบ · E[Z*WF] คาที่ 0.80 ไม่ว่า K เท่าไร · แต่ผู้เขียนบอกเองว่าเกณฑ์ตัดเป็นแค่ตัวอย่าง ต้องจำลอง null เอง · อ่าน verbatim ได้ 29% · https://arxiv.org/pdf/2604.15531"
     }
   ],
   "extra": [
-    "López de Prado — What is the False Discovery Rate in Finance? (SSRN 6543458) · เก็บ อ่านได้แค่บทคัดย่อ FDR \"สูงกว่า 80%\" · https://papers.ssrn.com/abstract=6543458",
-    "Quantica Capital — The Investor Timing Gap in Trend-Following (ก.ย. 2026) · ทิ้ง ปกพิมพ์ FOR MARKETING PURPOSES ONLY · https://www.belmontinvestments.com/cimg/file/articles/pdf/260930%20-%20quantica%20timing%20gap.pdf",
-    "Ernst & Spatt — Retail Investors and Trading Execution (Annu. Rev. Fin. Econ. 18:547-562, 2026) · ทิ้ง เปิดได้แค่บทคัดย่อ ไม่มีตัวเลข · https://www.annualreviews.org/content/journals/10.1146/annurev-financial-111424-124712",
-    "Yin, Miki, Lesnichenko & Gural — Implementation Risk in Portfolio Backtesting (arXiv 2603.20319v1) · ทิ้ง ซ้ำกับ 2026-11-19 · https://arxiv.org/html/2603.20319v1",
-    "Clapham, Ewald & Gomber — Retail Order Flow Segmentation, Price Improvements and Market Quality: Xetra (SSRN 6414558) · ทิ้ง ตัดก่อนเปิด ทับหัวข้อกับชิ้นที่เลือก · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6414558",
-    "Guimaraes & Kimura — The Factor Zoo Revisited (SSRN 6628840) · ทิ้ง ตัดก่อนเปิด เอนไปทางหาปัจจัย ชนขอบเขตที่ล็อกไว้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6628840",
-    "Öner — The Factor Zoo and the Replication Debate (SSRN 7744680) · ทิ้ง ตัดก่อนเปิด ซ้ำหัวข้อกับ Hou, Xue & Zhang · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7744680",
-    "Backtest overfitting in the machine learning era (ScienceDirect S0950705124011110) · ทิ้ง ตัดก่อนเปิด หน้า abs + ซ้ำกับ Arian et al. 2026-12-19 · https://www.sciencedirect.com/science/article/abs/pii/S0950705124011110"
+    "Rebalancing with Linear and Quadratic Costs (Liu, Muhle-Karbe & Weber) — เก็บ แต่ไม่ติด 3 อันดับ: อ่านค่า z_- ที่จะแปลงความกว้างแถบไม่เทรดเป็นเปอร์เซ็นต์ไม่ได้ · https://arxiv.org/pdf/1402.5306",
+    "Survival, Not Growth: Choosing the Exponent in Power-Law Drawdown-Modulated Position Sizing (Silverman, SSRN 7412798) — ทิ้ง: อ่านได้แค่บทคัดย่อ ไม่มีตัวเลข และเป็นการเลือกพารามิเตอร์ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7412798",
+    "Leverage, drawdowns and risk relativity (Annals of Finance) — ทิ้ง: WebFetch client_error อ่านได้ 0% · https://link.springer.com/article/10.1007/s10436-026-00491-2",
+    "Equal Drawdown Contribution Portfolios Paper I (Bousabaa & Sylla, SSRN 7576338) — ทิ้ง: WebFetch client_error อ่านได้ 0% · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7576338",
+    "ตัดตั้งแต่หน้าผลค้น: บทความภาษีเงินได้ต่างประเทศของไทย (เป็นบล็อกการตลาดสำนักกฎหมาย ไม่ใช่ rd.go.th) · Dichev AER 2007 และ Holden low-frequency spread (ซ้ำกับสารบัญ) · arXiv 2609.23272 และ 2607.11335 (ซ้ำ) · งาน ML/optimization สร้างกลยุทธ์ (ชนกฎที่ล็อกถึง 25 ธ.ค.)"
   ],
-  "note": "ขอบเขตวันนี้จำกัดที่ต้นทุน/การส่งคำสั่ง และระเบียบวิธีทดสอบ ไม่มีการหากลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ (ปิดการล่า edge ถึง 25 ธ.ค. 2026) · ทั้ง 3 ชิ้นอ่านคำต่อคำได้ไม่ครบไฟล์ ตัวเลขที่ยังไม่ยืนยันแยกไว้ในโน้ตฉบับเต็มแล้วและห้ามอ้าง · ชิ้นป้ายใช้ต้องย้ายเข้า 32_Literature ด้วยมือตอนปิดสัปดาห์วันศุกร์"
+  "note": "ชิ้นที่ได้ป้ายใช้ 2 ชิ้น ต้องย้ายเข้า 2BRAIN 32_Literature เองตอนปิดสัปดาห์วันศุกร์ (รันบน cloud เข้า vault ไม่ได้) · ตัวเลขในตาราง 1 ของ Klova & Ødegaard ยังไม่ยืนยันการจัดคอลัมน์ ต้องเปิด PDF ทาบก่อนอ้าง · ตัวเลขเทียบส่วนใหญ่ของ Nikolopoulos มาจากสรุปของโมเดล ไม่ใช่ตัวบท"
 }
