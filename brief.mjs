@@ -707,32 +707,65 @@ const secs=()=>((Date.now()-T0)/1000).toFixed(1)+'s';
      META ชนกับ metaverse, metabolic    → ต้องขึ้นต้นด้วย M ใหญ่ ขอบคำครบ
    ================================================================== */
 const HOLDINGS = [
-  ['NVDA',  /\bNVDA\b|\bNvidia\b/i],
-  ['LLY',   /\bLLY\b|\bEli Lilly\b|\bLilly\b/i],
-  ['TSM',   /\bTSMC?\b|\bTaiwan Semiconductor\b/i],
-  ['GOOGL', /\bGOOGL?\b|\bGoogle\b|\bAlphabet\b/i],
-  ['O',     /\bRealty Income\b/i],
-  ['PLTR',  /\bPLTR\b|\bPalantir\b/i],
-  ['ABBV',  /\bABBV\b|\bAbbVie\b/i],
-  ['META',  /\bMETA\b|\bMeta Platforms\b|\bFacebook\b|\bInstagram\b|\$META\b/],
-  ['AVGO',  /\bAVGO\b|\bBroadcom\b/i],
-  ['ARM',   /\bARM Holdings\b|\bArm Holdings\b|\$ARM\b/],
-  ['TSLA',  /\bTSLA\b|\bTesla\b/i],
-  ['HIMS',  /\bHIMS\b|\bHims\s*&\s*Hers\b/i],
+  ['NVDA',  /\bNVDA\b|\bNvidia\b/i, '"Nvidia"'],
+  ['LLY',   /\bLLY\b|\bEli Lilly\b|\bLilly\b/i, '"Eli Lilly"'],
+  ['TSM',   /\bTSMC?\b|\bTaiwan Semiconductor\b/i, '"TSMC" OR "Taiwan Semiconductor"'],
+  ['GOOGL', /\bGOOGL?\b|\bGoogle\b|\bAlphabet\b/i, '"Alphabet"'],
+  ['O',     /\bRealty Income\b/i, '"Realty Income"'],
+  ['PLTR',  /\bPLTR\b|\bPalantir\b/i, '"Palantir"'],
+  ['ABBV',  /\bABBV\b|\bAbbVie\b/i, '"AbbVie"'],
+  ['META',  /\bMETA\b|\bMeta Platforms\b|\bFacebook\b|\bInstagram\b|\$META\b/, '"Meta Platforms"'],
+  ['AVGO',  /\bAVGO\b|\bBroadcom\b/i, '"Broadcom"'],
+  ['ARM',   /\bARM Holdings\b|\bArm Holdings\b|\$ARM\b/, '"Arm Holdings"'],
+  ['TSLA',  /\bTSLA\b|\bTesla\b/i, '"Tesla"'],
+  ['HIMS',  /\bHIMS\b|\bHims\s*&\s*Hers\b/i, '"Hims & Hers"'],
 ];
 
-function holdingsNews(items){
-  const hits=[];
-  for(const [sym,re] of HOLDINGS){
-    const found=[];
-    for(const it of items){
-      const t=String(it.title||'');
-      if(re.test(t)) found.push({t:t.slice(0,160), u:it.link||'', src:it.src||''});
-      if(found.length>=4) break;
-    }
-    if(found.length) hits.push({sym, items:found});
-  }
-  return hits;
+const norm = t => String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,90);
+
+/* ฟีดรวม 10 แหล่งข้างบนเป็น "ข่าวเด่นของตลาด" ไม่ใช่ "ข่าวทุกตัวในพอร์ต"
+   70 หัวข้อ/รอบ ส่วนใหญ่ถูกกินด้วยมหภาคกับหุ้นดังไม่กี่ตัว
+   ตัวเล็กอย่าง HIMS หรือ O (REIT) จึงหลุดบ่อย ทั้งที่ HIMS มี strike ค้างอยู่
+   Google News มีฟีดต่อคำค้น จึงรับประกันว่าทุกตัวมีแหล่งของตัวเอง
+   ใช้แค่หัวข้อกับลิงก์ ไม่ส่งให้ AI อ่าน บทสรุปจึงไม่เปลี่ยนรูป */
+function gnewsUrl(q){
+  return 'https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:2d')
+    +'&hl=en-US&gl=US&ceid=US:en';
+}
+
+async function holdingsNews(items){
+  const bySym=new Map();
+  const add=(sym,t,u,src)=>{
+    const list=bySym.get(sym)||[];
+    if(list.length>=4) return;
+    const k=norm(t);
+    if(!k || list.some(x=>norm(x.t)===k)) return;
+    list.push({t:String(t).slice(0,160), u:u||'', src:src||''});
+    bySym.set(sym,list);
+  };
+
+  /* ชั้นแรก: ฟีดรวมที่ดึงมาแล้ว ไม่มีค่าใช้จ่ายเพิ่ม */
+  for(const [sym,re] of HOLDINGS)
+    for(const it of items)
+      if(re.test(String(it.title||''))) add(sym, it.title, it.link, it.src);
+
+  /* ชั้นสอง: Google News ต่อตัว — ล้มได้ ไม่ทำให้งานหลักพัง */
+  const res=await Promise.allSettled(HOLDINGS.map(async ([sym,,q])=>{
+    const xml=await get(gnewsUrl(q), 9000, 'rss');
+    return {sym, list:parseFeed(xml).filter(x=>isRecent(x.date,36)).slice(0,6)};
+  }));
+  let gOk=0, gFail=[];
+  res.forEach((r,i)=>{
+    const sym=HOLDINGS[i][0];
+    if(r.status!=='fulfilled'){ gFail.push(sym); return; }
+    gOk++;
+    for(const x of r.value.list) add(sym, x.title, x.link, 'Google News');
+  });
+  log('  Google News ต่อตัว: สำเร็จ '+gOk+'/'+HOLDINGS.length
+    +(gFail.length?' · ล้ม '+gFail.join(','):''));
+
+  return HOLDINGS.map(([sym])=>({sym, items:bySym.get(sym)||[]}))
+    .filter(h=>h.items.length);
 }
 
 async function main(){
@@ -769,7 +802,7 @@ async function main(){
 
   /* เขียนข่าวรายตัวก่อน ไม่ต้องรอ AI — ถึง Gemini ล้มทั้งรอบ
      หน้า brief ก็ยังมีรายการข่าวของหุ้นที่ถืออยู่ให้เช็ก */
-  const hn = holdingsNews(items);
+  const hn = await holdingsNews(items);
   writeFileSync('holdings-news.json', JSON.stringify(
     {generated:new Date().toISOString(), scanned:items.length, hits:hn}, null, 1));
   log('ข่าวรายตัวที่ถืออยู่: '+(hn.length?hn.map(h=>h.sym+'('+h.items.length+')').join(' '):'ไม่มี'));
