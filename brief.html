@@ -76,6 +76,75 @@ border-radius:9px;padding:11px 13px;font-size:11.5px;color:var(--warn);line-heig
   <h1>☀ Morning Brief</h1>
   <div class="lead">สรุปตลาดเมื่อคืน · สิ่งที่ต้องจับตาวันนี้ — อ่านจบก่อนตลาดเปิด</div>
 
+  <!-- ══ ทริกเกอร์: วันนี้ต้องทำอะไรไหม (Rulebook v1.2) ══ -->
+  <style>
+  .tg-v{border-radius:11px;padding:16px 18px;margin-bottom:11px;border:1px solid}
+  .tg-idle{background:var(--bg2);border-color:var(--line)}
+  .tg-clear{background:rgba(52,194,125,.07);border-color:rgba(52,194,125,.30)}
+  .tg-act{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.32)}
+  .tg-v .q{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--tx3)}
+  .tg-v .a{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:3px 0 2px}
+  .tg-idle .a{color:var(--tx2)}.tg-clear .a{color:var(--up)}.tg-act .a{color:var(--warn)}
+  .tg-v .s{font-size:12.5px;color:var(--tx2);line-height:1.7}
+  .tg-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tg-btns .btn{padding:9px 15px;font-size:13px;font-weight:700}
+  .tg-btns .btn[disabled]{opacity:.4;cursor:default}
+  .tg-grp{margin-bottom:13px}
+  .tg-grp .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .tg-grp .hd b{font-size:12.5px}
+  .tg-grp .hd span{font-size:10.5px;color:var(--tx3);text-align:right}
+  .tk{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid rgba(34,44,61,.5)}
+  .tk:first-of-type{border-top:0}
+  .tk .sym{flex:0 0 64px;font-size:12.5px;font-weight:700}
+  .tk .pips{flex:0 0 36px;display:flex;gap:3px}
+  .tk .pip{width:9px;height:9px;border-radius:2px;background:var(--bg3)}
+  .tk .pip.on{background:var(--warn)}
+  .tk .st{flex:1;min-width:0;font-size:11.5px;color:var(--tx3)}
+  .tk .st.hit{color:var(--warn);font-weight:700}
+  .tk .btn{padding:3px 9px;font-size:10.5px}
+  .tg-auto{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(34,44,61,.5);
+  font-size:12px;line-height:1.7}
+  .tg-auto .dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--bg3);margin-top:7px}
+  .tg-auto .dot.hit{background:var(--warn);box-shadow:0 0 0 3px rgba(245,158,11,.15)}
+  .tg-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:8px;margin-bottom:15px}
+  .tg-dl div{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .tg-dl .n{font-size:16px;font-weight:800;font-family:ui-monospace,monospace}
+  .tg-dl .n.soon{color:var(--dn)}
+  .tg-dl .w{font-size:10.5px;color:var(--tx3);line-height:1.4;margin-top:1px}
+  </style>
+
+  <div class="tg-v tg-idle" id="tgV">
+    <div class="q">วันนี้ต้องทำอะไรไหม</div>
+    <div class="a" id="tgA">ยังไม่ได้เช็ก</div>
+    <div class="s" id="tgS">ดูข่าวของ 12 ตัวที่ถืออยู่ข้างล่าง แล้วกดปุ่ม</div>
+  </div>
+  <div class="tg-btns">
+    <button class="btn go" id="tgOk">✓ เช็กแล้ว — ไม่มีอะไร</button>
+    <button class="btn" id="tgReset">ล้างตัวนับ</button>
+  </div>
+
+  <div class="card">
+    <h3>⚑ ทริกเกอร์ตาม Rulebook v1.2 <span class="sub">จุดเดียวที่ข่าวเปลี่ยนการกระทำได้</span></h3>
+    <div class="tg-grp">
+      <div class="hd"><b>ชั้นแกน · 9 ตัว</b><span>ครบ 2 strike = ย้ายออกไปดาวเทียม · ขายตรงไม่ได้</span></div>
+      <div id="tgCore"></div>
+    </div>
+    <div class="tg-grp">
+      <div class="hd"><b>ดาวเทียม · 3 ตัว</b><span>ครบ 2 strike = <b style="color:var(--warn)">ขาย</b></span></div>
+      <div id="tgSat"></div>
+    </div>
+    <div class="tg-auto"><span class="dot" id="tgD2"></span><div>
+      <b>กลุ่มนอกแผนเด้งถึง +10% จากทุน</b> — ถึงเมื่อไหร่ขายทันที ไม่ต้องรอ 31 มี.ค.<br>
+      <span id="tgS2" style="color:var(--tx3)">กำลังอ่าน…</span></div></div>
+    <div class="tg-auto"><span class="dot"></span><div>
+      <b>ปฏิทินงบ / FOMC วันนี้</b> — ดูที่ <a href="events.html">ปฏิทินเหตุการณ์</a><br>
+      <span style="color:var(--tx3)">ไม่ใช่ให้ตัดสินใจ แต่ให้รู้ว่าวันนั้นผันผวนเพราะอะไร</span></div></div>
+    <div class="note">ไม่รวม <b>SCHG · SCHD · QQQM</b> (ETF กระจายตัวแล้ว) และ <b>ทอง YLG · BTC</b> (ไม่มีงบบริษัท) — ข่าวรายบริษัทไม่มีผลกับห้าตัวนี้<br>
+    ตัวนับ strike เก็บในเบราว์เซอร์เครื่องนี้ · เปิดจากอีกเครื่องจะไม่เห็น</div>
+  </div>
+
+  <div class="tg-dl" id="tgDl"></div>
+
   <div class="clock" id="clock"></div>
   <div class="kpis" id="kpis"></div>
 
@@ -350,5 +419,111 @@ try{const c=JSON.parse(localStorage.getItem(KEY));
 loadBrief().then(render);
 render();
 setInterval(renderClock,30000);
+</script>
+<script>
+/* ════ ทริกเกอร์ Rulebook v1.2 — "วันนี้ต้องทำอะไรไหม" ════
+   แกน 9 ตัว + ดาวเทียม 3 ตัว = 12 ตัวที่ข่าวรายบริษัทมีผล
+   ครบ 2 strike: ดาวเทียม = ขาย · แกน = ย้ายออกไปดาวเทียม
+   ตัวนับเก็บใน localStorage ของเครื่องนี้ ยังไม่ sync ข้ามเครื่อง
+   ข้อ "กลุ่มนอกแผน +10%" อ่านจาก exit-watch.json ถ้ามี (งานกลางคืนสร้างจากชีต)
+   ════════════════════════════════════════════════════════ */
+(function(){
+const TG_CORE=['NVDA','LLY','TSM','GOOGL','O','PLTR','ABBV','META','AVGO'];
+const TG_SAT=['ARM','TSLA','HIMS'];
+const TG_START={ARM:1,TSLA:1,HIMS:1};
+const TG_KEY='tg_strikes_v1';
+const TG_DEADLINES=[['2026-12-24','W-8BEN + ยอดออม B14'],['2026-12-28','วันเคลียร์ ขาย 14 ตัว'],
+ ['2027-01-01','สัดส่วน 90/10 มีผล'],['2027-01-31','ปิดงาน dashboard'],['2027-03-31','กลุ่มนอกแผนหมด']];
+const TG_TH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+let st={}, checkedOn=null, exitHits=[];
+const $=id=>document.getElementById(id);
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+
+function zero(){st={};TG_CORE.concat(TG_SAT).forEach(t=>st[t]=TG_START[t]||0);checkedOn=null}
+function load(){try{const r=JSON.parse(localStorage.getItem(TG_KEY)||'null');
+  if(r&&r.st){st=r.st;checkedOn=r.on||null}}catch(e){}}
+function keep(){try{localStorage.setItem(TG_KEY,JSON.stringify({st:st,on:checkedOn}))}catch(e){}}
+
+function rows(list,box,isSat){
+  box.innerHTML='';
+  list.forEach(t=>{
+    const n=st[t]||0, done=n>=2, el=document.createElement('div');
+    el.className='tk';
+    el.innerHTML='<span class="sym"></span><span class="pips">'+
+      '<span class="pip'+(n>=1?' on':'')+'"></span><span class="pip'+(n>=2?' on':'')+'"></span></span>'+
+      '<span class="st"></span><button type="button" class="btn"></button>';
+    el.children[0].textContent=t;
+    const sEl=el.children[2];
+    sEl.textContent = done ? (isSat?'ครบ 2 → ขาย':'ครบ 2 → ย้ายออกจากแกน') : n+'/2 · ไม่มีข่าวเข้าเงื่อนไข';
+    sEl.classList.toggle('hit',done);
+    const b=el.children[3];
+    b.textContent = done?'ล้าง':'+1 strike';
+    b.onclick=()=>{st[t]= done?0:Math.min(2,n+1); keep(); paint();};
+    box.appendChild(el);
+  });
+}
+
+function paint(){
+  rows(TG_CORE,$('tgCore'),false);
+  rows(TG_SAT,$('tgSat'),true);
+  const fired=[];
+  TG_CORE.forEach(t=>{if(st[t]>=2)fired.push(t+' → ย้ายออกจากแกน')});
+  TG_SAT.forEach(t=>{if(st[t]>=2)fired.push('ขาย '+t)});
+  exitHits.forEach(h=>fired.push('ขาย '+h));
+  $('tgD2').classList.toggle('hit',exitHits.length>0);
+  const fresh = checkedOn===dayKey();
+  const mode = fired.length?'act':(fresh?'clear':'idle');
+  $('tgV').className='tg-v tg-'+mode;
+  if(mode==='act'){
+    $('tgA').textContent='มี '+fired.length+' อย่าง';
+    $('tgS').textContent=fired.join(' · ')+' — จดเหตุผลลงแท็บ Journal ด้วย';
+  }else if(mode==='clear'){
+    $('tgA').textContent='ไม่มี — ทำตามแผนเดิม';
+    $('tgS').textContent='เช็กแล้ววันนี้ · อ่านสรุปข้างล่างเป็นบริบทได้ ไม่มีอะไรต้องลงมือ';
+  }else{
+    $('tgA').textContent='ยังไม่ได้เช็ก';
+    $('tgS').textContent='ดูข่าวของ 12 ตัวที่ถืออยู่ข้างล่าง แล้วกดปุ่ม';
+  }
+  $('tgOk').disabled = fresh || fired.length>0;
+}
+
+function dates(){
+  const now=new Date(), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const box=$('tgDl'); box.innerHTML='';
+  TG_DEADLINES.forEach(r=>{
+    const p=r[0].split('-'), d=new Date(+p[0],p[1]-1,+p[2]);
+    const days=Math.round((d-t0)/86400000);
+    if(days<0) return;
+    const c=document.createElement('div');
+    c.innerHTML='<div class="n'+(days<=7?' soon':'')+'"></div><div class="w"></div>';
+    c.firstChild.textContent = days===0?'วันนี้':days+' วัน';
+    c.lastChild.textContent = d.getDate()+' '+TG_TH[d.getMonth()]+' · '+r[1];
+    box.appendChild(c);
+  });
+}
+
+/* exit-watch.json: [{"sym":"IONQ","pct":12.4}] — ตัวในกลุ่มนอกแผนที่ +10% ขึ้นไปจากทุน
+   ยังไม่มีไฟล์ = ยังไม่ได้ต่อท่อจากชีต ให้บอกตรงๆ ไม่เดา */
+async function exitWatch(){
+  try{
+    const r=await fetch('exit-watch.json',{cache:'no-store'});
+    if(!r.ok) throw 0;
+    const j=await r.json();
+    exitHits=(Array.isArray(j)?j:[]).filter(x=>x&&x.pct>=10).map(x=>x.sym+' ('+(x.pct>=0?'+':'')+x.pct+'%)');
+    $('tgS2').textContent = exitHits.length? exitHits.join(' · ') : 'ยังไม่มีตัวไหนถึง +10% จากทุน';
+  }catch(e){
+    exitHits=[];
+    $('tgS2').textContent='ยังไม่ได้ต่อข้อมูลราคาทุน — ต้องให้ชีต export exit-watch.json ก่อน ข้อนี้จึงจะทำงาน';
+  }
+  paint();
+}
+
+zero(); load(); dates(); paint(); exitWatch();
+$('tgOk').onclick=()=>{checkedOn=dayKey();keep();paint()};
+$('tgReset').onclick=()=>{zero();keep();paint()};
+setInterval(dates,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)dates()});
+})();
 </script>
 </body></html>
