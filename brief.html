@@ -102,6 +102,11 @@ border-radius:9px;padding:11px 13px;font-size:11.5px;color:var(--warn);line-heig
   .tk .st{flex:1;min-width:0;font-size:11.5px;color:var(--tx3)}
   .tk .st.hit{color:var(--warn);font-weight:700}
   .tk .btn{padding:3px 9px;font-size:10.5px}
+  .tk .bdg{font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;
+  background:rgba(59,130,246,.18);color:var(--acc);margin-right:6px;white-space:nowrap}
+  .tk .st a{color:var(--tx2);border-bottom:1px dotted var(--tx3)}
+  .tk .st a:hover{color:var(--tx)}
+  .tk .more{color:var(--tx3)}
   .tg-auto{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(34,44,61,.5);
   font-size:12px;line-height:1.7}
   .tg-auto .dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--bg3);margin-top:7px}
@@ -436,7 +441,7 @@ const TG_DEADLINES=[['2026-12-24','W-8BEN + ยอดออม B14'],['2026-12-2
  ['2027-01-01','สัดส่วน 90/10 มีผล'],['2027-01-31','ปิดงาน dashboard'],['2027-03-31','กลุ่มนอกแผนหมด']];
 const TG_TH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
-let st={}, checkedOn=null, exitHits=[];
+let st={}, checkedOn=null, exitHits=[], NEWS={}, newsReady=false;
 const $=id=>document.getElementById(id);
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 
@@ -455,8 +460,27 @@ function rows(list,box,isSat){
       '<span class="st"></span><button type="button" class="btn"></button>';
     el.children[0].textContent=t;
     const sEl=el.children[2];
-    sEl.textContent = done ? (isSat?'ครบ 2 → ขาย':'ครบ 2 → ย้ายออกจากแกน') : n+'/2 · ไม่มีข่าวเข้าเงื่อนไข';
-    sEl.classList.toggle('hit',done);
+    const nw = NEWS[t]||[];
+    if(done){
+      sEl.textContent = isSat?'ครบ 2 → ขาย':'ครบ 2 → ย้ายออกจากแกน';
+      sEl.classList.add('hit');
+    }else if(nw.length){
+      sEl.classList.remove('hit');
+      sEl.innerHTML='';
+      const b=document.createElement('span'); b.className='bdg';
+      b.textContent=nw.length+' ข่าว'; sEl.appendChild(b);
+      const a=document.createElement('a'); a.href=nw[0].u||'#';
+      a.target='_blank'; a.rel='noopener noreferrer';
+      a.textContent=nw[0].t.length>78?nw[0].t.slice(0,78)+'…':nw[0].t;
+      sEl.appendChild(a);
+      if(nw.length>1){
+        const m=document.createElement('span'); m.className='more';
+        m.textContent=' +'+(nw.length-1); sEl.appendChild(m);
+      }
+    }else{
+      sEl.classList.remove('hit');
+      sEl.textContent = n+'/2 · '+(newsReady?'ไม่มีข่าวเมื่อคืน':'ไม่มีข่าวเข้าเงื่อนไข');
+    }
     const b=el.children[3];
     b.textContent = done?'ล้าง':'+1 strike';
     b.onclick=()=>{st[t]= done?0:Math.min(2,n+1); keep(); paint();};
@@ -482,8 +506,11 @@ function paint(){
     $('tgA').textContent='ไม่มี — ทำตามแผนเดิม';
     $('tgS').textContent='เช็กแล้ววันนี้ · อ่านสรุปข้างล่างเป็นบริบทได้ ไม่มีอะไรต้องลงมือ';
   }else{
+    const withNews=Object.keys(NEWS).filter(k=>(NEWS[k]||[]).length);
     $('tgA').textContent='ยังไม่ได้เช็ก';
-    $('tgS').textContent='ดูข่าวของ 12 ตัวที่ถืออยู่ข้างล่าง แล้วกดปุ่ม';
+    $('tgS').textContent = !newsReady ? 'กำลังอ่านข่าวรายตัว…'
+      : withNews.length ? ('เมื่อคืนมีข่าวของ '+withNews.join(' · ')+' — อ่านแล้วตัดสินว่าเปลี่ยนพื้นฐานไหม')
+      : 'เมื่อคืนไม่มีข่าวของตัวที่ถืออยู่เลย — กดเช็กแล้วได้เลย';
   }
   $('tgOk').disabled = fresh || fired.length>0;
 }
@@ -519,7 +546,20 @@ async function exitWatch(){
   paint();
 }
 
-zero(); load(); dates(); paint(); exitWatch();
+/* holdings-news.json — brief.mjs เขียนทุกเช้า จับคู่หัวข้อข่าวกับหุ้น 12 ตัว
+   ไม่มีไฟล์ = งานกลางคืนยังไม่รัน ให้แสดงตามเดิม ไม่เดาแทน */
+async function loadNews(){
+  try{
+    const r=await fetch('holdings-news.json',{cache:'no-store'});
+    if(!r.ok) throw 0;
+    const j=await r.json();
+    NEWS={}; (j.hits||[]).forEach(h=>{NEWS[h.sym]=h.items||[]});
+    newsReady=true;
+  }catch(e){ NEWS={}; newsReady=false; }
+  paint();
+}
+
+zero(); load(); dates(); paint(); exitWatch(); loadNews();
 $('tgOk').onclick=()=>{checkedOn=dayKey();keep();paint()};
 $('tgReset').onclick=()=>{zero();keep();paint()};
 setInterval(dates,60000);
