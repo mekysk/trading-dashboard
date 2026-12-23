@@ -1,0 +1,21 @@
+name: เตือนงานเงินประจำศุกร์
+
+# 13:45 UTC = 20:45 ไทย — ก่อนช่วง routine 21:00 และ DCA 21:30 ของวันศุกร์
+on:
+  schedule:
+    - cron: '45 13 * * 5'
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/friday.mjs
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
