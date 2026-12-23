@@ -1,32 +1,37 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-22T11:31:06Z",
+  "generated": "2026-12-23T11:33:52Z",
   "status": "ok",
-  "headline": "หามาได้ 7 ชิ้น เปิดอ่านจริง 4 · ใช้ 2 ชิ้น — วิธีสั่ง AI ตรวจ backtest และสมมติฐานต้นทุน spread",
-  "found": 7,
+  "headline": "หามา 13 เปิดอ่านจริง 4 เลือก 3 — เข้าเกณฑ์ใช้แค่ 1 ชิ้น (1/N ของ DeMiguel) อีก 2 เป็นเก็บ",
+  "found": 13,
   "items": [
     {
-      "t": "Can LLMs Catch a Rigged Backtest? A Clean-Control Calibration Benchmark (Ulesov et al. 2026)",
+      "t": "How Inefficient is the 1/N Asset-Allocation Strategy?",
       "s": "ok",
-      "d": "ใช้ — ใส่รายการข้อบกพร่องลงใน prompt ของ agent ตรวจงาน: ไม่บอกจับ full-sample preprocessing ได้ 0/6 บอกแล้วได้ 6/6 · ความมั่นใจ >0.85 ยัง false positive 35.0% · preprint · https://arxiv.org/pdf/2609.28090"
+      "d": "ใช้ — ต้องมีข้อมูล 50 ปี (4 สินทรัพย์) ถึง 1,000 ปี (100 สินทรัพย์) ตัวหาน้ำหนักถึงชนะน้ำหนักเท่ากัน · turnover น้ำหนักเท่ากัน 0.0185-0.0305 เทียบ mean-variance 13,132 · ปิดเรื่องจะใส่ตัวหาน้ำหนักในแดชบอร์ดไหม · https://warwick.ac.uk/fac/soc/wbs/subjects/finance/events/recentevents/pastevents/behaviouralfinance1day/uppal_paper_06.pdf"
     },
     {
-      "t": "Equity trading costs have fallen less than commonly thought (Klova & Ødegaard 2019)",
-      "s": "ok",
-      "d": "ใช้ — quoted spread NYSE ร่วง 2.4% เหลือ 0.18% แต่ตัวประมาณ high-low แทบไม่ขยับ (CS 0.74 เหลือ 0.65) เพราะ spread ไวต่อขนาดคำสั่ง · เป็นหุ้น ไม่ใช่ FX/CFD · https://www.ba-odegaard.no/wps/2019_high_low/index.html"
-    },
-    {
-      "t": "Spurious Predictability in Financial Machine Learning (Nikolopoulos 2026)",
+      "t": "Myopic Loss Aversion and Investment Decisions: from the Laboratory to the Field",
       "s": "info",
-      "d": "เก็บ — falsification audit บน null สังเคราะห์ 5 แบบ · E[Z*WF] คาที่ 0.80 ไม่ว่า K เท่าไร · แต่ผู้เขียนบอกเองว่าเกณฑ์ตัดเป็นแค่ตัวอย่าง ต้องจำลอง null เอง · อ่าน verbatim ได้ 29% · https://arxiv.org/pdf/2604.15531"
+      "d": "เก็บ — นักเทรดจริง 341 คน ตลาดธากา · ระหว่างกลุ่ม 18.6% แต่วัดในคนเดียวกันเหลือ 5.86% · เข้าข่าย 51.03% ผลมาจากหางซ้ายคนส่วนน้อย · ผมรีวิวพอร์ตรายสัปดาห์อยู่แล้ว ไม่มีอะไรให้เปลี่ยน · https://www.nber.org/system/files/working_papers/w28730/w28730.pdf"
+    },
+    {
+      "t": "Contracts for difference firms: good and poor practice (FCA)",
+      "s": "info",
+      "d": "เก็บ — สำรวจ 81 บริษัท CFD พ.ค. 2026 มีแค่ 12% แก้ค่าธรรมเนียมจริง ที่เหลือแค่เพิ่มคำอธิบาย · ไม่มีอัตราค่าถือข้ามคืนเป็นตัวเลขเลย · พอร์ตผมเป็นหุ้นซื้อขาด ไม่มี CFD/มาร์จิ้น · https://www.fca.org.uk/publications/good-and-poor-practice/contracts-difference-firms"
     }
   ],
   "extra": [
-    "Rebalancing with Linear and Quadratic Costs (Liu, Muhle-Karbe & Weber) — เก็บ แต่ไม่ติด 3 อันดับ: อ่านค่า z_- ที่จะแปลงความกว้างแถบไม่เทรดเป็นเปอร์เซ็นต์ไม่ได้ · https://arxiv.org/pdf/1402.5306",
-    "Survival, Not Growth: Choosing the Exponent in Power-Law Drawdown-Modulated Position Sizing (Silverman, SSRN 7412798) — ทิ้ง: อ่านได้แค่บทคัดย่อ ไม่มีตัวเลข และเป็นการเลือกพารามิเตอร์ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7412798",
-    "Leverage, drawdowns and risk relativity (Annals of Finance) — ทิ้ง: WebFetch client_error อ่านได้ 0% · https://link.springer.com/article/10.1007/s10436-026-00491-2",
-    "Equal Drawdown Contribution Portfolios Paper I (Bousabaa & Sylla, SSRN 7576338) — ทิ้ง: WebFetch client_error อ่านได้ 0% · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7576338",
-    "ตัดตั้งแต่หน้าผลค้น: บทความภาษีเงินได้ต่างประเทศของไทย (เป็นบล็อกการตลาดสำนักกฎหมาย ไม่ใช่ rd.go.th) · Dichev AER 2007 และ Holden low-frequency spread (ซ้ำกับสารบัญ) · arXiv 2609.23272 และ 2607.11335 (ซ้ำ) · งาน ML/optimization สร้างกลยุทธ์ (ชนกฎที่ล็อกถึง 25 ธ.ค.)"
+    "Multi-firm review of CFD providers' provision of price and value — FCA 13/11/2025 · เปิดแล้ว ตัดเพราะซ้ำเรื่องกับชิ้นที่เลือก และตัวเลขน้อยกว่า · https://www.fca.org.uk/publications/multi-firm-reviews/contracts-difference-providers-provision-price-and-value",
+    "Backtest Overfitting in the Machine Learning Era — Arian, Norouzi M. & Seco, SSRN 4778909 (30 มี.ค. 2024, แก้ 16 พ.ย. 2024, 57 หน้า) · เปิดได้แค่หน้า abstract ยังไม่ได้อ่านตัวเปเปอร์ จึงอ้างตัวเลขไม่ได้ · ควรกลับมาอ่านตัวเต็ม · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4778909",
+    "The Effect of Myopia and Loss Aversion on Risk Taking — Thaler, Tversky, Kahneman & Schwartz · เปิดไม่ได้ทั้งสองทาง (chicagobooth robots ปิด · cup-experimental-economics redirect วน) ไม่ได้อ่าน จึงไม่อ้างตัวเลข",
+    "Backtest overfitting in the machine learning era (ฉบับวารสาร) — ScienceDirect S0950705124011110 · หลังกำแพงจ่ายเงิน",
+    "Optimal frequency of portfolio evaluation in a choice experiment with ambiguity and loss aversion — ScienceDirect S0304407620303900 · หลังกำแพงจ่ายเงิน + ซ้ำเรื่องกับที่มีใน index",
+    "The Hidden Cost of Holding a Concentrated Position — Robert W. Baird whitepaper · ขายของ",
+    "Managing Concentrated Stock Positions — Kayne Anderson Rudnick 12/2025 · ขายของ",
+    "Confronting the Concentrated Equity Challenge — Morgan Stanley PWM · ขายของ",
+    "FOMO in equity markets? Concentration risk in (sustainable) investing (มิ.ย. 2025) · โฮสต์บน squarespace ไม่มีสถาบันรองรับที่ตรวจได้",
+    "Loss harvesting strategies tax efficiently diversify concentrated stock — Springer J Asset Manag 2025 · ภาษีสหรัฐ ซ้ำแนวกับ tax-loss-harvesting ที่ติดป้ายเก็บไปแล้ว 16 ธ.ค."
   ],
-  "note": "ชิ้นที่ได้ป้ายใช้ 2 ชิ้น ต้องย้ายเข้า 2BRAIN 32_Literature เองตอนปิดสัปดาห์วันศุกร์ (รันบน cloud เข้า vault ไม่ได้) · ตัวเลขในตาราง 1 ของ Klova & Ødegaard ยังไม่ยืนยันการจัดคอลัมน์ ต้องเปิด PDF ทาบก่อนอ้าง · ตัวเลขเทียบส่วนใหญ่ของ Nikolopoulos มาจากสรุปของโมเดล ไม่ใช่ตัวบท"
+  "note": "เปิดอ่านจริง 4 ชิ้น (1 ชิ้นได้แค่หน้า abstract) · ทั้งสาม PDF ยาวเกินอ่านคำต่อคำหมดในครั้งเดียว ตัวเลขในโน้ตระบุไว้แล้วว่ามาจากส่วนคำต่อคำหรือไม่ · ไม่มีชิ้นไหนเสนอกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ ตามที่ปิดการล่า edge ถึง 25 ธ.ค. 2026"
 }
