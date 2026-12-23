@@ -30,9 +30,15 @@ h1{font-size:27px;font-weight:800;letter-spacing:-.02em}
 .sub{font-size:11px;color:var(--tx3);font-weight:400}
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:16px;margin-bottom:12px}
 .card h3{font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:11px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:11px}
 .ag{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:14px;
-display:flex;flex-direction:column;gap:9px}
+display:flex;flex-direction:column;gap:9px;
+/* 23 ธ.ค. 2026 — ลิงก์งานวิจัยยาว ๆ ของคนหาของดันทะลุออกนอกกรอบการ์ด
+   ช่องในกริดกว้างคงที่ แต่ flex item ตั้งต้น min-width:auto จึงไม่ยอมหด
+   ต้องปลด min-width แล้วบังคับให้ตัดคำกลางสตริงยาวได้ */
+min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.ag a{overflow-wrap:anywhere}
+.ag *{min-width:0}
 .ag.att{border-color:rgba(245,158,11,.45)}
 .ag.off{opacity:.62}
 .aghd{display:flex;align-items:flex-start;gap:10px}
@@ -46,9 +52,10 @@ font-size:19px;flex:none;background:var(--bg3);border:1px solid var(--line)}
 .p-att{background:rgba(245,158,11,.18);color:var(--warn)}
 .p-q{background:rgba(148,163,184,.14);color:var(--tx2)}
 .p-off{background:rgba(229,100,90,.16);color:var(--dn)}
-.agbody{font-size:12.5px;line-height:1.75;color:var(--tx2)}
+.agbody{font-size:12.5px;line-height:1.75;color:var(--tx2);overflow-wrap:anywhere}
 .agbody .hl{color:var(--tx);font-weight:600;font-size:13px}
-.it{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:3px 0;line-height:1.6}
+.it{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:3px 0;line-height:1.6;
+overflow-wrap:anywhere}
 .it i{font-style:normal;flex:none}
 .agfoot{margin-top:auto;padding-top:9px;border-top:1px dashed var(--line);
 font-size:10.5px;color:var(--tx3);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
