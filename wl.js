@@ -11,7 +11,9 @@
 'use strict';
 var KEY='wl_v1';
 var OLD=['ev_wl_v1','pro_wl'];      /* คีย์เก่าที่เคยใช้ */
-var DEFAULT=['AAPL','MSFT','NVDA','GOOGL','AMZN','META','TSLA'];
+/* ชุดเดียวกับ HOLDINGS ใน scripts/brief.mjs — 12 ตัวในแผนพอร์ต VI
+   แก้ที่นี่แล้วต้องแก้ที่นั่นด้วย ไม่งั้นป้าย "มีข่าว" กับรายชื่อบนหน้าจะคนละชุด */
+var DEFAULT=['NVDA','LLY','TSM','GOOGL','O','PLTR','ABBV','META','AVGO','ARM','TSLA','HIMS'];
 
 function norm(a){
   var seen={}, out=[];

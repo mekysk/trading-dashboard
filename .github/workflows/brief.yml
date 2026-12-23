@@ -68,7 +68,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add brief-latest.json brief-status.json
+          git add brief-latest.json brief-status.json holdings-news.json
           if git diff --staged --quiet; then
             echo "ไม่มีอะไรเปลี่ยน"
           else
