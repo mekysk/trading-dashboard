@@ -81,7 +81,7 @@ padding-top:10px;border-top:1px dashed var(--line)}
 <header><div class="hbar">
   <div class="logo">TRADING <span>DASHBOARD</span></div>
   <nav>
-    <a href="index.html">PORT</a><a href="plan.html" class="on">แผนลงทุน</a>
+    <a href="plan.html" class="on">แผนลงทุน</a>
     <a href="journal.html">JOURNAL</a>
     <a href="breadth.html">BREADTH</a><a href="sentiment.html">SENTIMENT</a>
     <a href="flow.html">FLOW</a><a href="scanner.html">SCANNER</a>
@@ -297,7 +297,7 @@ function render(){
   let st='';
   if(!PF.length){
     st='<div class="infobox"><b>ยังไม่มีพอร์ต</b> — '
-      +'ไปที่หน้า <a href="index.html">PORT</a> ใส่สินทรัพย์ก่อน '
+      +'ไปที่หน้า ใส่สินทรัพย์ก่อน '
       +'แล้วกลับมาที่หน้านี้ ข้อมูลใช้ร่วมกันอยู่แล้ว ไม่ต้องกรอกซ้ำ<br>'
       +'หน้านี้<b>อ่านอย่างเดียว</b> ไม่เขียนทับพอร์ตของคุณ</div>';
     document.getElementById('status').innerHTML=st;
@@ -345,7 +345,7 @@ function render(){
   let w='';
   if(!R.ok){
     w='<div class="warnbox"><b>ยังไม่ได้ตั้งเป้า %</b> — '
-      +'ไปที่หน้า <a href="index.html">PORT</a> ใส่ตัวเลขเป้าหมายในคอลัมน์เป้า % '
+      +'ไปที่หน้า ใส่ตัวเลขเป้าหมายในคอลัมน์เป้า % '
       +'ของแต่ละรายการก่อน หน้านี้จะคำนวณให้เอง</div>';
   }else{
     if(Math.abs(R.sumT-100)>0.5)

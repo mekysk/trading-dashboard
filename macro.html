@@ -113,8 +113,6 @@ grid-template-areas:"a a" "b c" "d f" "e e"}}
   <div class="hbar">
     <div class="logo">TRADING <span>DASHBOARD</span></div>
     <nav>
-      <a href="index.html">PORT</a>
-      
       <a class="on" href="macro.html">MACRO</a>
       
       <a href="market.html">MARKET</a>
@@ -814,7 +812,7 @@ function renderAB(){
   let out='';
   if(!pb){
     out+='<div class="sub" style="padding:14px 0;line-height:1.8">ยังไม่มีข้อมูลพอร์ต — '
-      +'เปิดหน้า <a href="index.html">PORT</a> แล้วกรอกรายการถือครองกับกดดึงราคาก่อน</div>';
+      +'เปิดหน้า แล้วกรอกรายการถือครองกับกดดึงราคาก่อน</div>';
   }else{
     const bcol=pb.beta>1.2?'var(--dn)':pb.beta<0.8?'var(--up)':'var(--warn)';
     out+='<div class="sblock"><div class="top"><span class="nm">Beta ประมาณจากการถือครอง</span>'

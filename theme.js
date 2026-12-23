@@ -86,7 +86,6 @@
      ============================================================ */
   var PAGES=[
     {g:'', items:[
-      {h:'index.html',  n:'PORT',          i:'💹'},
       {h:'agents.html', n:'ทีม AI Agent',  i:'🤖'},
       {h:'brief.html',  n:'Morning Brief', i:'☀'},
       {h:'weekly.html', n:'Market Weekly', i:'📅'},
