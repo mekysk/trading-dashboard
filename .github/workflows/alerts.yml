@@ -1,0 +1,52 @@
+name: เตือนราคาถึงเป้า
+
+# รันถี่ได้เพราะงานเล็ก — ดึงเฉพาะตัวที่มีเป้าตั้งไว้ ไม่เกินสิบตัว จบใน ~10 วินาที
+# ตลาดสหรัฐฯ 09:30–16:00 ET = 21:30–04:00 เวลาไทย  ซึ่งเป็นช่วงที่เจ้าของนอน
+# สคริปต์เช็กเองอีกชั้นว่าตลาดเปิดจริงไหม ถ้าปิดก็ออกทันที (cron กว้างกว่าเวลาตลาดเล็กน้อย)
+on:
+  schedule:
+    - cron: '*/15 14-21 * * 1-5'   # 14:00–21:45 UTC
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'ยิงข้อความทดสอบเข้า Telegram แล้วจบ (ไม่เช็กราคา)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alerts
+  cancel-in-progress: false
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: เช็กราคาเทียบเป้า
+        run: node scripts/alerts.mjs
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          ALERT_TEST: ${{ inputs.test && '1' || '' }}
+
+      # สถานะต้องถูกเก็บกลับ ไม่งั้นรอบหน้าจะเตือนซ้ำตัวเดิมทุก 15 นาที
+      - name: บันทึกสถานะกลับเข้า repo
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add alerts-state.json alerts-latest.json 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "ไม่มีอะไรเปลี่ยน"
+          else
+            git commit -m "เตือนราคา $(date -u +%Y-%m-%dT%H:%M)"
+            git pull --rebase -q origin main || true
+            git push origin main
+          fi
