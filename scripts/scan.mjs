@@ -147,6 +147,18 @@ function sessionsBetween(aIso,bIso){
   return n;
 }
 const EXPECTED_ASOF = lastSessionISO();
+/* 5 เซสชันล่าสุดที่ควรมีครบ — ใช้จับ "รูกลางชุด" แบบ 22 ธ.ค. 2026
+   (วันนั้นหายไปวันเดียว แต่วันถัดมามีปกติ การเช็กเฉพาะแท่งสุดท้ายจึงมองไม่เห็น) */
+const RECENT_SESSIONS=(function(){
+  const out=[]; let d=new Date(EXPECTED_ASOF+'T12:00:00Z');
+  while(out.length<5){
+    const iso=d.toISOString().slice(0,10);
+    if(isSession(iso))out.push(iso);
+    d.setUTCDate(d.getUTCDate()-1);
+  }
+  return out.reverse();
+})();
+const HOLES={};   /* วันที่ -> จำนวนสัญลักษณ์ที่ขาดวันนั้น */
 
 async function fetchOne(src,sym,budget){
   const url=srcUrl(src,sym);
@@ -194,10 +206,16 @@ async function getCsv(sym){
     try{
       let bars=await fetchOne(src,sym,budget);
       SRCSTAT[src]=(SRCSTAT[src]||0)+1;
-      /* ได้ของมาแล้วแต่แท่งล่าสุดยังไม่ถึงวันที่ควรมี = มีรู ไม่ใช่ "ดึงไม่ได้"
+      /* แท่งของเซสชันที่ยังไม่ปิดต้องทิ้งเสมอ — ถ้ารันระหว่างตลาดเปิด Yahoo
+         จะส่งแท่งของวันนี้มาด้วย (ราคายังวิ่งอยู่) ถ้าเก็บไว้ MA/RS จะคิดจากราคาที่ยังไม่นิ่ง
+         และ asof จะโชว์วันที่ที่ยังไม่มีราคาปิดจริง */
+      if(bars && bars.length) bars=bars.filter(b=>b.d<=EXPECTED_ASOF);
+      /* ได้ของมาแล้วแต่มีเซสชันที่ขาดไปใน 5 วันล่าสุด = มีรู ไม่ใช่ "ดึงไม่ได้"
          เดิมโค้ดเปลี่ยนแหล่งเฉพาะตอนดึงไม่ได้ทั้งก้อน รูแบบนี้จึงหลุดมาตลอด
-         ลองแหล่งถัดไปแล้วเอาเฉพาะ "วันที่ที่ขาด" มาต่อท้าย ไม่ทับของเดิม */
-      if(bars && bars.length && bars[bars.length-1].d < EXPECTED_ASOF){
+         ลองแหล่งถัดไปแล้วเอาเฉพาะ "วันที่ที่ขาด" มาเติม ไม่ทับของเดิม */
+      let miss=bars&&bars.length?RECENT_SESSIONS.filter(function(x){
+        return x>bars[0].d && !bars.some(function(b){return b.d===x}) }):[];
+      if(miss.length){
         for(const alt of SRC){
           if(alt===src)continue;
           if(Date.now()>budget-2000)break;
@@ -205,14 +223,17 @@ async function getCsv(sym){
             const b2=await fetchOne(alt,sym,budget);
             if(!b2||!b2.length)continue;
             const have=new Set(bars.map(x=>x.d));
-            const add=b2.filter(x=>!have.has(x.d) && x.d>bars[bars.length-1].d);
+            const add=b2.filter(x=>!have.has(x.d) && miss.indexOf(x.d)>=0);
             if(add.length){
               bars=bars.concat(add).sort((x,y)=>x.d<y.d?-1:1);
               FILLED.push(sym+':'+add.map(x=>x.d).join(',')+'←'+alt);
+              const got=new Set(add.map(x=>x.d));
+              miss=miss.filter(x=>!got.has(x));
             }
-            if(bars[bars.length-1].d>=EXPECTED_ASOF)break;
+            if(!miss.length)break;
           }catch(e2){ /* แหล่งสำรองไม่ได้ก็ใช้ของเดิมต่อ ไม่ทำให้ทั้งตัวล้ม */ }
         }
+        miss.forEach(function(x){ HOLES[x]=(HOLES[x]||0)+1 });
       }
       return bars;
     }catch(e){
@@ -459,6 +480,8 @@ const out={
   asof, expectedAsof:EXPECTED_ASOF,
   behindSessions:sessionsBetween(asof,EXPECTED_ASOF),
   filled:FILLED.slice(0,40), filledCount:FILLED.length,
+  holes:Object.keys(HOLES).sort().map(d=>({d, n:HOLES[d]})),
+  recentSessions:RECENT_SESSIONS,
   universe:UNIQ.length, scanned:done.length,
   withRS:done.filter(m=>m.rs!=null).length,
   staleSymbols:stale, failed, rows,
@@ -570,7 +593,8 @@ console.log(`เขียน ${OUT}  (${(JSON.stringify(out).length/1024).toFixe
 console.log(`วันอ้างอิง ${asof} (ควรเป็น ${EXPECTED_ASOF}`+
   `${asof===EXPECTED_ASOF?' ✓ ตรง':' ✗ ช้า '+sessionsBetween(asof,EXPECTED_ASOF)+' เซสชัน'}) `+
   `| สแกนได้ ${done.length}/${UNIQ.length} | มี RS ${out.withRS}`+
-  `${FILLED.length?' | เติมแท่งที่หายจากแหล่งสำรอง '+FILLED.length+' ตัว':''}`);
+  `${FILLED.length?' | เติมแท่งที่หาย '+FILLED.length+' ตัว':''}`+
+  `${Object.keys(HOLES).length?' | รูที่เติมไม่ได้: '+Object.keys(HOLES).sort().map(d=>d+'('+HOLES[d]+')').join(' '):''}`);
 if(out.noSector.length)
   console.log(`ไม่ได้ติดกลุ่ม ${out.noSector.length} ตัว: ${out.noSector.slice(0,20).join(' ')}`);
 else console.log(`ติดกลุ่มครบทุกตัว (${SECLIST.length} กลุ่ม)`);
