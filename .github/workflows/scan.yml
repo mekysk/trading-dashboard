@@ -36,6 +36,27 @@ jobs:
         env:
           SCAN_WORKERS: '8'
 
+      # ------------------------------------------------------------------
+      # ไฟล์ราคาเต็ม px/*.json ไม่เคยถูกคอมมิตขึ้น main เพราะใหญ่วันละ ~8 MB
+      # ผลคือกราฟบนหน้าเว็บ (PORT · BRIEF · WEEKLY · MACRO) ค้างอยู่ที่ 21 ต.ค. 2026
+      # แก้ด้วยการส่งขึ้น "สาขา data" เป็นคอมมิตเดียวแล้ว force push ทับทุกคืน
+      # ประวัติจึงมีแค่ 1 คอมมิตเสมอ repo ไม่โต และหน้าเว็บดึงผ่าน
+      # raw.githubusercontent.com ได้ตรง ๆ ไม่ต้องรอ Pages สร้างใหม่
+      # ------------------------------------------------------------------
+      - name: ส่งไฟล์ราคาเต็มขึ้นสาขา data
+        run: |
+          rm -rf /tmp/pxpub && mkdir -p /tmp/pxpub/px
+          cp px/*.json px/*.csv /tmp/pxpub/px/ 2>/dev/null || true
+          cd /tmp/pxpub
+          git init -q
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add px
+          git commit -qm "ราคา $(date -u +%Y-%m-%d)"
+          git push -q --force \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" \
+            HEAD:refs/heads/data
+
       - name: บันทึกผลกลับเข้า repo
         run: |
           git config user.name  "github-actions[bot]"

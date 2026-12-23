@@ -39,6 +39,17 @@ jobs:
         with:
           node-version: '20'
 
+      # px/*.json ที่อยู่ใน main ค้างตั้งแต่ 21 ต.ค. (ไฟล์ใหญ่ ไม่ได้คอมมิต)
+      # งานสแกนส่งของสดขึ้นสาขา data ทุกคืน จึงดึงมาทับก่อนเขียนบทสรุป
+      # ถ้ายังไม่มีสาขา data ก็ปล่อยผ่าน บทสรุปจะถอยไปใช้ px/latest.csv เหมือนเดิม
+      - name: ดึงไฟล์ราคาล่าสุดจากสาขา data
+        continue-on-error: true
+        run: |
+          git fetch --depth 1 origin data && git checkout origin/data -- px
+          # เอาออกจาก index ทันที ไม่งั้นขั้นตอน commit ท้ายงานจะลาก px 8 MB ขึ้น main ด้วย
+          git reset -q -- px
+          ls px | wc -l
+
       - name: เขียนบทสรุป
         id: write
         run: node scripts/brief.mjs

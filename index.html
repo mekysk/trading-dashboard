@@ -433,7 +433,12 @@ async function fetchPrices(){
 
   for(const c of codes.filter(x=>!/\.us$/.test(x))){
     try{
-      const r=await fetch('px/'+pxName(c)+'.json',{cache:'no-store'});
+      /* ไฟล์ราคาเต็มอยู่บนสาขา data (งานสแกน force push ทับทุกคืน 06:00)
+         ของใน main ค้างตั้งแต่ 21 ต.ค. 2026 เพราะไฟล์ใหญ่เกินกว่าจะคอมมิตรายวัน
+         ถ้าสาขา data ล่มหรือยังไม่ถูกสร้าง ถอยไปอ่านของเก่าใน repo แทน ไม่ปล่อยหน้าว่าง */
+      const PXB='https://raw.githubusercontent.com/mekysk/trading-dashboard/data/px/';
+      let r=await fetch(PXB+pxName(c)+'.json',{cache:'no-store'}).catch(()=>null);
+      if(!r||!r.ok) r=await fetch('px/'+pxName(c)+'.json',{cache:'no-store'});
       if(!r.ok){ miss.push(need[c]); continue }
       const j=await r.json(), n=j.c?j.c.length:0;
       if(n<1){ miss.push(need[c]); continue }

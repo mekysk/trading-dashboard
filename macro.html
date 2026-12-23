@@ -447,7 +447,12 @@ async function fetchFlows(onProgress){
    ทดสอบเมื่อ 5 ต.ค. 2026: allorigins 408 · codetabs ล่ม · corsproxy 401 · ยิงตรง CORS */
 function pxName(code){ return String(code).replace(/[^A-Za-z0-9._^-]/g,'_').replace(/\^/g,'idx-') }
 async function pxBars(code){
-  const r=await fetch('px/'+pxName(code)+'.json',{cache:'no-store'});
+  /* ไฟล์ราคาเต็มอยู่บนสาขา data (งานสแกน force push ทับทุกคืน 06:00)
+     ของใน main ค้างตั้งแต่ 21 ต.ค. 2026 เพราะไฟล์ใหญ่เกินกว่าจะคอมมิตรายวัน
+     ถ้าสาขา data ล่มหรือยังไม่ถูกสร้าง ถอยไปอ่านของเก่าใน repo แทน ไม่ปล่อยหน้าว่าง */
+  const PXB='https://raw.githubusercontent.com/mekysk/trading-dashboard/data/px/';
+  let r=await fetch(PXB+pxName(code)+'.json',{cache:'no-store'}).catch(()=>null);
+  if(!r||!r.ok) r=await fetch('px/'+pxName(code)+'.json',{cache:'no-store'});
   if(!r.ok)return null;
   const j=await r.json();
   if(!j||!j.d||!j.d.length)return null;
