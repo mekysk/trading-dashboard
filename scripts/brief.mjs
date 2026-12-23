@@ -72,9 +72,30 @@ const PX = [
   {f:'px/xauusd.json',  n:'ทองคำ'},    {f:'px/cl.f.json',   n:'น้ำมัน WTI'},
   {f:'px/btcusd.json',  n:'Bitcoin'},   {f:'px/dx.f.json',   n:'ดัชนีดอลลาร์'},
 ];
+/* px/latest.csv — งานสแกนคอมมิตให้ทุกคืน (JSON เต็มไม่ได้คอมมิต จึงค้างเป็นเดือน)
+   อ่านตัวนี้ก่อนเสมอ ถ้าไม่มีค่อยถอยไปอ่าน JSON แบบเดิม */
+function fromLatestCsv(){
+  if(!existsSync('px/latest.csv'))return null;
+  const m=new Map();
+  for(const line of readFileSync('px/latest.csv','utf8').trim().split('\n').slice(1)){
+    const [code,d,prev,close]=line.split(',');
+    m.set(code,{d, prev:Number(prev), close:Number(close)});
+  }
+  return m.size?m:null;
+}
+
 function marketNumbers(){
   const out=[];
+  const csv=fromLatestCsv();
   for(const {f,n} of PX){
+    const key=f.replace(/^px\/|\.json$/g,'');
+    const row=csv&&csv.get(key);
+    if(row&&isFinite(row.close)&&isFinite(row.prev)&&row.prev){
+      const pct=(row.close-row.prev)/row.prev*100;
+      out.push(n+' ปิดที่ '+row.close.toLocaleString('en-US',{maximumFractionDigits:2})
+        +' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%) ณ วันที่ '+(row.d||'ไม่ระบุ'));
+      continue;
+    }
     try{
       if(!existsSync(f))continue;
       const j=JSON.parse(readFileSync(f,'utf8'));

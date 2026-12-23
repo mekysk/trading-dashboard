@@ -405,6 +405,10 @@ try{
   const r4=x=>x==null||!isFinite(x)?null:Math.round(x*10000)/10000;
   let okB=0, badB=[];
   const codes=Object.keys(BENCH);
+  /* แถวสรุปบรรทัดเดียวต่อสินทรัพย์ เอาไว้คอมมิตขึ้น repo
+     ไฟล์ JSON เต็มไม่ได้คอมมิต (ใหญ่วันละหลายเมกะไบต์) งานเขียนบทสรุปเช้า
+     ซึ่งรันคนละรอบกันจึงอ่านได้แต่ของเก่าค้าง repo มาตลอด — CSV นี้เล็กพอจะคอมมิตทุกวัน */
+  const latest=[];
   for(const code of codes){
     try{
       const bars=await fetchOne('yahoo',BENCH[code],Date.now()+SYM_MS);
@@ -414,9 +418,24 @@ try{
         d:b.map(x=>x.d), o:b.map(x=>r4(x.o)), h:b.map(x=>r4(x.h)),
         l:b.map(x=>r4(x.l)), c:b.map(x=>r4(x.c)), v:b.map(x=>Math.round(x.v||0))
       }));
+      /* ทองคำ: Google Sheets ไม่มี GOOGLEFINANCE ของ XAUUSD
+         ชีต EW Case Book จึงเช็กจุดตาย/สุดขั้วของทองอัตโนมัติไม่ได้มาตลอด
+         JSON อ่านในชีตไม่ได้ (ไม่มี IMPORTJSON) จึงเขียน CSV คู่กันไว้ให้
+         ชีตดึงด้วย IMPORTDATA — เอาแค่ 500 แท่งหลัง พอย้อนถึงต้นปี 2568 */
+      if(code==='xauusd'){
+        const k=b.length>500?b.slice(-500):b;
+        writeFileSync(join(PXDIR,'xauusd.csv'),
+          'date,high,low,close\n'+k.map(x=>[x.d,r4(x.h),r4(x.l),r4(x.c)].join(',')).join('\n')+'\n');
+      }
+      const L=b[b.length-1], P=b[b.length-2];
+      if(L) latest.push([pxName(code), L.d, r4(P&&P.c), r4(L.c)].join(','));
       okB++;
     }catch(e){ badB.push(code+' ('+(e.message||e)+')') }
   }
+  if(latest.length)
+    writeFileSync(join(PXDIR,'latest.csv'),
+      'code,date,prev,close\n'+latest.join('\n')+'\n');
+
   /* หุ้นรายตัว: เขียนจากที่มีในหน่วยความจำ ไม่ต้องดึงซ้ำ
      แต่จำกัดจำนวนไว้ เพราะไฟล์พวกนี้ถูกเขียนใหม่ทั้งก้อนทุกคืน
      ถ้าเขียนครบ 518 ตัว repo จะโตวันละ ~10 MB เดือนเดียวก็ 300 MB
