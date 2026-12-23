@@ -159,6 +159,11 @@ const RECENT_SESSIONS=(function(){
   return out.reverse();
 })();
 const HOLES={};   /* วันที่ -> จำนวนสัญลักษณ์ที่ขาดวันนั้น */
+/* เพดานการไล่เติมรู — ถ้าแหล่งหลักมีรูพร้อมกันทั้งกระดาน (อย่าง 22 ธ.ค. 2026)
+   การยิงแหล่งสำรองทีละตัวครบ 522 ตัวคือการโดนจำกัดอัตราแน่ ๆ และงานจะเกิน 30 นาที
+   ลองแค่ชุดแรก ถ้าเติมไม่ได้เลยสัก 8 ตัวแรก แปลว่าเป็นรูของตลาด/แหล่งข้อมูลเอง หยุดไล่ */
+const FILL_MAX=Number(process.env.FILL_MAX||60);
+let fillTried=0, fillOk=0, fillOff=false;
 
 async function fetchOne(src,sym,budget){
   const url=srcUrl(src,sym);
@@ -215,7 +220,8 @@ async function getCsv(sym){
          ลองแหล่งถัดไปแล้วเอาเฉพาะ "วันที่ที่ขาด" มาเติม ไม่ทับของเดิม */
       let miss=bars&&bars.length?RECENT_SESSIONS.filter(function(x){
         return x>bars[0].d && !bars.some(function(b){return b.d===x}) }):[];
-      if(miss.length){
+      if(miss.length && !fillOff && fillTried<FILL_MAX){
+        fillTried++;
         for(const alt of SRC){
           if(alt===src)continue;
           if(Date.now()>budget-2000)break;
@@ -233,6 +239,10 @@ async function getCsv(sym){
             if(!miss.length)break;
           }catch(e2){ /* แหล่งสำรองไม่ได้ก็ใช้ของเดิมต่อ ไม่ทำให้ทั้งตัวล้ม */ }
         }
+        if(miss.length===0)fillOk++;
+        if(fillTried>=8 && fillOk===0)fillOff=true;   /* รูทั้งกระดาน เลิกไล่ */
+        miss.forEach(function(x){ HOLES[x]=(HOLES[x]||0)+1 });
+      }else if(miss.length){
         miss.forEach(function(x){ HOLES[x]=(HOLES[x]||0)+1 });
       }
       return bars;
@@ -481,6 +491,7 @@ const out={
   behindSessions:sessionsBetween(asof,EXPECTED_ASOF),
   filled:FILLED.slice(0,40), filledCount:FILLED.length,
   holes:Object.keys(HOLES).sort().map(d=>({d, n:HOLES[d]})),
+  fillTried, fillOk, fillGaveUp:fillOff,
   recentSessions:RECENT_SESSIONS,
   universe:UNIQ.length, scanned:done.length,
   withRS:done.filter(m=>m.rs!=null).length,
