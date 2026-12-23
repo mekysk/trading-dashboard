@@ -527,7 +527,11 @@ try{
   const latest=[];
   for(const code of codes){
     try{
-      const bars=await fetchOne('yahoo',BENCH[code],Date.now()+SYM_MS);
+      let bars=await fetchOne('yahoo',BENCH[code],Date.now()+SYM_MS);
+      /* บล็อกนี้ดึงเองไม่ผ่าน getCsv จึงต้องกรองแท่งของเซสชันที่ยังไม่ปิดซ้ำอีกที
+         ไม่งั้นรันระหว่างตลาดเปิดแล้วไฟล์ราคาบนเว็บจะเป็นราคาที่ยังวิ่งอยู่
+         (เจอจริง 24 ธ.ค. 2026: latest.csv กลายเป็นราคาระหว่างวันของ 23 ธ.ค.) */
+      bars=bars.filter(x=>x.d<=EXPECTED_ASOF);
       const b=bars.length>PXKEEP?bars.slice(-PXKEEP):bars;
       writeFileSync(join(PXDIR,pxName(code)+'.json'),JSON.stringify({
         code, yahoo:BENCH[code], n:b.length,
