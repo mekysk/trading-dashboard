@@ -67,6 +67,7 @@ const SECLIST=[...new Set(Object.values(SEC).filter(Boolean))];
 const SRC=(process.env.SCAN_SOURCES||'yahoo,yahoo2,stooq').split(',').map(x=>x.trim()).filter(Boolean);
 const SRCSTAT={};
 const FILLED=[];   /* แท่งที่ไปเติมจากแหล่งสำรอง ใช้รายงานท้ายรอบ */
+const MISMATCH=[]; /* เติมไม่ได้เพราะราคาคนละฐาน (split-adj vs total-return) */
 
 /* Yahoo ใช้ขีดกลางแทนจุด เช่น BRK.B -> BRK-B  ส่วนดัชนีขึ้นต้นด้วย ^ */
 function yahooSym(s){ return s.replace(/\./g,'-') }
@@ -229,6 +230,20 @@ async function getCsv(sym){
             const b2=await fetchOne(alt,sym,budget);
             if(!b2||!b2.length)continue;
             const have=new Set(bars.map(x=>x.d));
+            /* กันเอาราคาคนละฐานมาต่อกัน: Yahoo ปรับเฉพาะ split ส่วน Stooq ปรับปันผลด้วย
+               ถ้าเอามาต่อดื้อ ๆ หุ้นปันผลสูง (O, SCHD) จะเกิดแท่งกระโดดปลอม
+               วิธีเช็ก: หาวันที่ทั้งสองแหล่งมีเหมือนกันวันล่าสุด แล้วเทียบราคาปิด
+               ต่างกันเกิน 0.5% = คนละฐาน ไม่เติม ปล่อยให้เป็นรูแล้วรายงานตามจริง */
+            let base=null;
+            for(let k=b2.length-1;k>=0 && b2.length-k<40;k--)
+              if(have.has(b2[k].d)){ base=b2[k]; break }
+            if(base){
+              const mine=bars.find(x=>x.d===base.d);
+              if(mine && base.c>0 && Math.abs(mine.c/base.c-1)>0.005){
+                MISMATCH.push(sym+' '+alt+' ต่าง '+((mine.c/base.c-1)*100).toFixed(1)+'%');
+                continue;
+              }
+            }
             const add=b2.filter(x=>!have.has(x.d) && miss.indexOf(x.d)>=0);
             if(add.length){
               bars=bars.concat(add).sort((x,y)=>x.d<y.d?-1:1);
@@ -492,6 +507,7 @@ const out={
   filled:FILLED.slice(0,40), filledCount:FILLED.length,
   holes:Object.keys(HOLES).sort().map(d=>({d, n:HOLES[d]})),
   fillTried, fillOk, fillGaveUp:fillOff,
+  fillMismatch:MISMATCH.slice(0,20), fillMismatchCount:MISMATCH.length,
   recentSessions:RECENT_SESSIONS,
   universe:UNIQ.length, scanned:done.length,
   withRS:done.filter(m=>m.rs!=null).length,
