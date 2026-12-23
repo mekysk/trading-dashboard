@@ -66,6 +66,7 @@ const SECLIST=[...new Set(Object.values(SEC).filter(Boolean))];
    ================================================================== */
 const SRC=(process.env.SCAN_SOURCES||'yahoo,yahoo2,stooq').split(',').map(x=>x.trim()).filter(Boolean);
 const SRCSTAT={};
+const FILLED=[];   /* แท่งที่ไปเติมจากแหล่งสำรอง ใช้รายงานท้ายรอบ */
 
 /* Yahoo ใช้ขีดกลางแทนจุด เช่น BRK.B -> BRK-B  ส่วนดัชนีขึ้นต้นด้วย ^ */
 function yahooSym(s){ return s.replace(/\./g,'-') }
@@ -97,6 +98,55 @@ function srcUrl(src,sym){
       +encodeURIComponent(yahooSym(sym))+'?interval=1d&range=15y';
   return 'https://stooq.com/q/d/l/?s='+E.stooqSym(sym)+'&i=d';
 }
+
+/* ==================================================================
+   ปฏิทินตลาดสหรัฐฯ — เพิ่ม 24 ธ.ค. 2026
+
+   ทำไมต้องมี: 22 ธ.ค. 2026 Yahoo ส่งแท่งวันนั้นมาโดยที่ช่องราคาปิดเป็น null
+   ตัวอ่านข้าม null ทิ้ง (ถูกแล้ว) ผลคือ asof ถอยไปอยู่ที่ 21 ธ.ค. ทั้งกระดาน
+   และไม่มีใครจับได้ เพราะตัวเช็กของค้างเทียบหุ้น 522 ตัวกันเอง — พอรูหายพร้อมกันหมด
+   staleSymbols จึงว่าง แปลว่า "ปกติ"  ตัวเดียวที่จับเรื่องนี้ได้คือปฏิทินตลาดจริง
+   ================================================================== */
+const MKT_HOLIDAYS = new Set([
+  '2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25','2026-06-19',
+  '2026-07-03','2026-09-07','2026-11-26','2026-12-25',
+  '2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18',
+  '2027-07-05','2027-09-06','2027-11-25','2027-12-24',
+  '2028-01-17','2028-02-21','2028-04-14','2028-05-29','2028-06-19',
+  '2028-07-04','2028-09-04','2028-11-23','2028-12-25'
+]);
+function etParts(d){
+  /* เวลานิวยอร์กจริง รวม DST โดยไม่ต้องลงไลบรารี */
+  const f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',
+    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false});
+  const o={}; for(const p of f.formatToParts(d)) o[p.type]=p.value;
+  return {date:`${o.year}-${o.month}-${o.day}`, hour:Number(o.hour)};
+}
+function isSession(iso){
+  const w=new Date(iso+'T12:00:00Z').getUTCDay();
+  return w>=1 && w<=5 && !MKT_HOLIDAYS.has(iso);
+}
+/* วันทำการล่าสุดที่ "ควรมีราคาปิดแล้ว" ณ เวลาที่เรียก
+   ใช้ 17:00 ET เป็นเส้นแบ่ง (ปิดจริง 16:00 เผื่อเวลาให้แหล่งข้อมูลตั้งหลัก) */
+function lastSessionISO(now=new Date()){
+  const et=etParts(now);
+  let d=new Date(et.date+'T12:00:00Z');
+  if(!(isSession(et.date) && et.hour>=17)) d.setUTCDate(d.getUTCDate()-1);
+  for(let i=0;i<10;i++){
+    const iso=d.toISOString().slice(0,10);
+    if(isSession(iso))return iso;
+    d.setUTCDate(d.getUTCDate()-1);
+  }
+  return d.toISOString().slice(0,10);
+}
+function sessionsBetween(aIso,bIso){
+  if(!aIso||!bIso||aIso>=bIso)return 0;
+  let n=0, d=new Date(aIso+'T12:00:00Z'), end=new Date(bIso+'T12:00:00Z');
+  while(d<end){ d.setUTCDate(d.getUTCDate()+1);
+    const iso=d.toISOString().slice(0,10); if(isSession(iso))n++; }
+  return n;
+}
+const EXPECTED_ASOF = lastSessionISO();
 
 async function fetchOne(src,sym,budget){
   const url=srcUrl(src,sym);
@@ -142,8 +192,28 @@ async function getCsv(sym){
   const budget=Date.now()+SYM_MS;
   for(const src of SRC){
     try{
-      const bars=await fetchOne(src,sym,budget);
+      let bars=await fetchOne(src,sym,budget);
       SRCSTAT[src]=(SRCSTAT[src]||0)+1;
+      /* ได้ของมาแล้วแต่แท่งล่าสุดยังไม่ถึงวันที่ควรมี = มีรู ไม่ใช่ "ดึงไม่ได้"
+         เดิมโค้ดเปลี่ยนแหล่งเฉพาะตอนดึงไม่ได้ทั้งก้อน รูแบบนี้จึงหลุดมาตลอด
+         ลองแหล่งถัดไปแล้วเอาเฉพาะ "วันที่ที่ขาด" มาต่อท้าย ไม่ทับของเดิม */
+      if(bars && bars.length && bars[bars.length-1].d < EXPECTED_ASOF){
+        for(const alt of SRC){
+          if(alt===src)continue;
+          if(Date.now()>budget-2000)break;
+          try{
+            const b2=await fetchOne(alt,sym,budget);
+            if(!b2||!b2.length)continue;
+            const have=new Set(bars.map(x=>x.d));
+            const add=b2.filter(x=>!have.has(x.d) && x.d>bars[bars.length-1].d);
+            if(add.length){
+              bars=bars.concat(add).sort((x,y)=>x.d<y.d?-1:1);
+              FILLED.push(sym+':'+add.map(x=>x.d).join(',')+'←'+alt);
+            }
+            if(bars[bars.length-1].d>=EXPECTED_ASOF)break;
+          }catch(e2){ /* แหล่งสำรองไม่ได้ก็ใช้ของเดิมต่อ ไม่ทำให้ทั้งตัวล้ม */ }
+        }
+      }
       return bars;
     }catch(e){
       last=e;
@@ -386,7 +456,10 @@ pick.forEach(d=>{
 
 const out={
   generated:new Date().toISOString(),
-  asof, universe:UNIQ.length, scanned:done.length,
+  asof, expectedAsof:EXPECTED_ASOF,
+  behindSessions:sessionsBetween(asof,EXPECTED_ASOF),
+  filled:FILLED.slice(0,40), filledCount:FILLED.length,
+  universe:UNIQ.length, scanned:done.length,
   withRS:done.filter(m=>m.rs!=null).length,
   staleSymbols:stale, failed, rows,
   sectors:SECLIST,
@@ -494,7 +567,10 @@ try{
 }
 console.log(`เสร็จใน ${((Date.now()-t0)/1000).toFixed(0)} วินาที`);
 console.log(`เขียน ${OUT}  (${(JSON.stringify(out).length/1024).toFixed(0)} KB)`);
-console.log(`วันอ้างอิง ${asof} | สแกนได้ ${done.length}/${UNIQ.length} | มี RS ${out.withRS}`);
+console.log(`วันอ้างอิง ${asof} (ควรเป็น ${EXPECTED_ASOF}`+
+  `${asof===EXPECTED_ASOF?' ✓ ตรง':' ✗ ช้า '+sessionsBetween(asof,EXPECTED_ASOF)+' เซสชัน'}) `+
+  `| สแกนได้ ${done.length}/${UNIQ.length} | มี RS ${out.withRS}`+
+  `${FILLED.length?' | เติมแท่งที่หายจากแหล่งสำรอง '+FILLED.length+' ตัว':''}`);
 if(out.noSector.length)
   console.log(`ไม่ได้ติดกลุ่ม ${out.noSector.length} ตัว: ${out.noSector.slice(0,20).join(' ')}`);
 else console.log(`ติดกลุ่มครบทุกตัว (${SECLIST.length} กลุ่ม)`);

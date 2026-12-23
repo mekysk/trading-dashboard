@@ -63,6 +63,7 @@ textarea{width:100%;min-height:230px;background:var(--bg3);border:1px solid var(
 color:var(--tx);border-radius:8px;padding:11px;font-family:ui-monospace,Consolas,monospace;
 font-size:11.5px;line-height:1.65;resize:vertical}
 .ld{color:var(--tx3);text-align:center;padding:26px 0;font-size:12.5px;line-height:1.9}
+#trustCard td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
 .warnbox{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);
 border-radius:9px;padding:12px 14px;font-size:11.5px;color:var(--warn);line-height:1.8;margin-bottom:12px}
 .warnbox b{color:#ffd37a}
@@ -115,6 +116,14 @@ display:grid;place-items:center;font-size:11px;font-weight:700}
   </div>
 
   <div class="team" id="team"></div>
+
+  <div class="card" id="trustCard">
+    <h3>🧪 ความน่าเชื่อถือของข้อมูล <span class="sub">ชุดไหนมาจากไหน ณ เวลาไหน</span></h3>
+    <div id="trustBody" class="ld">กำลังเช็ก…</div>
+    <div class="note"><b>ทำไมต้องมีตาราง</b> — 22 ธ.ค. 2026 แหล่งข้อมูลส่งแท่งราคามาโดยช่องราคาปิดว่าง
+      ทั้งกระดานจึงค้างอยู่ที่ 21 ธ.ค. สองวันโดยไม่มีอะไรเตือน เพราะตัวเช็กเดิมเทียบหุ้นกันเอง
+      ไม่ได้เทียบกับปฏิทินตลาด · ตารางนี้บอกอายุจริงของทุกชุด ไม่ต้องไปไล่เปิดไฟล์เอง</div>
+  </div>
 
 </main>
 
@@ -548,4 +557,96 @@ startRoom();
 loadAll();
 </script>
 <script src="theme.js?v=20261112f"></script>
+<script>
+/* ============================================================
+   ตารางความน่าเชื่อถือของข้อมูล (เพิ่ม 24 ธ.ค. 2026)
+   ดึงไฟล์จริงทุกชุดแล้วบอกอายุเทียบปฏิทินตลาด — ไม่เดาจากความจำ
+   ============================================================ */
+(function(){
+  var PXB='https://raw.githubusercontent.com/mekysk/trading-dashboard/data/px/';
+  function ageText(iso){
+    if(!iso)return '—';
+    var d=new Date(iso.length<=10?iso+'T00:00:00Z':iso), ms=Date.now()-d.getTime();
+    var h=Math.floor(ms/3600000);
+    if(h<1)return 'ไม่ถึงชั่วโมง';
+    if(h<48)return h+' ชม.';
+    return Math.floor(h/24)+' วัน';
+  }
+  function row(o){
+    var cls=o.ok==='bad'?'p-off':o.ok==='warn'?'p-att':'p-ok';
+    var lbl=o.ok==='bad'?'ต้องแก้':o.ok==='warn'?'ระวัง':'ปกติ';
+    return '<tr><td><b>'+o.n+'</b><div class="sub">'+o.src+'</div></td>'
+      +'<td style="white-space:nowrap">'+(o.at||'—')+'<div class="sub">'+ageText(o.iso)+'</div></td>'
+      +'<td>'+o.note+'</td>'
+      +'<td><span class="pill '+cls+'">'+lbl+'</span></td></tr>';
+  }
+  function get(u){ return fetch(u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok)throw 0; return r; }).catch(function(){ return null }); }
+
+  Promise.all([
+    get('scan.json').then(function(r){ return r?r.json():null }),
+    get('breadth.csv').then(function(r){ return r?r.text():null }),
+    get('brief-latest.json').then(function(r){ return r?r.json():null }),
+    get('holdings-news.json').then(function(r){ return r?r.json():null }),
+    get('events-latest.json').then(function(r){ return r?r.json():null }),
+    get(PXB+'latest.csv').then(function(r){ return r?r.text():null })
+  ]).then(function(a){
+    var sc=a[0],br=a[1],bf=a[2],hn=a[3],ev=a[4],px=a[5];
+    var exp=(window.MKT&&window.MKT.lastSessionISO)?window.MKT.lastSessionISO():null;
+    var rows=[];
+
+    if(sc){
+      var behind=(typeof sc.behindSessions==='number')?sc.behindSessions
+        :(window.MKT?window.MKT.sessionsBetween(sc.asof,exp||sc.asof):0);
+      rows.push(row({n:'สแกนหุ้น '+(sc.scanned||0)+' ตัว',src:'Yahoo → Yahoo2 → Stooq',
+        at:sc.asof,iso:sc.asof,ok:behind>=2?'bad':behind?'warn':'ok',
+        note:'ควรเป็น '+(sc.expectedAsof||exp||'—')
+          +(behind?' · <b>ช้า '+behind+' เซสชัน</b>':' · ตรงปฏิทินตลาด')
+          +(sc.filledCount?' · เติมแท่งที่หายจากแหล่งสำรอง '+sc.filledCount+' ตัว':'')
+          +(sc.failed&&sc.failed.length?' · ดึงไม่ได้ '+sc.failed.length+' ตัว':'')}));
+    } else rows.push(row({n:'สแกนหุ้น',src:'scan.json',ok:'bad',note:'โหลดไฟล์ไม่ได้'}));
+
+    if(px){
+      var l=px.trim().split('\n')[1]||'', d=l.split(',')[1];
+      rows.push(row({n:'ราคาอ้างอิง (กราฟทุกหน้า)',src:'สาขา data · px/latest.csv',at:d,iso:d,
+        ok:(exp&&d&&d<exp)?'warn':'ok',
+        note:'งานสแกน force push ทับทุกคืน · หน้าเว็บดึงตรงจาก raw ไม่ผ่าน Pages'}));
+    } else rows.push(row({n:'ราคาอ้างอิง',src:'สาขา data',ok:'bad',note:'ดึงไม่ได้ — สาขา data อาจยังไม่ถูกสร้าง'}));
+
+    if(br){
+      var ln=br.trim().split('\n'), last=ln[ln.length-1].split(',');
+      rows.push(row({n:'ความกว้างตลาด '+(last[1]||'?')+'% เหนือ MA200',src:'คำนวณเองจากหุ้นที่สแกน',
+        at:last[0],iso:last[0],ok:(exp&&last[0]<exp)?'warn':'ok',
+        note:'ฐานคือหุ้นใหญ่ '+(last[3]||'?')+' ตัว <b>ไม่ใช่ทั้งตลาด</b> · ชีต VI ดึงไฟล์นี้เอง'}));
+    }
+
+    if(bf){
+      var m=bf.meta||{};
+      rows.push(row({n:'บทสรุปข่าวเช้า',src:'GitHub Actions + '+(m.writtenBy||'ไม่ระบุ'),
+        at:bf.date,iso:bf.date,ok:(m.grounded===false?'warn':'ok'),
+        note:'อ่านข่าวจริง '+(m.articlesRead||'?')+' ชิ้น จาก '+(m.headlines||'?')+' หัวข้อ'
+          +(m.grounded===false?' · <b>grounded:false</b> = ไม่ได้ผูกกับ search ตัวเลขในบทสรุปมาจากไฟล์ราคา':'')}));
+    }
+
+    if(hn) rows.push(row({n:'ข่าวหุ้นที่ถือ',src:'Google News · '+(hn.scanned||0)+' แหล่ง',
+      at:(hn.generated||'').slice(0,10),iso:hn.generated,ok:'ok',
+      note:'เจอข่าวตรงกับที่ถือ '+((hn.hits&&hn.hits.length)||0)+' ชิ้น'}));
+
+    if(ev) rows.push(row({n:'ปฏิทินเหตุการณ์',src:'เอเจนต์รายสัปดาห์',
+      at:(ev.generated||'').slice(0,10),iso:ev.generated,ok:'ok',note:'อัปเดตเย็นวันอาทิตย์ ไม่ใช่รายวัน'}));
+
+    rows.push(row({n:'ราคาในกูเกิลชีต (VI · EW)',src:'GOOGLEFINANCE',at:'สดระหว่างวัน',iso:null,ok:'warn',
+      note:'ช้าจากจริง 15–20 นาที · <b>คนละชุดกับกระดาน</b> กระดานเป็นราคาปิด เอามาเทียบกันตรง ๆ ไม่ได้'}));
+    rows.push(row({n:'ค่าเงิน / ทอง ในหน้า Macro',src:'frankfurter · gold-api · er-api',at:'เรียลไทม์',iso:null,ok:'warn',
+      note:'ไม่มีตัวเช็กว่าค้าง ไม่มีแหล่งสำรอง — API ล่มเมื่อไรจะขึ้นค่าเก่าเงียบ ๆ'}));
+
+    document.getElementById('trustBody').outerHTML=
+      '<div style="overflow-x:auto"><table id="trustBody" style="width:100%;border-collapse:collapse;font-size:12px">'
+      +'<thead><tr style="color:var(--tx3);text-align:left">'
+      +'<th style="padding:6px 8px">ชุดข้อมูล / แหล่ง</th><th style="padding:6px 8px">ณ วันที่</th>'
+      +'<th style="padding:6px 8px">เรื่องที่ต้องรู้</th><th style="padding:6px 8px">สถานะ</th></tr></thead>'
+      +'<tbody>'+rows.join('')+'</tbody></table></div>';
+  });
+})();
+</script>
 </body></html>

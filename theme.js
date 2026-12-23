@@ -169,6 +169,52 @@
      แต่ตัวเลขเก่าที่ดูเหมือนใหม่ จะถูกเอาไปตัดสินใจจริง
      ============================================================ */
   var STALE_SKIP=['journal.html','plan.html'];  /* หน้าที่ไม่ได้พึ่ง scan.json · botlab ตัดออกแล้ว พอร์ต Bot เลิกถาวร 22 ธ.ค. 2026 */
+  /* ---------- ปฏิทินตลาดสหรัฐฯ (เพิ่ม 24 ธ.ค. 2026) ----------
+     เดิมหน้าเว็บนับ "วันทำการ" แบบจันทร์-ศุกร์ดิบ ๆ และยอมให้ช้าได้ 1 วันเสมอ
+     22 ธ.ค. 2026 Yahoo ส่งแท่งวันนั้นมาโดยราคาปิดเป็น null ทั้งกระดานจึงค้างที่ 21 ธ.ค.
+     ความช้า 1 วันเลยถูกมองว่าปกติ ไม่มีป้ายอะไรขึ้นเลยสองวันเต็ม
+     ตัวที่จับเรื่องนี้ได้มีอย่างเดียวคือเทียบกับปฏิทินตลาดจริง */
+  var MKT_HOL={'2026-01-01':1,'2026-01-19':1,'2026-02-16':1,'2026-04-03':1,'2026-05-25':1,
+    '2026-06-19':1,'2026-07-03':1,'2026-09-07':1,'2026-11-26':1,'2026-12-25':1,
+    '2027-01-01':1,'2027-01-18':1,'2027-02-15':1,'2027-03-26':1,'2027-05-31':1,
+    '2027-06-18':1,'2027-07-05':1,'2027-09-06':1,'2027-11-25':1,'2027-12-24':1,
+    '2028-01-17':1,'2028-02-21':1,'2028-04-14':1,'2028-05-29':1,'2028-06-19':1,
+    '2028-07-04':1,'2028-09-04':1,'2028-11-23':1,'2028-12-25':1};
+  function isSession(iso){
+    var w=new Date(iso+'T12:00:00Z').getUTCDay();
+    return w>=1&&w<=5&&!MKT_HOL[iso];
+  }
+  function etNow(){
+    try{
+      var f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',
+        year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false});
+      var o={}; f.formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});
+      return {date:o.year+'-'+o.month+'-'+o.day, hour:Number(o.hour)};
+    }catch(e){
+      var d=new Date(Date.now()-5*3600*1000);   /* สำรองหยาบ ๆ ถ้าเบราว์เซอร์ไม่รองรับ */
+      return {date:d.toISOString().slice(0,10), hour:d.getUTCHours()};
+    }
+  }
+  /* วันทำการล่าสุดที่ควรมีราคาปิดแล้ว — ใช้ 17:00 ET เป็นเส้นแบ่ง (ปิดจริง 16:00) */
+  function lastSessionISO(){
+    var et=etNow(), d=new Date(et.date+'T12:00:00Z');
+    if(!(isSession(et.date)&&et.hour>=17))d.setUTCDate(d.getUTCDate()-1);
+    for(var i=0;i<10;i++){
+      var iso=d.toISOString().slice(0,10);
+      if(isSession(iso))return iso;
+      d.setUTCDate(d.getUTCDate()-1);
+    }
+    return d.toISOString().slice(0,10);
+  }
+  function sessionsBetween(a,b){
+    if(!a||!b||a>=b)return 0;
+    var n=0,d=new Date(a+'T12:00:00Z'),end=new Date(b+'T12:00:00Z');
+    while(d<end){ d.setUTCDate(d.getUTCDate()+1);
+      var iso=d.toISOString().slice(0,10); if(isSession(iso))n++; }
+    return n;
+  }
+  window.MKT={lastSessionISO:lastSessionISO,sessionsBetween:sessionsBetween,isSession:isSession};
+
   function tradingDaysBetween(a,b){
     /* นับเฉพาะวันจันทร์-ศุกร์ ไม่นับวันหยุดนักขัตฤกษ์ (ยอมคลาดได้ 1 วัน)
        ถ้านับวันปฏิทินดิบ ทุกเช้าวันจันทร์จะขึ้นเตือนทั้งที่ข้อมูลถูกต้อง */
@@ -200,10 +246,10 @@
       /* วางไว้หน้าสุดของกลุ่มปุ่ม จะได้อยู่ติดกับปุ่มดึงข้อมูล */
       host.insertBefore(el,host.firstChild);
     }
-    var age = gap<=0 ? 'ล่าสุด'
-            : gap===1 ? 'เมื่อวาน'
-            : 'เก่า '+gap+' วันทำการ';
-    el.className='syncchip '+(gap>=3?'bad':gap>=2?'warn':'ok');
+    var age = gap<=0 ? 'ตรงกับปฏิทินตลาด'
+            : gap===1 ? 'ช้า 1 เซสชัน'
+            : 'ช้า '+gap+' เซสชัน';
+    el.className='syncchip '+(gap>=2?'bad':gap>=1?'warn':'ok');
     el.textContent='📅 ข้อมูล '+thDate(asof);
     el.title='ตัวเลขบนหน้านี้คิดจากราคาปิดวันที่ '
       +asof.toISOString().slice(0,10)+' · '+age;
@@ -216,19 +262,22 @@
       return r.json();
     }).then(function(j){
       if(!j||!j.asof)return;
-      var asof=new Date(j.asof+'T00:00:00Z');
-      var now=new Date();
-      /* ราคาปิดของวันนี้จะมีก็ต่อเมื่อตลาดสหรัฐฯ ปิดแล้ว (ราว 03:00 ไทย)
-         จึงถือว่าข้อมูลล่าสุดที่ควรมี คือวันทำการก่อนหน้าวันนี้ */
-      var gap=tradingDaysBetween(asof,now)-1;
-      dateChip(asof,gap);                     /* ป้ายขึ้นเสมอ ไม่ว่าเก่าหรือใหม่ */
-      if(gap<=1)return;                       /* ช้า 1 วันทำการถือว่าปกติ */
-      var sev=gap>=3?'bad':'warn';
+      var expected=j.expectedAsof||lastSessionISO();
+      /* งานสแกนบอกเองว่าช้ากี่เซสชัน ถ้าไฟล์เก่ายังไม่มีช่องนี้ก็คิดเองจากปฏิทิน */
+      var behind=(typeof j.behindSessions==='number')?j.behindSessions
+                 :sessionsBetween(j.asof,expected);
+      dateChip(new Date(j.asof+'T00:00:00Z'),behind);
+      if(behind<=0)return;
+      var sev=behind>=2?'bad':'warn';
+      var why=behind===1
+        ? 'อาจเป็นช่วงรอรอบสแกน 06:00 หรือแหล่งข้อมูลยังไม่ส่งราคาปิดของวันนั้นมา'
+        : 'งานสแกนไม่ทำงาน หรือแหล่งข้อมูลมีรูหลายวัน';
       var bar=document.createElement('div');
       bar.id='staleBar'; bar.className='stalebar '+sev;
-      bar.innerHTML='<b>ข้อมูลเก่า '+gap+' วันทำการ</b> — ตัวเลขบนหน้านี้คิดจากราคาปิด '
-        +j.asof+' งานสแกนรอบล่าสุดน่าจะไม่ทำงาน '
-        +'<a href="https://github.com/mekysk/trading-dashboard/actions/workflows/scan.yml" '
+      bar.innerHTML='<b>ช้ากว่าปฏิทินตลาด '+behind+' เซสชัน</b> — ตัวเลขบนหน้านี้คิดจากราคาปิด '
+        +j.asof+' แต่ตลาดปิดล่าสุดไปแล้วเมื่อ '+expected+' · '+why
+        +(j.filledCount?' · รอบล่าสุดเติมแท่งที่หายจากแหล่งสำรอง '+j.filledCount+' ตัว':'')
+        +' <a href="https://github.com/mekysk/trading-dashboard/actions/workflows/scan.yml" '
         +'target="_blank" rel="noopener">ดูสถานะงาน ↗</a>'
         +'<button type="button" class="x" title="ปิด">✕</button>';
       bar.querySelector('.x').onclick=function(){ bar.remove() };
@@ -236,6 +285,7 @@
       if(main)main.insertBefore(bar,main.firstChild); else document.body.appendChild(bar);
     }).catch(function(){ /* หน้าที่ไม่ได้ใช้ scan.json ก็ไม่ต้องเตือนอะไร */ });
   }
+
 
 
   /* ============================================================
