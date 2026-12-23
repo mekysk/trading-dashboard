@@ -116,19 +116,6 @@ display:grid;place-items:center;font-size:11px;font-weight:700}
 
   <div class="team" id="team"></div>
 
-  <div class="card">
-    <h3>🧾 แฟ้มสรุปสำหรับถาม Claude <span class="sub">คัดลอกไปวางได้เลย</span></h3>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
-      <button class="btn gold" id="bBuild">🧩 ประกอบแฟ้มสรุป</button>
-      <button class="btn" id="bCopy">📋 คัดลอก</button>
-      <span class="sub" id="pkInfo"></span>
-    </div>
-    <textarea id="pk" placeholder="กด “ประกอบแฟ้มสรุป” แล้วข้อความจะขึ้นตรงนี้"></textarea>
-    <div class="note"><b>ทำไมต้องมีแฟ้มนี้</b> — ถ้าถาม AI ด้วยภาพหน้าจอ มันต้องเดาตัวเลขจากภาพ
-      แต่ถ้าให้ตัวเลขจริงแบบมีโครงสร้าง คำตอบจะแม่นกว่ามาก<br>
-      แฟ้มนี้รวมสภาพตลาด ความกว้าง หุ้นที่มีสัญญาณ พอร์ต และสถิติการเทรดของคุณ
-      ไว้ในข้อความเดียว · ไม่มีการส่งข้อมูลออกไปไหนเอง คุณเป็นคนกดคัดลอกเอง</div>
-  </div>
 </main>
 
 <script src="sync.js"></script>
@@ -160,8 +147,8 @@ const AGENTS=[
   nm:'คนหาของ', rl:'หางานวิจัยเรื่องต้นทุน พฤติกรรม การจัดขนาด',
   sched:'ทุกเย็น 18:23'}
 ];
-const KPF='pro_pf', KPX='pro_px', KSEC='pro_sec', KHIST='pro_hist';
-const KJ='bt_trades_v1', KJC='bt_cfg_v1';
+/* คีย์พอร์ต/journal ในเบราว์เซอร์ถูกถอดออก 23 ธ.ค. 2026 — หน้านี้ไม่อ่านข้อมูลส่วนตัวอีกแล้ว
+   พอร์ตกับ journal อยู่ในชีตที่เดียว หน้านี้เหลือหน้าที่โชว์ผลงานเอเจนต์อย่างเดียว */
 
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
   .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -273,187 +260,18 @@ function render(){
 
   if(typeof renderRoom==='function')renderRoom();
 
-  const pf=ld(KPF,[]), tr=ld(KJ,[]);
-  if(g('expInfo'))g('expInfo').textContent= (pf.length||tr.length)
-    ? 'จะส่งออก: พอร์ต '+pf.length+' รายการ · ไม้ใน journal '+tr.length+' ไม้'
-    : 'ยังไม่มีพอร์ตหรือ journal ในเบราว์เซอร์นี้';
 }
 
-/* ---------- ส่งออกข้อมูลให้เอเจนต์ ---------- */
-function exportData(){
-  const pf=ld(KPF,[]), px=ld(KPX,{}), sec=ld(KSEC,{}), hist=ld(KHIST,[]);
-  const tr=ld(KJ,[]), cfg=ld(KJC,{}), wl=WATCHLIST.raw();
-  const rows=pf.map(h=>{
-    const sym=(h.sym||'').toUpperCase();
-    const p=h.type==='cash'?1:(h.manual!=null&&h.manual!==''&&isFinite(h.manual)
-      ? Number(h.manual) : ((px[sym]&&isFinite(px[sym].price))?px[sym].price:null));
-    const qty=Number(h.qty)||0;
-    return {sym,type:h.type||null,qty,costPerUnit:Number(h.cost)||0,
-      price:p, value:p!=null?p*qty:null,
-      targetPct:(h.tgt!=null&&h.tgt!=='')?Number(h.tgt):null,
-      sector:sec[sym]||null};
-  });
-  const total=rows.reduce((a,r)=>a+(r.value||0),0);
-  const data={
-    exportedAt:new Date().toISOString(),
-    note:'ไฟล์นี้ส่งออกจากหน้า AI Agent เพื่อให้งานอัตโนมัติอ่าน ห้ามอัปขึ้นที่สาธารณะ',
-    portfolio:{holdings:rows,totalValue:total,
-      pricedCount:rows.filter(r=>r.value!=null).length,
-      history:hist.slice(-400)},
-    journal:{trades:tr,contractValues:cfg},
-    watchlist:wl
-  };
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='agent-data.json';
-  a.click(); URL.revokeObjectURL(a.href);
-  if(g('expInfo'))g('expInfo').innerHTML='<span style="color:var(--up)">ส่งออกแล้ว — '
-    +'ย้ายไฟล์ไปไว้ในโฟลเดอร์ TRADING DASHBOARD</span>';
-}
 
 /* ============================================================
    ประกอบแฟ้มสรุป
    รวมเฉพาะตัวเลขที่มีจริง ตัวไหนไม่มีให้เขียนว่าไม่มี
    ไม่เติมค่าแทน เพราะ AI จะเอาค่าที่เราแต่งขึ้นไปวิเคราะห์ต่อ
    ============================================================ */
-function buildPacket(){
-  const L=[];
-  const now=new Date();
-  L.push('# แฟ้มสรุปสถานะ ณ '+now.toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}));
-  L.push('(ส่งออกจาก Trading Dashboard — ตัวเลขทั้งหมดคำนวณจากราคาปิดรายวัน)');
-  L.push('');
+/* การ์ด "แฟ้มสรุปสำหรับถาม Claude" ถอดออก 23 ธ.ค. 2026
+   สองส่วนล่างของแฟ้ม (พอร์ต · สถิติการเทรด) อ่านจาก localStorage ของหน้า PORT
+   ซึ่งเลิกใช้แล้ว — พอร์ตกับ journal อยู่ในชีตที่เดียว ปล่อยไว้จะได้เลขเก่าไปถาม AI */
 
-  /* --- ตลาด --- */
-  L.push('## สภาพตลาด');
-  if(SCAN&&SCAN.breadth&&SCAN.breadth.dates&&SCAN.breadth.dates.length){
-    const B=SCAN.breadth, i=B.dates.length-1;
-    const prev=k=>i-21>=0?B[k][i-21]:null;
-    L.push('ข้อมูลวันที่ '+B.dates[i]+' จากหุ้นใหญ่สหรัฐฯ '+B.n[i]+' ตัว (ไม่ใช่ทั้งตลาด)');
-    L.push('- หุ้นยืนเหนือ MA50: '+(B.a50[i]==null?'ไม่มีข้อมูล':Math.round(B.a50[i])+'%')
-      +(prev('a50')!=null?' (เดือนก่อน '+Math.round(prev('a50'))+'%)':''));
-    L.push('- หุ้นยืนเหนือ MA200: '+(B.a200[i]==null?'ไม่มีข้อมูล':Math.round(B.a200[i])+'%')
-      +(prev('a200')!=null?' (เดือนก่อน '+Math.round(prev('a200'))+'%)':''));
-    L.push('- นิวไฮ 52 สัปดาห์ '+B.nh[i]+' ตัว / นิวโลว์ '+B.nl[i]+' ตัว');
-    L.push('- วันล่าสุด หุ้นขึ้น '+B.adv[i]+' ลง '+B.dec[i]);
-  }else L.push('ไม่มีข้อมูลความกว้างตลาด (ยังไม่ได้ตั้ง GitHub Actions หรือไฟล์ยังไม่อัป)');
-  L.push('');
-
-  /* --- หุ้นเด่น --- */
-  if(SCAN&&SCAN.rows&&SCAN.rows.length){
-    const R=SCAN.rows;
-    L.push('## หุ้นที่มีสัญญาณ (จาก '+R.length+' ตัวที่สแกน ข้อมูล '+(SCAN.asof||'—')+')');
-    const bo=R.filter(r=>r.f&&r.f.bo).sort((a,b)=>(b.rs??0)-(a.rs??0)).slice(0,8);
-    const np=R.filter(r=>r.f&&r.f.np&&r.rs>=70).sort((a,b)=>(b.rs??0)-(a.rs??0)).slice(0,8);
-    const strong=R.filter(r=>r.ttf).sort((a,b)=>(b.rs??0)-(a.rs??0)).slice(0,10);
-    const line=r=>r.s+' (RS '+(r.rs==null?'—':r.rs)+', 1 เดือน '+pc(r.c21)
-      +', ห่างไฮ '+pc(r.fh)+(r.sec?', '+r.sec:'')+')';
-    L.push('- เพิ่งเบรก: '+(bo.length?bo.map(line).join(' | '):'ไม่มี'));
-    L.push('- จ่อ pivot และ RS≥70: '+(np.length?np.map(line).join(' | '):'ไม่มี'));
-    L.push('- ผ่าน Trend Template ครบ 8 ข้อ: '
-      +(strong.length?strong.map(line).join(' | '):'ไม่มี'));
-    /* กลุ่มที่แรง */
-    const bySec={};
-    R.forEach(r=>{ if(!r.sec||r.c21==null)return;
-      (bySec[r.sec]=bySec[r.sec]||[]).push(r.c21) });
-    const secs=Object.entries(bySec).map(([k,v])=>
-      [k,v.reduce((a,b)=>a+b,0)/v.length,v.length]).sort((a,b)=>b[1]-a[1]);
-    if(secs.length)L.push('- กลุ่มที่แรงสุด 1 เดือน: '
-      +secs.slice(0,3).map(x=>x[0]+' '+pc(x[1])).join(' | ')
-      +' / อ่อนสุด: '+secs.slice(-3).map(x=>x[0]+' '+pc(x[1])).join(' | '));
-    L.push('');
-  }
-
-  /* --- พอร์ต --- */
-  const pf=ld(KPF,[]), px=ld(KPX,{});
-  L.push('## พอร์ตของผม');
-  if(pf.length){
-    const rows=pf.map(h=>{
-      const sym=(h.sym||'').toUpperCase();
-      const p=h.type==='cash'?1:(h.manual!=null&&h.manual!==''&&isFinite(h.manual)
-        ? Number(h.manual):((px[sym]&&isFinite(px[sym].price))?px[sym].price:null));
-      const qty=Number(h.qty)||0, cost=(Number(h.cost)||0)*qty;
-      return {sym,type:h.type,val:p!=null?p*qty:null,cost,
-        tgt:(h.tgt!=null&&h.tgt!=='')?Number(h.tgt):null};
-    });
-    const priced=rows.filter(r=>r.val!=null);
-    const total=priced.reduce((a,r)=>a+r.val,0);
-    const cost=priced.reduce((a,r)=>a+r.cost,0);
-    L.push('มูลค่ารวม '+n2(total)+' · ต้นทุน '+n2(cost)
-      +' · กำไรขาดทุน '+n2(total-cost)+(cost?' ('+pc((total-cost)/cost*100)+')':''));
-    if(rows.length>priced.length)
-      L.push('หมายเหตุ: มี '+(rows.length-priced.length)+' รายการที่ไม่มีราคา จึงไม่ถูกนับ');
-    priced.sort((a,b)=>b.val-a.val).forEach(r=>{
-      L.push('- '+r.sym+' ('+(r.type||'—')+'): '+n2(r.val)
-        +' = '+(total?(r.val/total*100).toFixed(1):'—')+'%'
-        +(r.tgt!=null?' | เป้า '+r.tgt+'%':' | ยังไม่ได้ตั้งเป้า')
-        +(r.cost?' | กำไรขาดทุน '+pc((r.val-r.cost)/r.cost*100):''));
-    });
-  }else L.push('ยังไม่มีพอร์ตในเบราว์เซอร์นี้');
-  L.push('');
-
-  /* --- สถิติการเทรด --- */
-  const tr=ld(KJ,[]);
-  L.push('## สถิติการเทรดของผม (จาก Backtest Journal)');
-  if(tr.length){
-    const closed=tr.map(t=>{
-      const e=Number(t.entry), sl=Number(t.sl), x=Number(t.exit);
-      if(!isFinite(e)||!isFinite(sl)||!isFinite(x))return null;
-      const dir=t.dir==='sell'?'sell':'buy';
-      const risk=dir==='buy'?e-sl:sl-e;
-      if(!(risk>0))return null;
-      const rew=dir==='buy'?x-e:e-x;
-      return {r:rew/risk,setup:t.setup||'(ไม่ระบุ)',mood:t.mood||'(ไม่ระบุ)',sym:t.sym};
-    }).filter(Boolean);
-    if(closed.length){
-      const sum=closed.reduce((a,x)=>a+x.r,0);
-      const win=closed.filter(x=>x.r>0.02).length, loss=closed.filter(x=>x.r<-0.02).length;
-      L.push('ไม้ที่ปิดแล้ว '+closed.length+' ไม้ · R รวม '+sum.toFixed(2)
-        +' · R เฉลี่ยต่อไม้ '+(sum/closed.length).toFixed(2)
-        +' · อัตราชนะ '+((win+loss)?Math.round(win/(win+loss)*100)+'%':'—'));
-      const grp=(key)=>{
-        const m={};
-        closed.forEach(x=>{ (m[x[key]]=m[x[key]]||[]).push(x.r) });
-        return Object.entries(m).map(([k,v])=>
-          k+': '+v.length+' ไม้ R รวม '+v.reduce((a,b)=>a+b,0).toFixed(2)
-          +' เฉลี่ย '+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2)).join(' | ');
-      };
-      L.push('- แยกตาม setup: '+grp('setup'));
-      L.push('- แยกตามอารมณ์ตอนเข้า: '+grp('mood'));
-      if(closed.length<30)L.push('- หมายเหตุ: ต่ำกว่า 30 ไม้ ความบังเอิญยังมีน้ำหนักมาก');
-    }else L.push('มีไม้บันทึกไว้ '+tr.length+' ไม้ แต่ยังไม่มีไม้ที่ปิดและข้อมูลครบ');
-  }else L.push('ยังไม่มีบันทึกการเทรด');
-  L.push('');
-
-  L.push('## สิ่งที่อยากให้ช่วย');
-  L.push('(เขียนคำถามของคุณตรงนี้ เช่น "พอร์ตนี้กระจุกตรงไหน" '
-    +'หรือ "setup ไหนที่ควรเลิกใช้" หรือ "ตลาดตอนนี้เหมาะกับการเพิ่มความเสี่ยงไหม")');
-  L.push('');
-  L.push('---');
-  L.push('กติกาที่อยากให้ยึด: แยกข้อเท็จจริงจากการตีความให้ชัด '
-    +'ถ้าข้อมูลไม่พอให้บอกว่าไม่พอ อย่าเดา '
-    +'และไม่ต้องบอกให้ซื้อหรือขายตัวไหน ผมตัดสินใจเอง');
-
-  const txt=L.join('\n');
-  g('pk').value=txt;
-  g('pkInfo').textContent='ประกอบแล้ว '+txt.length.toLocaleString()+' ตัวอักษร'
-    +(SCAN?'':' · ยังไม่มีผลสแกน ส่วนตลาดจึงว่าง');
-  return txt;
-}
-
-g('bBuild').onclick=buildPacket;
-g('bCopy').onclick=async()=>{
-  if(!g('pk').value)buildPacket();
-  try{
-    await navigator.clipboard.writeText(g('pk').value);
-    g('pkInfo').innerHTML='<span style="color:var(--up)">คัดลอกแล้ว — '
-      +'ไปวางในแชต Claude ได้เลย</span>';
-  }catch(e){
-    g('pk').select();
-    g('pkInfo').innerHTML='<span style="color:var(--warn)">'
-      +'เบราว์เซอร์ไม่ให้คัดลอกอัตโนมัติ — เลือกข้อความแล้วกด Ctrl+C เอง</span>';
-  }
-};
 /* ============================================================
    ห้องทำงานพิกเซล
    วาดด้วยโค้ดล้วน ไม่มีไฟล์ภาพ จึงไม่มีอะไรต้องโหลดเพิ่ม
@@ -719,8 +537,6 @@ document.addEventListener('visibilitychange',()=>{
   else if(!reduce&&!raf)loop();
 });
 
-/* ปุ่มส่งออกถูกถอดออกพร้อมการ์ด 23 ธ.ค. 2026 — เก็บฟังก์ชันไว้เผื่อเรียกจากคอนโซล */
-if(g('bExport'))g('bExport').onclick=exportData;
 g('bLoad').onclick=loadAll;
 render();
 startRoom();
