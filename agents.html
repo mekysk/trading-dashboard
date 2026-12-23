@@ -109,27 +109,6 @@ display:grid;place-items:center;font-size:11px;font-weight:700}
 
   <div class="team" id="team"></div>
 
-  <div class="card" style="margin-top:12px">
-    <h3>📦 ส่งข้อมูลให้เอเจนต์ <span class="sub">ทำสัปดาห์ละครั้งก็พอ</span></h3>
-    <div class="infobox" style="margin-bottom:11px">
-      <b>ทำไมต้องมีขั้นนี้</b> — เอเจนต์รันใน Claude บนเครื่องคุณ <b>อ่านไฟล์ในโฟลเดอร์ได้
-      แต่อ่านข้อมูลในเบราว์เซอร์ไม่ได้</b> พอร์ตกับ journal เก็บอยู่ในเบราว์เซอร์
-      จึงต้องส่งออกมาเป็นไฟล์ให้เอเจนต์อ่าน
-    </div>
-    <div class="steps">
-      <div class="step"><span>กดปุ่มข้างล่าง ไฟล์ <b>agent-data.json</b> จะถูกดาวน์โหลด</span></div>
-      <div class="step"><span>ย้ายไฟล์ไปไว้ในโฟลเดอร์ <b>TRADING DASHBOARD</b> (โฟลเดอร์หลัก ไม่ใช่ UPLOAD-ME)</span></div>
-      <div class="step"><span>เอเจนต์ที่ต้องใช้พอร์ตและ journal จะอ่านไฟล์นี้ในรอบถัดไป</span></div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
-      <button class="btn gold" id="bExport">⬇ ส่งออก agent-data.json</button>
-      <span class="sub" id="expInfo"></span>
-    </div>
-    <div class="note">ไฟล์นี้มีแต่ข้อมูลของคุณเอง ไม่มีรหัสผ่านหรือข้อมูลส่วนตัว
-      และ<b>ห้ามอัปขึ้น GitHub</b> เพราะมันจะกลายเป็นข้อมูลสาธารณะ —
-      ให้วางไว้ในโฟลเดอร์บนเครื่องเท่านั้น</div>
-  </div>
-
   <div class="card">
     <h3>🧾 แฟ้มสรุปสำหรับถาม Claude <span class="sub">คัดลอกไปวางได้เลย</span></h3>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
@@ -156,34 +135,23 @@ display:grid;place-items:center;font-size:11px;font-weight:700}
    ============================================================ */
 const E=SCANENG;
 const AGENTS=[
- {id:'morning-brief-thai', f:'agent-morning.json', av:'📰',
-  nm:'นักข่าวเช้า', rl:'สรุปข่าวคืนที่ผ่านมาเป็นภาษาไทย',
-  sched:'ทุกเช้า 08:00 (จันทร์-เสาร์)', alt:'brief-latest.json'},
- /* ตัวนี้ไม่มีไฟล์ให้หน้าเว็บอ่าน เพราะเขียนลง Notion โดยตรง
-    ใส่ไว้เพื่อให้เห็นภาพทีมครบ ไม่ใช่เพื่อให้รอไฟล์ที่ไม่มีวันมา */
- {id:'morning-brief-notion', f:null, av:'📓',
-  nm:'นักข่าวเช้า (Notion)', rl:'สรุปข่าวลง Notion รันได้แม้ปิดคอม',
-  sched:'ทุกเช้า 05:00 (จันทร์-เสาร์)', noFile:'เขียนลง Notion ไม่ได้เขียนไฟล์'},
- {id:'us-events-tracker', f:'agent-events.json', av:'📅',
-  nm:'คนเฝ้าปฏิทิน', rl:'กำหนดการงบและเหตุการณ์ที่ขยับราคา',
-  sched:'เย็นวันอาทิตย์', alt:'events-latest.json'},
  {id:'scan-watcher', f:'agent-scan.json', av:'🔭',
   nm:'คนเฝ้าสแกน', rl:'แจ้งเมื่อหุ้นที่ติดตามมีสัญญาณ',
   sched:'ทุกเช้า 06:30 (อังคาร-เสาร์)'},
  {id:'risk-watcher', f:'agent-risk.json', av:'🛡',
   nm:'คนเฝ้าความเสี่ยง', rl:'เตือนเมื่อสภาวะตลาดเปลี่ยน',
   sched:'ทุกเช้า 06:45 (อังคาร-เสาร์)'},
- {id:'journal-coach', f:'agent-coach.json', av:'🎓',
-  nm:'โค้ชวินัย', rl:'อ่าน journal หารูปแบบที่เกิดซ้ำ',
-  sched:'เย็นวันอาทิตย์', needs:'agent-data.json'},
- {id:'portfolio-weekly-review', f:'agent-port.json', av:'💼',
-  nm:'คนตรวจพอร์ต', rl:'ทบทวนพอร์ตรายสัปดาห์',
-  sched:'เย็นวันอาทิตย์', needs:'agent-data.json'},
- /* ตัวที่ปิดช่องว่างระหว่าง "เอเจนต์เขียนไฟล์ในเครื่อง" กับ "หน้าเว็บอ่านจากเน็ต"
-    ก่อนมีตัวนี้ 5 จาก 6 เอเจนต์ไม่เคยมีไฟล์ขึ้นเว็บเลยสักครั้ง */
- {id:'agent-publisher', f:null, av:'🚚',
-  nm:'คนส่งของ', rl:'ส่งผลงานของทุกเอเจนต์ขึ้นเว็บ',
-  sched:'ทุกวัน 07:15 และ 21:15', noFile:'ไม่มีผลงานของตัวเอง มีหน้าที่ส่งอย่างเดียว'}
+ /* รันอยู่จริงตั้งแต่ ต.ค. แต่ไม่เคยอยู่ในทะเบียนนี้ จึงไม่มีใครเห็นผลงาน
+    ทั้งที่เป็นตัวที่จับได้ว่าราคาบนเว็บค้างมาตั้งแต่ 21 ต.ค. */
+ {id:'system-watcher', f:'agent-system.json', av:'🧰',
+  nm:'คนเฝ้าระบบ', rl:'จับว่างานอัตโนมัติหรือข้อมูลพังตรงไหน',
+  sched:'ทุกเช้า 08:10'},
+ {id:'us-events-tracker', f:'agent-events.json', av:'📅',
+  nm:'คนเฝ้าปฏิทิน', rl:'กำหนดการงบและเหตุการณ์ที่ขยับราคา',
+  sched:'เย็นวันอาทิตย์', alt:'events-latest.json'},
+ {id:'research-scout', f:'agent-research.json', av:'🔎',
+  nm:'คนหาของ', rl:'หางานวิจัยเรื่องต้นทุน พฤติกรรม การจัดขนาด',
+  sched:'ทุกเย็น 18:23'}
 ];
 const KPF='pro_pf', KPX='pro_px', KSEC='pro_sec', KHIST='pro_hist';
 const KJ='bt_trades_v1', KJC='bt_cfg_v1';
@@ -299,7 +267,7 @@ function render(){
   if(typeof renderRoom==='function')renderRoom();
 
   const pf=ld(KPF,[]), tr=ld(KJ,[]);
-  g('expInfo').textContent= (pf.length||tr.length)
+  if(g('expInfo'))g('expInfo').textContent= (pf.length||tr.length)
     ? 'จะส่งออก: พอร์ต '+pf.length+' รายการ · ไม้ใน journal '+tr.length+' ไม้'
     : 'ยังไม่มีพอร์ตหรือ journal ในเบราว์เซอร์นี้';
 }
@@ -333,7 +301,7 @@ function exportData(){
   a.href=URL.createObjectURL(blob);
   a.download='agent-data.json';
   a.click(); URL.revokeObjectURL(a.href);
-  g('expInfo').innerHTML='<span style="color:var(--up)">ส่งออกแล้ว — '
+  if(g('expInfo'))g('expInfo').innerHTML='<span style="color:var(--up)">ส่งออกแล้ว — '
     +'ย้ายไฟล์ไปไว้ในโฟลเดอร์ TRADING DASHBOARD</span>';
 }
 
@@ -744,7 +712,8 @@ document.addEventListener('visibilitychange',()=>{
   else if(!reduce&&!raf)loop();
 });
 
-g('bExport').onclick=exportData;
+/* ปุ่มส่งออกถูกถอดออกพร้อมการ์ด 23 ธ.ค. 2026 — เก็บฟังก์ชันไว้เผื่อเรียกจากคอนโซล */
+if(g('bExport'))g('bExport').onclick=exportData;
 g('bLoad').onclick=loadAll;
 render();
 startRoom();
