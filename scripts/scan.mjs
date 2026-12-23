@@ -394,6 +394,15 @@ const out={
   breadth:B, breadthDropped:dropped, breadthMedianN:medN
 };
 mkdirSync(dirname(OUT),{recursive:true});
+/* breadth.csv — บรรทัดเดียว ให้ Google Sheet ดึงด้วย IMPORTDATA
+   ชีต VI เคยต้องกรอก % หุ้นเหนือ MA200 เองทุกศุกร์ ซึ่งไม่เคยได้กรอกจริง
+   ตัวเลขนี้สแกนคิดอยู่แล้วทุกคืน (breadth.a200) แค่ยังไม่เคยส่งออกมาให้ใช้ */
+try{
+  const li=B.dates.length-1;
+  if(li>=0) writeFileSync('breadth.csv',
+    'date,above_ma200,above_ma50,n\n'+[B.dates[li],B.a200[li],B.a50[li],medN].join(',')+'\n');
+}catch(e){ console.log('เขียน breadth.csv ไม่สำเร็จ: '+(e.message||e)) }
+
 writeFileSync(OUT,JSON.stringify(out));
 
 /* ---- ไฟล์ราคารายตัวสำหรับหน้าที่ต้องใช้แท่งราคา ----
