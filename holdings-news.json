@@ -1,28 +1,28 @@
 {
- "generated": "2026-12-23T06:23:03.212Z",
+ "generated": "2026-12-24T06:28:20.226Z",
  "scanned": 70,
  "hits": [
   {
    "sym": "NVDA",
    "items": [
     {
-     "t": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
-     "u": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+     "t": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’",
+     "u": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
      "src": "CNBC Top"
-    },
-    {
-     "t": "Nvidia and other chip stocks slide after the Match Act passes. China&#x2019;s next move is the big question.",
-     "u": "https://www.marketwatch.com/story/nvidia-and-asml-stock-fall-after-congress-passes-the-match-act-why-beijing-may-hold-its-fire-e17ea024?mod=mw_rss_topstories",
-     "src": "MarketWatch Top"
-    },
-    {
-     "t": "What happens if Jensen Huang gets &#x2018;hit by a bus&#x2019;? Nvidia now has a partial answer on succession.",
-     "u": "https://www.marketwatch.com/story/what-happens-if-jensen-huang-gets-hit-by-a-bus-nvidia-now-has-a-partial-answer-on-succession-0938d70b?mod=mw_rss_topstories",
-     "src": "MarketWatch Top"
     },
     {
      "t": "META_TITLE_QUOTE - Yahoo Finance",
      "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5",
+     "src": "Google News"
+    },
+    {
+     "t": "Here's Where Nvidia Will Be by 2030 - The Motley Fool",
+     "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPN0Uza3ZSM2NiYmsyQXR4dTJSQ3RnVXRkWHdtUzJEcGlCLWZQWG5TNl9WLUo1SmRUTnMyM0pXNF9EY1B6RzdCYUZ6TC1QU2RDeklhbjFuWWVYWHFUWXVDMUlLMGR6a1ZXLUtabkMxSnkxVDI1bjd0NS1vdGdVREU1Z2dZMA?oc=5",
+     "src": "Google News"
+    },
+    {
+     "t": "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report - The Hill",
+     "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYUlCQXhNa2xNNE1oWUFBQ3FYUnVoeGtuVzR4UEMwZ0pNRWptR0VIYm1XUldYUldUcUJoS25EWmdwOVJlX09sTjJHSVRLVlBPNExvdXRZSXF4bVZiRzZQcldvamVOcFRNVjBBVFNkMG9uZ0k1Z0w1YmpaQTZBNDZmWUdHQWlRS1o4Y05ETjJn0gGTAUFVX3lxTFA4Q1h3TmI4S19WZldTczRFY1BCWFQ2aU1oXzhJNGR0NFR3Z3ZpM0JYNWZwemVjT1pxVTNnSWdiTnNta3hZcDBJZ1k0N1NtNF9EWVl3eGFRWnR5LWphWkZOdHY3SFNJV0hHN0VBVE9GWEFqVksxRTdmd2RBSGpvNG91OWxpaXBtNHVUX2FFb2ZnQ3lpQQ?oc=5",
      "src": "Google News"
     }
    ]
@@ -31,23 +31,23 @@
    "sym": "LLY",
    "items": [
     {
-     "t": "How Eli Lilly (LLY) Grew Revenue 39% as Drug Prices Fell 15% - Yahoo Finance",
-     "u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSnFFSXIwV0YtOU1WUHNjUGgxS3dmTzRlTkFadUMzWExBcTdXNlppckhoSk9zblpoUnFzNlJ5MGVkVG5heFNPc1JxcnZ0ZlA3ODFCSlZ3ekJCRjY0aGZ5WGpmM3BXcUVrdUpudU9UYTdsVjBpTmswNW9Ja1NVSXhkd2JZX1lPZ29XV1BpUDVVWFY?oc=5",
+     "t": "What Eli Lilly’s Worst Falls Did to $500,000 - Trefis",
+     "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdUxGUkxZTVpVWDJtS1BIWGhqdDk4ZkdFTXlocWx4WGE3RE90SUFHc01MR3RoYkVTQTZYRTRpN29PVEZJbW9QSG5GNUNmUGd4SlY3OGFOTm10T1NUQ1dvWVF3MmxhLUhJSElXLVZLY3phYWlZeFRJd1RTMlhtOVZRYUwyVjQtYUVGbzBKU0xwbktWbWVmMFVSZS1mNFV6ZnhSa3loTDln?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Eli Lilly Is Nearly a $1.2 Trillion Company. Its Biggest Growth Opportunity Has Barely Begun - Inc.com",
-     "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQM0J4MkRnNVhZclRpajhhUDQwT01zc0FQdXR0VGRaLV9IQWxRdDNpalVzaUpGNWhvN3VQM0ExSVZvend0MmdKMXlHS1Y0ZVpESkw0RkV0UFhvZ1MxN1JnY3RyQUdabDRnbTVvaUNzTmJpME1ORDBXRDFEd1YxcndxZ204YXMwTUZuYU0ybjNMUHdSWnRIYWl2SHdGN2VtQTVkTWlJa2FRR1BUUnc?oc=5",
+     "t": "Here is What to Know Beyond Why Eli Lilly and Company (LLY) is a Trending Stock - Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxON1RRMXF1TEN5SHNud2t3NVdNNVdDS1JiTmFiNDExRW1KeEtaandvZnR0SUljMERkYjNMejVDLXFBcEd1cmlLLTBySnMta3RIU0c0M19BQ3RlYTUzMFRsZkhLZU9uZkZoeWdybk53Yk40bFJuQmQ3SVB2eXd6Y3BhYWRWVHpSckRyNXlvUUJRU2R5V1Fy?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Lilly counts 15 M&A deals and billions in projected revenue after meteoric 2026 - BioSpace",
-     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPSl9Ed2t3QUZKQmlQV1g5QzRWbmp2eVhtREJ5NkVfRGNfemtpUUFIc3ZmQWNXSUxUeURLTmN5Y2JtN2JJZTVFVkotckFqNFMtU3JFZWZ4QjZQUTk5NWZQeWN3OFV2UW9OaktHWFlPQ3ZQVnYzMmVzNERFNFQ2RThjSl9renhZeUxRRDcybTVXWG1ReUdNZDNsdzVMXzBBQnpUT3pSS25ZYjZOdGN0X200VE1ENA?oc=5",
+     "t": "Eli Lilly: The Market Is Getting Harder To Convince (LLY) - Seeking Alpha",
+     "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxObnpqVDBpOGhDcGdvbnpMZXRNLTRGOWYyMllIemw1eXZlYWdadzBYZDlGLVVCRkIzU0J1TWc1NGp6YjdQSnRxRm9iT2p5QUpUdXI5MWdUeDIwWl9sdDVQWXcwSmVSNlFTU3F0cm9JUWdwak53UkJWOVF5YXc3ekJNanBQTzJPSEpZWDY3a1pQREhFZFhodHc?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Eli Lilly and Company Market Cap – SIX:LLY - TradingView",
-     "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1ZdGpNdEd0SUM2alhFd1lTdG1LSUZweTRsRlkwSWpVNWNsSk1Mdmo3UmZYQjJPU1ZKR01oQ2g2WDdlY28yM0VLdEpXTWp0UEZEaURPajhqT1J6ZXlyc2loTHNXeUlwSjIwZnJwdTRCUDB5UDB2?oc=5",
+     "t": "Truist Sees Eli Lilly Stock Reaching $1,708 After 15 Deals in 2026 - TradingView",
+     "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNN1Q3bUZucTh6RDJFV1dGV3dFbFNGRGRTdlFuX0tRcUg3c01Id013ekJJWlVUMkdJN1Vyeko4Y2lQUGJnbl9Ya2JTdUhpYWZaYTUtaFRRX2dQd0NtN0xqLVlxeG5XcUZ4eXUza3BaYWJSRzdEWGhUTDd1WGJOa2g2d3N2Q0RyYnpTYnlIWUZMYVB5Y2paUDhwclVFUmNoWFYxSGZjNGdkT1pRM3dTTmlIbGh6VlA1LWhwUVJYb2tsR1lmR0U?oc=5",
      "src": "Google News"
     }
    ]
@@ -56,23 +56,23 @@
    "sym": "TSM",
    "items": [
     {
-     "t": "Brazos County seeks applicants for TSMC Community Working Group - KBTX News 3",
-     "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSWxUWWJMS1JvOXRleHc5Q19lQW43bDNESFFZczNwUkg2bGpuODlFYUl4UzI2WFVoUl9BUTJ0M2hZYzRxams5b2o4NFBYbEI1MFZDWkhvX241eHhUSFZyUjE3VkRNN01jTDZvUHYyYlBuNUtqeFh1bXdQRkZUUGMwYnFHSjBNZzlwU2pqWUJ2Y1AwZXAyMzRv?oc=5",
+     "t": "Brazos County sets public hearing on proposed TSMC tax deals - KBTX News 3",
+     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZVBfMW5zNU01aXNTUE9QZE96N01qWmk3YW9MWmZ5UWNqU3o4SG01SFQwRFFFY2xjUzkyT2RVZ2YwX3gwdEg2bFZfd0Mzc1Rxbk1TU2ZraFpnWm1HOFM3WUljZDBtR0lPUTlQQVczbVREbUlMOVNSenE0TXZIdlNFQ0FYMEVLV25Fa244YlRIQTUxRFNs0gGoAUFVX3lxTE8wWVhlOGl3Uk5sYmM0dW9xck1aY0RkODJESWhVWE1WeUQxNmNaU2hRNDd4b2FNMDVOQlMxanhKTzhuYm9rZnc2UUFEcmRQZ1M1TE9XM2YyX2xtWmVDSU1CT1NkZ1RJQXVKSGJGM1c1R3VsOVBkOWI1RUFHcmhFUnlaenpCYjBEN09FY0VKbkFiNFBMVXdPNjUwajh2NXI1VzNqQk1XVlEwcg?oc=5",
      "src": "Google News"
     },
     {
-     "t": "TSMC’s Stock Market Dominance is Getting Hard to Ignore - Yahoo Finance",
-     "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOM0tnWGN0bWpHNEdqMWRrWXpxVldOYTZ3bnp1MkFuRkhXNkFxQ2p2SnFDU1Q4NjNQa2h3NTZMb0hzelg1QmZuLVlYU3hDal9ZTUV4ZE4tSVJLR3JNV2hGTmNyUXVySEtlYnpwZUlVeWFGcGE4c3M1V1p0T2ZMbzZ4aTZrR0lteHB5ZFZ5V2FMVG1YeVJWcEVCSl85NHFBSjd1S0E?oc=5",
+     "t": "Apple A20 Pro: Inside the iPhone 18 Pro’s TSMC 2nm Processor - TechInsights",
+     "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUlg0a0dMV1NFTmpseVJWY0VLQ3lXWXNfd3ltOENSZFppNTJmbDE0aXBVSzdhMG1wN3A4QmxUSkFuaDJ3RE1FR19YbzdnOE1teE1CdUFpMEoyQkZnUE5GX3lZaTFBZEpwNERzdlFZUXZtT2F4N3hfOERDcVVOVFJGUA?oc=5",
      "src": "Google News"
     },
     {
-     "t": "TSMC proposes 35-mile pipeline to supply water to College Station site, raising concerns among landowners - KXXV",
-     "u": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOZHVIbDdiTGZlY2RDXzhSaC12WFJfU1BiUFV5ZW4tSTlxcm1TSmdDSTQtdExqSmE5U3B0a1Vic2Z1M0UwY0dSTWo1QnVmOVhjVThTM29jNkpwczdjNXdRNmpkRTlqNUptSUZmYm1NMHVkeE52djJ0U1BKNEgzSTBsYU5RRGlkc0J5TllxUEN6N0NHcDBIcW5kMG81cmVBeV9wSHpZUkxnSHpPNFZpbzFjMWhFMWJzYzVyUW9xU2p1bUdvdjZURGV5M2dRMnhOR2dZTXlvTmZsVE1KRWhtWTJ3UE1xLUdXOXBlRmlYellFdGp5LU1wR2g0Q19TLV9veHdnZmRHLXdNWQ?oc=5",
+     "t": "Cathie Wood Buys More TSMC Stock as Trump Questions Chip Curbs, Ark Trims Anthropic - Benzinga",
+     "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPS0hRZVdlZ01uOGU5YVA3LUphTzVuRk13bXZHcFIzYVh6SEhvRXY5dTVKbnd6emY5R241YkFTMWpjVFZhQzNuY2c2RHp6RDBHNEtVTmh5Z2g4THZMZHdoV2ZUWEpxUU9kd3B3bUg5Q1pybUdEZ2NueDRsSUVyZ0tNTzNLdnFWUFZJT2hfQ2hQMzV5cmpmNi1KZ3JwaVhBSThOOTVvR0M5RnM4NHNSVjgwM2FkNndGQW5xOEFyTV9fcW4tX00?oc=5",
      "src": "Google News"
     },
     {
-     "t": "TSMC buys Brazos County land for $22.6B plant as Texas semiconductor industry gears up - The Business Journals",
-     "u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZVNld0JwazQzSW51TVo2T0lCZFI5LVd3Z1BGdWQ0Y1gwVThYYk15UHhqZVZndXBadG5xVndpa1ljcmtzM3RYbVNBZG05YnB5bEN4a1pNeGs1N3ctbnN1eEtfMWpuWHEyLUtYVlB3UmRuOTJJVmwwSDJwYm5mR085RFJwMHNEUHdxM1JoNWE1MEpGRWkxZHpJMQ?oc=5",
+     "t": "Taiwan Semiconductor: The 'Silicon Central Bank' Correction; A Rare Entry Point (NYSE:TSM) - Seeking Alpha",
+     "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPOTItYUlEVlk2TGJHdTBpQXh5UUxkSXliRDdqVXVla3d4X3FJclBpX2lvbWpHM2paWGN2NGxQZ0JyazlGODNWQlF3SFFyNE5GbUJWcGtHVnhLSmx3eS1TdDdvM1hDb0p0VDBFcDNoX2htOUZMV1o4dGxzclBFaW5sLUhVOXZNb1hVMGk3UHFsUUM0X0s0MExxVGVFUW00aDZnTVllTkpQak5NSGkwbGFn?oc=5",
      "src": "Google News"
     }
    ]
@@ -81,23 +81,23 @@
    "sym": "GOOGL",
    "items": [
     {
-     "t": "Alphabet Just Changed AI Forever (NASDAQ:GOOG) - Seeking Alpha",
-     "u": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBNVTloaUVFMFBlQWh2UWc1TWhnNm4wTFIwQUdvMFJ3S1FySTVUSUt1ZWx0LWRhcHgzWkJWMUZYQU54WEV0MGN6SXljLS1IaDd0a0pyNXN4aDZySG54Wjd1QXk2VHJHMlhNeURYcWZuSE5BU2p3VmFyQXNEbFBYZw?oc=5",
+     "t": "VOX ETF: Almost Half Is Meta and Alphabet - Trefis",
+     "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMXhZY0MtNXlJamRNSlM4WVdLTVJuQ0t4ZS1TbXJwYkpfYkx6a3pWSzhNaGNxNW5maVREZy1ONUcwamQ3NHRyUnktZFBTbGNRUkJtQVNPWlAwQ3U4QWZLaktjeXgyNHk4WG9QUzlReTZ5SjVUa2p4NHdnY0ZxbUJORlRpOGV2WVYyTkpBYnQyNFFkc0sxVDVCZEZGRVZlMy00aGc?oc=5",
      "src": "Google News"
     },
     {
-     "t": "C-Suite Titles Are Becoming Alphabet Soup - Twin Cities Business",
-     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBWb1ctQ1QwYWtCSkliOGFmd3BmQktjNFgzczRMb0RobzRZSVBRMm1uT1I2MkpmVWd1RVNfQmI5N1FqX2xqNzZnVzhQZVgyMXo3aEpwWHJKRVg3T2lIVFMtZzdRc1RPWXBSMnh6dDBn?oc=5",
+     "t": "Prediction: These Will Be Amazon's and Alphabet's Stock Prices by Year-End 2027 (Hint: Only 1 Is a Buy) - Nasdaq",
+     "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSlFrUVNuelZYRWRvM1I4TUhfbEpuX3pjMk4tU0duQ2R4TGZjYnF4Qktpbzc3cnMySjI1MVphbWxuSzc2WktLdTY4cVl0dUljRl9raFNNMGU0Y3RBTkJFVjF6dFRIa0J4ZElPOVZJVnRYZWFSSmFkbGpQOUZrVFA5ZnlLOHkyWVFacGhTaW5ERUJFVUpTTUdqZGstVDdhbGVpNVZ4dTJyRGZDU0RQYXpEd0pJUXN5RTBHQWo5ektR?oc=5",
      "src": "Google News"
     },
     {
-     "t": "What's Going On With Alphabet Stock Today? - Benzinga",
-     "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQS1JRYUQyaGdtbUlFUGJwVzFnVFpNYk1pWTNEaWNabGVoRGVwVVQ2SnJhYmltU0ZZZmc5Wmt3dFo0LWtyYU1KTGFnWkZXWXhKZ1I5NUJNblg0MEJyODVBbkdWZXY1SS12STUxR2VlM3Flb3Rpbm5jaXhEb0hXdi1iQTB1ejZaQk5odkRYTFRXeU1CcENyTmRONXVzaEZKRlV3azhsODFR?oc=5",
+     "t": "Chart of the Day: Alphabet Makes a Very Quiet Bullish Move - RealMoney Pro",
+     "u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTDdkYmZMVEt2Q3dkT1ZzOXRkdTJZWHoyaEVJX3NvMmR3TGJYZ2M5U1JNbnRWNi03SEhqZ214MExGLWg1MDl6RmxzOHViUklBTWxCV0hqUDZJWk5aZlFKOWdtRFVzcGtFUHNyazhOU0NZajRkd2ZrN0FWUkNXbktaN012TkxpaGZmTHVrd29Ib1BYREVLUE55Vg?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Is Alphabet Stock Priced Right Versus Big Tech Peers? - Trefis",
-     "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSFpTQVdYNTRhYWZxVGhXOU9MRHo4SW5RVEVscFg5VTZORFZoeFBhVGlOcE5PZjRqSWJ4UFRBeWpWdDR6eFVlRnZ5ZDRFcjFZVTJRNU52WWtoRl9lM1Y2MDdwMWNhdXBpczlZcE1ianhDM3RmYkNkZ0ZoWDU4Mmw0TU1TWnlNYWpOb2FkYkVZbVMxdGtnVEg5ZHZ6RDFfWmJ3RXN1OW15QUtuN01DNVdrMlpkQTY?oc=5",
+     "t": "6 AI Stocks to Buy for 2027, According to Citi: Amazon, Alphabet, Meta, 3 Surprises - Barron's",
+     "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOYjhEZ216bzV5RlV4SS1GSHVfUUJqekc4MFRhMmNjQUFFVGhLS0JWWEFhV1dYa3lXTC1LWDkyYWplZDhwMWo5ZWV4QWJyQ05iWHQ0YTJ4a1VFVF8xWkdJMEp3UThNOG51blF2UGxUdFZJckM3YmFoamptS3BpLVVlYnFieVFPN0FVYTBHZ3hyeGUwYWVIazBYLWRYdGgzaHZkaTAtQkZB?oc=5",
      "src": "Google News"
     }
    ]
@@ -106,23 +106,23 @@
    "sym": "O",
    "items": [
     {
-     "t": "Realty Income Corp. stock outperforms competitors on strong trading day - MarketWatch",
-     "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOeDJfRWx0Ql81a1VqUVdxbGlINkxnZmpZSGZBZUhVYUl0bnZGdWZUczBYR19QUG9xMVIxSjBaRUhzT2VOUkY4bUNIZmhfZGhtdXZlOERLdFI2Q3BtU1ZVQmc5VHNrVUkyQ0FucGZ1QTB1cEtsbHBEUk9WeUdMejRYb0dvV1VfSHA2ZUtsRmFOa2dhWTRNNThvY2NUVkZhVWZVOTJPb1VGWW9IRzlqU2dyb1lMaER2X0t6WEJvRHZ1d3RlbGhLcklIbFVn?oc=5",
+     "t": "Realty Income Is Making a Big Change in 2027. Here's What It Could Mean for Your Passive Income. - The Motley Fool",
+     "u": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNQWFTRlRtRGcyb0pjM05JZUoxczN1ZUV4Q1dHNnZCUmJra0J1Z0hhVFpTS3QtTVZlR2pXZFN4NlZFcG85X3hpYnlrUWNnNjRLRVJWMUpVa0dlb1Voc3BiZUt1aHEyQlB2SEdXUVdmbmFPM283d3hsX3FHbEFpMDRrWnlBSnN1V1lFVVMxbFBWM3FnN1pDTnoyRTFiTjFRdUk3c2hKY0VFU0dwVlNIMk5FdTM5djc2REh6V0dmYkdCWGRBWHJJZVdBd3RtQWw0ZE5lcG13?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Did UPREIT Move Just Shift Realty Income (O) Stock's Investment Narrative? - Yahoo Finance",
-     "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNM19EcDdmZDV3ZndUQm5qb2k2YmRvbzA3WWhzc1gwX0E0OVZ5cWVjVU52R2hnVThOSEt5emxHOWcwQm1od29qaEpPYWJTZEMwQkhlRzJiYmJvS2pVN1F3ZElkS2pka3QyeVNSUkI1VHFHdDBZTDM4UHNtVjcwemxFOTRvQzVHNE5UTjN3bzYyZlFncV85YWc?oc=5",
+     "t": "Realty Income Is One of the Highest-Yielding Dividend Aristocrats: Here's How Much $5,000 Has Grown in 10 Years - 24/7 Wall St.",
+     "u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQRXlrbzI2VE1lR2VqTDNlRGVQYXBFOTBkZGtHWDNwdVRjN1lEdlpSb1hnRmlLNkIzMHd3VVlkX3Jucm9xNnY4aThYcWtMWU40YjZNMk1EZG1jZk5Jb3dYLUJUbGVpaC1hLVZKakhXMjJ0ODNfTVZTLUZ6NnhYRzZqV2N2UW5yUmtCMFk3WnVsSk52eTJZbWNKbExTdWJPcXdiZnR1TEJ6T3dzRE1YLVVxZUE2WjNYRU1HSUJuQTF4SGVQQVVJTGlsc3EwOGNOSXJReXZQR3hWVExoUmFpSTRCaHhYbEhhQQ?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Can Realty Income's UPREIT Structure Unlock Growth Opportunities? - Nasdaq",
-     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbnZ4T3hUSWMzcFpmcU1ydkpWWmhfVzJ2dzZFa3VsVHUxemF2NjlqQVJLN2pUaEp3eFhaZE1MdWtUS2JYSUxINElFNk90aTlXMzdoLTNTaHF2QW5OSlhFT0ZJdm1qdTJJVi1heFBWYVZ3LVI3T0dwNl9LUGFIbC1ZaHdlQzlETWlVMjNKZ28tZW9xNkl1a2NycWV3RQ?oc=5",
+     "t": "Universal Health Realty Income Trust (UHT) Jumps 3.4% - GuruFocus",
+     "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPT1JBUURISmdielBOSWVTVHRnMTQ1eHFrZVJqSVJTLTg5NnF0LVRESXgtcEh4V2NnTGFiWVM0SjFrRGpxQ2dPOHl1cGtFMkNuVW5JTXU0VkNGZ05FTTRySE40YU1QZVZfMHdTMkRSQVdXSVEtZ2d5VkNoaGlOUENfRHVQWVpzZ3E1R2xTMTlDcC1RQQ?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Realty Income: A New Structure And A Safe Dividend (NYSE:O) - Seeking Alpha",
-     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQTlpSZk9tajc0bzl5X3M1LWdrZEtVdXV5TGtaSHQ4UnlES0pwbk9rNGRwNWZpeEdVajZIWHpJem8xQ242dXFzem1vNGhNZFRIQW5GMzhJdWJCWGo5MGNnS284VVFSTkxJUlY2SlZfLUFiU3U0aEpJWWk2aGpTSkJzaXpJNWRZdmQtMi1nakpBZVB0Q201?oc=5",
+     "t": "Is a 5.6% Yield Enough for Realty Income When the 10-Year Treasury Pays 5.0%? - TIKR.com",
+     "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOemdRYzhXVXRoOG82ZGJfLXA3dXBFNHpmV0RGQzdhOExYOGhyUEM4dklHVktyVjVOVGg0M25QUC1EQzNuREN0TU5mVThabHBKSnExcENDbmlYc1ZTU1dsUDZkT1VxT2xDZ3NXWl94aUhhMjJCeGFXOW5UemhZSGZWQWxld25Wa1BhN2RXdlNLaUNObkVPNjJCWXhCa3JWRFdkZXc?oc=5",
      "src": "Google News"
     }
    ]
@@ -131,23 +131,23 @@
    "sym": "PLTR",
    "items": [
     {
-     "t": "Watch Inside NATO, Palantir Faces Rivals and Mistrust Over AI-Assisted Targeting - Bloomberg.com",
-     "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPa1B1Q1hqVk16WGxHUW01RlBuT3VlREFBb3IzNy1vTWIzek94MDQ4bGpnR3dLQngtWmFudXlUVHBIUnhLMkdqSzJIbi14WWRpTWttdThzX2psaVhHalFESnY5Wm56RTRxbWtRWENXQUpRSnIxcFoxem5YU0JKVktHeU82SmRKMzZUMXM5UXo2aHRNcjVlWm5EUGdHaFI4ekJQTDVqUmNxQm1qRFNSOS16QVRaUWlOUDFEenZCejY4WQ?oc=5",
+     "t": "What Palantir Technologies (PLTR) Doubters Overlooked - Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPM1FkVU1PTG5ucVlGNjFtS0Fpd0VnSkRta0J0b25rSm95UDA1TWYxTklBVk9GZDY3VTlwckNJRHpGM0QzZXVVc2owcjJvemphYTFoTF9SNW5pcGxCYmREVHFwaDU0RHA0Q0VQTlg0ZnJ1cGNFbElTZFRHZU13alhnX1d0blZMdlBDd0JrVzkzVU1hbkt0RXdHY21hODJiMWUtVVZLeGNBMW12ZjI2VFlzbg?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Cathie Wood Picks Flying Taxis Over Palantir as Archer Aviation Buying Spree Continues - Benzinga",
-     "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOckNMTld5NW13TXhMWjQ3Si10dEd5OGl5ZlNVMTd5VVo0UGN6WFhPWFUtQWExOTJwamZwMjhoWWUwMW1oZkVqQll4VC0wQk50V0hkWDhSYnM1RUlFOGxJV3QxU3dVSHpuV0ZWb0hzTC1WMHFkTjZtQkY5WHh6aU16TWs3VXhYTWNYM0g4Qi1PYWtrVWQyT05TXzF4Rkhxdm9rT1pYRDlYcXNDSS1VSVo5Z0NFQkxWQXQ4dVhnLXc4VWdHQQ?oc=5",
+     "t": "Palantir co-founder faces scrutiny over sweeping comments about Islam | Daily Sabah - Daily Sabah",
+     "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUjFKWlJxMVFXaEJrX2drelJPb1hiMFBhTVlidnYwTTJmT3NSTm5fYU1tQ1N4TlVxYXhwb1lwdEItckNOWW9QTWNuRmR6Mm5YdzBuNDBPalBtdXZzV2RMdkl6enljNUlIRmhxT3hCX3BjYWoyVGVXZjdqRkVYYU82R240N19TclE3ODdKMldRMDJPbEpTekZLMzVWVTFJWmQzUC14WWtPUzBOM2ZraUxMWdIBtgFBVV95cUxNYmF2eVBpczYzMW5QZ2k5bG5UMTFaRkd3V1VkMXllbzlWM2VJRkIxajBZczJOaWVLY1FvQ3ZZeHNxelI3cTVXcjNQMktROEJwR0ZocUQwZkdWWTJpQ3JPeFBwXzZtM3lON1pfekYzYnJ3Tlg2UWRscmhMRVZTWFhyQ1c3MFZBUGxZN0JYRDNVcU5MTWdMV0luYnFzWVVsQ0pRWDBJcWg3ZkVGTDJ1X1ZtbDFUSEJMdw?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Palantir: Taking The Frontier Labs Head-On With 2x Y/Y Revenue Growth (NASDAQ:PLTR) - Seeking Alpha",
-     "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUUxOMi1DWjhtM2hQM1BMTEdqXzFJMk9lTDRkMXBJYmhtUmhGcF9tQlhJR3FlQ2FsendaLVNDQUZ6R240QndYamEzbFFETGdPM19DeFY2TzdKc24tTGE4Vm52U3BwWjdJbjBpakdFbDg1dWJ5SlY3SzEwR0FRRFFVRTFUbS04TkZFTDR0QW5ZSmtWMjFJM3haMl9iS28waEVyVW1kZktCMnY1V0JU?oc=5",
+     "t": "Palantir, Disney Among 9 Qualifying To Join Best Stock Lists - Investor's Business Daily",
+     "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNNVdvQ2lFUUJwbG5kMXVqajA2ZWdiQVBfWUVYMFkyd2UwOWxoeWVfOXJZNDlMZnNWeThBUEdDUGlXajhueDM0MWJfbG1PUm40bTg1WUJIaG5IUHAtUnJ5Vnl6N2Ffa1pLQVNReWx6LTJiNVlRVGd5eXRnR2IxZjFwMkpXaTBDdw?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Here's the One Thing Stopping Me From Investing in Palantir for 2027 - The Motley Fool",
-     "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTmJjWUR6ZTV5UHRISGkxTVR3aU1kaHBvRjRXd05Meno2UXhkRzhzeENJeXVwMUdBUkFJMjA4MTJ0UFlsQlQ4Vk5RV3lxb2t1N1hobDVwRlh0cnB3WDhrX3N1MFhWSllFRThEZjkwRXZnbGZ6c0VUUTRLMXNlRUZvYzBpVGIxZnRDbkN3UUt6QmI3VWw1Z3piSnp3?oc=5",
+     "t": "France and Germany reject Palantir's Maven, backing European rivals - Dealroom",
+     "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWERBaXcwcXRwZUF0bi1qQU84MVJIcHdkOWdSOFJBLVI1UFZHX0ZFOTRIWG8wdEVMMUNhNy1ZSXpkQ2k2ckJXQ1ptZ0sxRmdNN2JhTkhudWdwM2M2eU5LZmNPT0lPSlNVcnN0N1laU1JlMDhET3czVW0wajIyYUVPZXJXR1pEVlVpR2NoNEJLSHdnUUFCR0RkX090dFZQanlrX2c?oc=5",
      "src": "Google News"
     }
    ]
@@ -156,23 +156,23 @@
    "sym": "ABBV",
    "items": [
     {
-     "t": "AbbVie licenses obesity drug from Chinese company - STAT",
-     "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTmlOMDRRd081M0dlQUFYYWRNSjI1X2ZjLVNOM2drXzNlcHFhMmFOS1MxSkVJcU40MldnN1d4SlVCRVZhTXRZUFg0Q1B5LURUZEdnel9hNXhxUmtSd2dJT3NfSnJEQU1WbHBvd2ExaWJCMWcydkx2a2lNWXVaREVabmhwbl9OcGxDb1ZKNkdSLWFXTHROd2MwNU8zdkkzVndU?oc=5",
+     "t": "Is AbbVie the Next Big Weight Loss Stock? - The Motley Fool",
+     "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQUFkMDNMaXlvektXdm9PMndGVWZ5VkdDdkdsQVlMQnR6cjJ6bnRWM0ctb21FajdHSEF0dVdiTWlBQzhYZDd5WnRUNDRjcUJ4NWEzdHJtX2hYNjRGTWZBTS0xR3pTT3o4TTR6RGZkMTE4ZjRKcXoxTXhEYllJRlBvM05DTFRpajFuZHlZ?oc=5",
      "src": "Google News"
     },
     {
-     "t": "AbbVie (ABBV) Turns To AI For Drug Design - Yahoo Finance",
-     "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQNDZwMmNmOFVnX2c3Z1EwZU13R2wyZm9RRFlCNHB3NWlfQWtJMzlYSWhyN09IeVBvaGZ3NE5tWjBJVm1kcUREMnhOZkdaRjVia185QWk3S0pIQkdmRG1lOS1rckdlWDVMWXFSczk0N2s2eTROQ2F3Z1JsOUxEcExIdGttOUpaLXdEQjV6ZjFNRQ?oc=5",
+     "t": "AbbVie vs. Vertex Pharmaceuticals: Which Pharma Stock Is a Better Buy for 2027? - Nasdaq",
+     "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1JjNXpVbGVCTlRBQTc5MUNjSE5KdjRXVmdMRkVObDBjV3BvMVVmQ1FFTmNwRjAxbHlSd2YzdWxSSjZTam91VzlGaEZzdGlxRjY2cHh6UjF2em1wMTdmTXlhdnhzNjV3OVQxUTJ0TkljZGZCeXp6Tkp4Y0htWThibHNiTkVhU2JGSzdWdEpDVUp6Yk1Yc2xRbWRaMHpmMFQ4?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Why Viking Therapeutics Doesn’t Need AbbVie to Succeed in Obesity Drug Market - Barron's",
-     "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSmgzYnU4YTFKZl9kQzFGblpWZnI0ZGhGdTlQTkg5WktSM0xmTlpFbFM3VHpVM2hvYUo1ajZQWWZNUHRGN2VGN2JNdzRlTXhLeUo0SDViRFIwdlBaOUVNck0yWUtQRzBSVUREOUNFdUxIZ1VHbXQ5S2Z4LW4tWTN3VzVFU2tVRUdtZkdOV1NtVDY3dw?oc=5",
+     "t": "AbbVie (ABBV) Raises Its Dividend 5.2% as Humira Sales Fall 31% - Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORU5YZlgxZm00YnNFZk5ONDRzT2VaLUstZHNndVEzUGV3bUhsUk93UFFzMndqVVYxQUg1dnk1YWc2SF9hMk9Ma1B1V09yelgtQkZnc1lHZTBnVlBMQWxTU1NNZElGaklJUlV1TWhzVHFhS3Y2WTR1SzE3TmNhUGtMUlhOcjllXzBVNWtrY0VocmhVS2xFZk12Vk5n?oc=5",
      "src": "Google News"
     },
     {
-     "t": "AbbVie Resubmits FDA Application for TrenibotulinumtoxinE - Dermatology Times",
-     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQaWRFMU1oVU9fTUQ2U0NJTEVqSUc4a2hvMXlCMlc4ZklEbmRWeGl4UTBMS0tOaUlkNGdDNFEwZWp1aEM0WDBqNEdhbHJvNlVHbG1fYVcyenVxUUVZNC02TzZNM2w4MFcyRVo1bUNITDFoSVhsZm5DdzkwTERmM2VSQVlEamM5YlR4VUlnNmN1R0FuNTRDcV9yRUVBQQ?oc=5",
+     "t": "Prediction: AbbVie’s Next Chapter Could Reshape Its Wall Street Story - 24/7 Wall St.",
+     "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQm9DSTB0MUZEN19Pa3NBY0IyV3BnVGNNc1d1bWM2MlR4aHhhaFlvSEJwVnJIckhmSC1Kc3EzdzhsQjdFWmFNejhDVlpfM0FjSjd0NXVkcmlCaUk3Z2F6N3NQWVc0NnpTV25xWGRHWmFndGVpaVFkRUt2Zk93c3lrX3BSYUNsdENCdEl1UVYtNl9lM2FZaGowVGloQ3Y5WFFPS0RNRTl4UFFOWHFyVUY0dw?oc=5",
      "src": "Google News"
     }
    ]
@@ -181,23 +181,23 @@
    "sym": "META",
    "items": [
     {
-     "t": "What Makes Meta Platforms (META) One of the World’s 10 Most Valuable Companies? - Yahoo Finance",
-     "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSS1PX0RTeFlTVlkydDZBbm9wd0REMEZXdVc3ZVpOcVNiSm5hUWJCNzI1RVdTMlladVh0aWE2QzVoUW9CT1NQRndsNHdIR1lrUVg1RkZLZlFQUVVkN3QwR0Nmbm1MNXQ5TE9MY0VhUGpwaEluM0lxRWFyNmk2ekljMDlHOVVIc3JwTU52S2h4ZWZNV3E3cWNKdDZn?oc=5",
+     "t": "Meta Platforms (META) Is Drawing Fresh Attention So What Is Behind It? - Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQTVaaHZna1F4RkpDc01YeFJhMGJDY3Uxd1BFQ2lNLWFlWTVpMTkwQU4tcGJldWg1d25vRDNraWtRdHZqQ2hFZTVfLTNkc3duOHp2eUVzRGxuUGVOZ0VkS2w3M2VrNFpDUWY1SFZXSjNJcFNTajA4YUJLMHg2cHdHWWxLYXJubFVxa3NQcnlVZWVGczdTSHRFZzZzVmN3eHc?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Why the Market Dipped But Meta Platforms (META) Gained Today - Nasdaq",
-     "u": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSzNKb1UxQmVJc0g2ZnZBSTdZbVlNcG01ZjhqWmVDczNDYTRadkdaTTA1UUtoRVBQNXJVbU1Nd0RZelZjZ09QR3o1Q3A0SXEwMnd2S3NDSWdfd1VUTGVsOUYxcGtNSkgzVG1UQl80bzVYZGJkbEhiMXhqaGoybzBlWEtVMzBVT0gwT091MQ?oc=5",
+     "t": "Meta Stock: What the EU's TikTok Addictive-Design Fine Means for Meta Platforms - The Motley Fool",
+     "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVkNjVVV5NGxDc0FoMnRrRDJqdWFFQ2VVdjhsMXFWeXNMdTlaT0Y3ZXVVZUdORWI5LXdHbUxjYWxMc3Q4eC1qalROUkpjb3RIWDZvYUhWbTRqTHNUMmUtYVBHSUp2cmN0TkRvOEp1OFZWTTNFa1kyM2tPQnJHM2V1bE1XSUlKTUZpdzhScXFuV0lCZVZfX1RjZGFIbDJzaFgzdnlxTTNWTjB6X3d4ZUh2eDBzVjJOb0NTTHJ2Ynl3?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Meta’s Muse AI Will Cost Way More Than Wall Street Thinks—and That’s Not Bad - Barron's",
-     "u": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1OTUFHMjdKcjBndzFwTUFTRnNRQVVrZUpWZmJlQmhMTXM3Qml6RzVnVE5JVXlsX2dMdUtuTDVwakZNS0tMcF9BdmdYZEFnVk8zYXlPLUhDTWthM2dZUVFxNlFwNG01djRLZFZnOXpVMmpUUzBaek43SDVvS2Ixdw?oc=5",
+     "t": "Meta Platforms (META) Down 0.2%: GF Value $906.98 vs $730.22 - GuruFocus",
+     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZlZnMnA1d0UxQVB2Y012M1duM1BZZ095QVRkYU54eW1fcVVSRUgwYlc4UWVQWmJDeWI0S2JjYklBWDZIQmRqWmpNTXpoRnl4bGZmVEtoZU9fX3ZRcDNwbnFBZTVacmZhSWY3bS1FbEVBRDBJcXlibWVJUXo3RWdpWGFNZFBNRFpqZFpILVI0ek1xSkNa?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Michigan advocates applaud state lawsuit accusing Meta of profiting from scam ads targeting users - FOX 17 West Michigan News",
-     "u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPeU01cDFJOVMxSG9KeFJQcnlaMkdfMzhvMW94bzlCQVB2NjZtSHZFbGt3bndQcXhrTDlpYjlqN2NIbWNvRU5MdFBEaFd6T01oVmEtR2EtcTNLdktwWXhkRzItWlVhMDRCaXUtNERrMWJDX09uNmZ3LVN4LTlCelFKdFhaemFqcHN3RGE2eC1iR0ZvUWJ2R1JZYmoyQjlJYlF6ajhYRFFrWmhlcjE3RmxmM2RrVl91N3R2c0lwMUNRbkFRYk9iZlJEQTA5eXFfWE0wZWRSaUEtOEo?oc=5",
+     "t": "Apple vs. Meta Platforms: Which AI Stock Has the Edge Right Now? - Zacks Investment Research",
+     "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcnQ1UGdEcUVsdWYyVmhyMGM5YlBObVhsRndKb0lHWlhTYUkwUGpwQV8tT2lMREdWMzRXaVlvWC1XaGtwc3RNN2VJcWNjTndlaDBuaTJZekVrNUZBVWNuZkVINnJLVHluLURNQ2p4WGRSVGRpY1FjSDZIbzFOXzhhSlEwSkdqdlNEQUctM1pud3FpQmJtbmtxekM1R1d6aVFxejdkUQ?oc=5",
      "src": "Google News"
     }
    ]
@@ -206,23 +206,23 @@
    "sym": "AVGO",
    "items": [
     {
-     "t": "Broadcom vs. AMD: Cathie Wood Bought One and Sold Half the Other - Yahoo Finance",
-     "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQaTZ5N21vcmRHaE5vcWFFa05Kb0h2aTJNQnAzS3B4NWtyWGFPRW1fQUszVTBYVC1QTnA5cTdaOWdPN05vVHgydWZSOVJxMXE2OGhRaUI3MVk3S2M4di03MTRPZGV2OF90SlM5Y196SkRiNE5kRDF4Yy1oUDZxc1h6ckR2OWNuTHNNb2NqTTM4VFYya3d4cUsw?oc=5",
+     "t": "Broadcom (AVGO) After The House AI Chip Ban And $50 Billion Financing Exposure - Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPelNjMWJMeGxNVXlQZHhtVUs5THBTeEVQMmlFSGRPdmFPbDJlQ2E4aGRkOURrdTJFRlhnTFdTTkgtTUUzOWFSYXNyc1VNQXVCRFZTcm5EbEJBUDMtRnpuS1lEM1dsanZ4emg1dHY2YnB1WWhncVI5cFBDQTZHQl9GSzUyWVhOLWZmQ3VvQTZJZ05FeW9XNHc?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Broadcom Stock: The SpaceX Rumor Is Out, the AI Story Is Not - Barchart.com",
-     "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZm1HcXRwS0VDOEpPR0RaM0NmV1c2d3BDWm1jRXFhSlpYNFJPRDY2dnJXOGFvR3hmOUd6UXJyTkFuN2RIS1ZIVTJ6ZHFZOHhOeEsyOHVqZUQ2a0Y0N2Y5SFhyU3pWNFV4Q25Gbl80RXV1Z0FfTmNiNHdaVkNiZ0I0WnpiSmVkaXJhTk9ucl9HaElibU5jUmdmaEJxUWloWEZiZkwzeA?oc=5",
+     "t": "Morgan Stanley sends strong signal to Broadcom stock investors - TheStreet",
+     "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWDkwaUJQRG0zcWE2ZzdtRnpOam9oMlNZMmdGaWRud3ljWFZDREVNNUxnalRfMC1QWDR5RUo5SmQwTG03Nm1FUXJDNE5UNVNFYVZRUWFWYmlNWTU2Y3o1M2d1dUVUWndONkVFOTFTMEx5ZmdiWU9TdTJtQkdKWmJSaHdjZDZGbnY4UTFBTDZ5SkxnQ056MmtXUnVKYy1DbV9iNmZGa3Nwd1cwaFlXNlVQbllLS0E?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Apple vs. Broadcom: Which Stock Is a Better Buy for 2027? - The Motley Fool",
-     "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOY2c0d2FXZjdMMmdvVWV1ZGtaME1OVUtRbDlFck5RUWdPVEtmQjdLWW1QcWc1ZDJ5OV91MGZydUd6RlllS0FYWmxvNlVKWVQ5SFVIbU8ybHpuRG1PeUpZR3BxamxvTjQtNTZGaTBqTnpNRTBNallPSVJzT09LREs3aTRZODYtYUVta2kwUUMxUDBUNE54Y0ZlZjJMaDRqR194eUtqckxQeURfSTA?oc=5",
+     "t": "Broadcom & FedEx Renew Infrastructure Agreement for Private Cloud - Broadcom Newsroom - Broadcom",
+     "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOaEpzVkxyeVFNNUxESXlUd1ZUWXo2Q0NvNE9iSzRTR19peE45QVR0MVFKMk53SF80WXZkVUJwUVRlTzVZVXFVZUZEalFNeUhhZElDcG50ekcxZEVmZ0I4TzJUNk5Ia3ZINktsMlo4XzZZMEZaX3A5Y2VHcjJad2JnOGp4U01CNTBHQzBodGZxalFaRlNqaU82RWd3N0hWRFlpSjh5RkpMZG12YmdldVRHVjNKMnNXWU5wSTZjRXp1amZOSzA?oc=5",
      "src": "Google News"
     },
     {
-     "t": "UVA files patent lawsuit against Broadcom, AT&T over Wi-Fi technology - Reuters",
-     "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUVlqVDJ2Ull5V2FNM2MtaEhBc0VoRDhEOGJ4TjR5OWR3TTc3NTBkMWR5ZXZmWVI0TVpwdUdvUUpweFM5cVJSa1RHZXMtTVlCdjhzM2Z2M3pKN3RYSzhOOEVmWXVhYnEwTUdtMW5PTVJlWFRVRWhmTE4tUTUyVTRlN3lsM2xVSVJpNDJERzk3MHdqSUU5ZVBOVWpna0NXOHVTbFg4ZktFTWNfdkY3cGk1V1FMM2hfYjJwYU5XYjEzcjI?oc=5",
+     "t": "Broadcom Stock Fell on Chip Export Curbs. Why It Just Got Upgraded to Buy. - Barron's",
+     "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOTWhzeGpTZlpKWjVRYjhzZ3ltSWU5dmJLemFkcGNoWWI1Uy1VNWpIcmN0X2wzZm5rOTFTSFItdVcwODg2ZUI4TXRtMW5TOHZ4TXZfN2xpQ0YzUTRxNzFTbmJVQWtkRmhlYnlyZHVqSnBHUFZFYXJ1aVc5RG8xSGdxaVRrSEpGdi11VkdJ?oc=5",
      "src": "Google News"
     }
    ]
@@ -231,23 +231,23 @@
    "sym": "ARM",
    "items": [
     {
-     "t": "Arm Holdings Is Building Toward Its Next Big Stock Market Moment - 24/7 Wall St.",
-     "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOREtRNEt4Y1kyekN4bjJfSko1Wm1KMEdTQVZnR01VSEtvM0FWYzF5RFNLUkZlcW9SRkEyTHUyYUxYZ055Rjd2QnhSYzdkUlVkUUY4NDlPdmt1dXF0Y1ZYS0t4R2RrcXdDTnJjZ09MeUFLUFZvVWZrRWRuQkxEcGZzT3hrOExlZ1l1SDEwTmE4X0ZOczRoNWttYWgyQy12RkdkaS1oYkZiclpUMlZ0?oc=5",
+     "t": "Arm Holdings | 6-K: Report of foreign private issuer (related to financial reporting) - Moomoo",
+     "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQblUyTDMxR1Z6dmVlUHlWcjF3VzdFcDBHTVJtUU9iRGNfUWVlZ1BYei1Zd0hXUU56THlsOE1OMVE5UkdvU0szeUJyNHhnaUJ1bXFoNTE1cnZoNHRudTJEOVpsMENNVHJlUWlXSW5YWDFmLUFVWFUzRTUxOW5TaVM1QUNHbE1SNFcyOFI0aWM0VVVNaGtkcWdSMjFuT1o4WF90ZnZYbWFlV1l1U2lBU2c?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Why Is ARM Stock Falling on Tuesday? - Benzinga",
-     "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOVEtakJfZUtoRzc0OGk1ekZRUUZTaWdTeTdOSXZvSUdId252WmwxRnFFLTE4UjZQbzZ4T3E5SG9nUWdFd2lMbnJWbUE2RjR2Vi1kV1FPblhSMmpCbGhVTXlZbk5BcWxkYzV6Sk83cTQwWEtDd3h0SHpETkEwcnZvUC1ZQ2tVbVVncl9jQ3RGTVl0Yk1PNEFjbjZoSGM?oc=5",
+     "t": "If Arm Stock Price Weakens Further, Pump Out A Return With This Strategy - Investor's Business Daily",
+     "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNnd5UDAwWEZ4RHp0MU9JQXM5bnVaa1ptWFlIOHZGV251NkVqWFYtZFJxb3BqYzhwdW1qMkNPdTFnbDdIWkp2Mng1QW1ZbkdNa3NLdEllamp6ekJzbnNYN1JDRzRaMmVxN0o4cXJLRG5HMVEwdmtVWkc5SHhickxiYW5nVUhsV281dDlnQlJFX2F0MV9WNk04LVNRY1o4emFz?oc=5",
      "src": "Google News"
     },
     {
-     "t": "ARM Holdings (ARM) Down 5.1%, Now Undervalued? - GuruFocus",
-     "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOdWxyTkRsRkE5YWV1THNKSlk4Qi0xaWNKZ0RZOFF1Nk5WSGZ0ZWw1bzdTdG11blJiT3ZTanNfalFhaUN3SnBVWHBlbDBqeFlBNDdEWDJpek1zUFFxeW9ZOWR3QmhaYmVsMl9CWE1zU2NXTDN5Wi1hUlQwMDllYjFhamVERE1PQQ?oc=5",
+     "t": "SoftBank CEO Masayoshi Son Sees AI Industry Growing 50-Fold By 2040, Says Arm Holdings Has ‘Great Opportunity’ In Chips - Stocktwits",
+     "u": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPWGZqVGtKWDNPaDE5MU4yVHVfeTdhTmk4d3B6RXNQV2FmS29HTExVRzg0TThfUTQ5a1ZHSVVGR1JKWEptRE15UVhMa3dMOGdneGdfRDZ0dDdZemtCUEk1OEVOS1E3VXRzWjh6SmRKSXlFeV8zRjVDNHBjcFJVMjRkcTJuTkJjV3gxOHlIenFiZG9NZlp3WEpKMzRxZ2JLYUFjWkNBdDk1dFZPVHREUncxT2xNa2Fkb1dReUVVLXY5VlhLY3ROblQ4YldrU2pyMnJKelRpOGxlbmlDRFVQaXdKV015R25DTlZRaDc3NmctRFlCdjBfUUF2QjRUakdfVUpkYXpqZ0VleDZYdzNy?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Trending Industry Today: Arm Holdings Leads Losses Pre-Market In CPU Concept Stocks - Moomoo",
-     "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORHBCS3MzYjM3d1pqcGRQWFExaVhUcVc2M3FndkpGcUdVc0dXcXREQmZxb2xFVUNlb2c2Yi1wb2tkcmh5dlgtc3A0UWFKN3lBb2ltQWtsTUdvdEsyMlF2cEV1WGF4QkJKRmVVemlZSTBQR1JyYXg0WnFkUEtqTkQ4ejdpTThfNGxqNnY5Z0JjQ3J5bGpPa0RlMnpON1cxcmNlT0tPd01mNF9nTnc?oc=5",
+     "t": "Did Export Controls Just Shift Arm Stock's Investment Narrative? - Simply Wall St",
+     "u": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNOXJ1WnB6dHFWbEtwM01HQlZmMnUyWVFQdTN6QWtadzdiNURhbkZ3VFJDTHNxbENtaFMtTmV4WDF6YmFFVE9GSzlMMkhQalZ0UEtFWk04eWJxLWdqODY0Y3YwQjZFRFFWNFlwZV9YSklET29sZk1sdTkzSy1wUHkwWEVicFQ1M1hlZ21vNVRmOFB0UkstaHZjeUNhc3Bqc1VuSlRLN29Zem1oRUxORTdxUEJ5MjlYa29OVUtnUjdQSXdxMVlGTmY2MVZ6RTBrcWxHVXfSAdcBQVVfeXFMTjZDTUZ1aUxRV0lPREdldi1ibnFTZjE1cVFQdDQ1NmlLVlNjWkVvRVZvX3pXb0FUMXRTQV9wcXJJM25EdkRuZXhfb1liTDM2Mmt5VjJQTDdKb3RHOE5oLXZPUjl1ZjVqdDlnY0o5VzNkOFNualVHRW1KN24tOU5wQktJdUlaU0FtZjkxZjlTQXlWMVlKX29aaUhJbmRjbjVZTVdrcnpBTExnU29SZ2o1SWVadmpCc1BUY2xmQW55UmhnVUxIdGxhZzVhWnZoUGFiV3JjS0N4Wnc?oc=5",
      "src": "Google News"
     }
    ]
@@ -256,23 +256,23 @@
    "sym": "TSLA",
    "items": [
     {
-     "t": "Tesla sued over fatal 2025 crash tied to driver-assistance technology",
-     "u": "https://www.investing.com/news/stock-market-news/tesla-sued-over-fatal-2025-crash-tied-to-driverassistance-technology-5101904",
-     "src": "Investing หุ้น"
-    },
-    {
-     "t": "Tesla sued after Illinois doctor decapitated in ‘Autopilot’ crash - FOX 32 Chicago",
-     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNeHFlZWwtRnNRR0c3WGdLS3dlbGVhNXo5eVBvTDF0SWcwaGpDTzlMOUhuUkpVcWxIN3poTkFhSjJ4RkItVGtZZmxLWFFwSE1mSXEwWTgxcXNjWnl4TGNpN2M4X2VKMkhBWVFiUXlPX0FnVzdCbWFsRTZ3OHBJWlVwU2Zha25paEIyMEVJdnk0M25PRFhjT1ZfR01Qb9IBoAFBVV95cUxNb3BrU2g0OEVlUk5iTHI0a09YRU5qTXM1N0IwMHZkV0s0YmtJX1F1MFMxbndURU9WMUN4TTd0cmlfSTI5c0lrLUZUNmRzODNObEtyVHdMNkFVQXhtN2YyeldLWVBYODgtbzRHT1ZlTFhfa0NtWFZqOEl4NkxJd1pmOXYxTjUtTUhiNGZ5dm5oN2otQVo3VmFHV09qZjRxNEVu?oc=5",
+     "t": "Tesla faces lawsuit over fatal crash involving driver-assistance technology - The Hill",
+     "u": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNeDF5NEtLRzkyNFRwbHlSU3lwTkxCNmU4SHpDbHdLZ29oUlRGX0RkRzBZNXoxN21OWTNNaDVTcmUyUGdoWmpZREduUFlFMHIzeGVQd3Q5TFdpcWFhT1VjNW5RZEIzVFNSaFVYd3pOSjZxbktSdkZTbE4yZzhsRGVOekl1SkF2NVkwV3fSAY8BQVVfeXFMUHNoTWp0VXBCT0V2cWNqeTVqRnNUZEZON3RHMjZEWl9henYwX21sSENuTVh4QmxqcV82OXhjaWM0OExWeV95SnZZamx3Vi11Rjk2a0pXeHNmMjBITUllUXU4OF8tLU1KQTVScFFOZjFXX29ubXd4Sk1iOUZnN3RBcDM0NmJ1VEdCV1BrVjBlWmc?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Another Fatal Tesla Crash Points to Autopilot Danger Around Semi Trucks - Bloomberg.com",
-     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE16NzdrMER6OUxOSE03b3YyaEl5UGdxbUtkeDNpVndmM3cydUFUamd5TjhrMDRydUpZSXN4eHdxTXdvcmwtRnU0NzZHaTloZy1NUEpHcXBROHpBbFIxcnhzZGVxOVRMazQ1RW9qYzRuS1g?oc=5",
+     "t": "Tesla delivers its first Cybercab to a private customer - TechCrunch",
+     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWG9PcUFaSG83ZzNnYkFMVDJPT0xVUXNxVm5Od1BDaDkyYjFkcXROOFNaaDhxY2RILXM0ODViTzFSQkgydlBmSzczalFZY2E5VHNxekg5MUdYZGhxSmVQbnp6RGN1SkFsVXEwLTZtVkdZVWlEcmxZcjdUdkZsX1RMT2hRWGFKb29VN2JUTlpyeG95TkZv?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Illinois doctor, 44, decapitated after his Tesla on Autopilot didn’t stop for a semi truck, family’s lawsuit alleges - Yahoo Finance",
-     "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNGk5cjlrWkljbUgyVlk1czhVcmR3MEVlM01ZZDBVMXFQNGJhVEx3dmNZZTBUNHRBRmxnSzRhbUdEZ3p4M2pXOFAycVgzY05XSURqV3drbWRBWndKTHc2eDNWNUltNG9JN1lPOHpQWE14djlWRmk5NkJ4eHZXbmZqMS0wQUN3MFI1REQ2c2oyNTNFYzhpUW1KVHI4WHRrLW9NaGc?oc=5",
+     "t": "Tesla delivers first Cybercab to private individual - Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORTVCdkhRUzg4cDhxZlpvX0VrMHR3M2JaNDBFRjBYZC1oQlhhRDZUYlFadkhLbnd2djRLVHlQLVpQSFVlYUxVaXQxc1RfTGppRVhfS3FYaWhseExTQTVmSTJNclE2Z2gydnJzajhHNGRNSlpSYklUSGJseVJ0TXJvRGNERk1OS09oaF9zYzlyVVVvODlqaklkd3VSOTEtcUFSYzh2dDV2NmlmQm94?oc=5",
+     "src": "Google News"
+    },
+    {
+     "t": "Tesla delivers first Cybercab to private customer amid US scrutiny - Reuters",
+     "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbGxqSXhIWUZ6eGJwRzgzY1JIUy1EQ1VzXzVLNmhGR08xYnFEM1QzRlM4bjcwaW8tNzJZM1l3a3phdVk1d2lpNmNtcHo0OWJVN040V2o1SS1fWDdQU1J5QWhCd0ZnSmQ4bkZfckE0ckFRWm9kMTdyZU5LaWZaNVpsa1lZZEl2Wlh4aEN6NEY2NjA4Um5Mdk0zOS1mMUYxMWJDS0oyVW8wYzVjc0tLS3hPcGkzb244b3ExOXU5Q19IWHBMUFV3N0tYeA?oc=5",
      "src": "Google News"
     }
    ]
@@ -281,23 +281,23 @@
    "sym": "HIMS",
    "items": [
     {
-     "t": "Consumer telehealth platforms, including Hims & Hers and Ro, roll out Novo’s newly approved weight loss drug - Fierce Healthcare",
-     "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUmZLN2w1cDRCOEdIeHpNRWVsS0F5UnVDc2xPLUp2MjVTUkU2THpEOUhueHdSdGNSUjlUMDlIbUxNLWlia2dPdHRqSFhxZk55QUo2SmFEZkhMMjBCbDFZd0RPc2U5YURrQUUyclREdm95dVdtdndLaERPZUtGOEFoWEtTTjZEbHZDMmNQZENDSFd5SHZLc1k1NndnSnpGekJCY01BMXV4NDlqQTdCbE9iQ203VG1hbnpfX2QzblYxRGY0LW5qbUU3U1dn?oc=5",
+     "t": "Hims & Hers Health, Inc. (HIMS) Stock Forecasts - Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSEpRaGRqcFFuUng4Q1o1bkJhUVNQVGhVcXc0dUg3dGx0bXBPRUVSRTVhTzFzU3Z5WFQwSjE1Sk05UklaMmxJcWh0U19xU3IwTHBIR1NQVHBVbEJlZXhfS0I1RWZJYzhuSXdDSThZajJucnZOOFEzZm9UZmwzdEVURHdjLXVUZzRTRmdSN09VNA?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Hims & Hers Health, Inc. Market Cap – NYSE:HIMS - TradingView",
-     "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBrR1dGSERCSDFuNVZyRjV5SldVSmtmQUFsQWVKeGxjbU1ncXRQWkdFaEw1VDRvR0VNaGM2cXZ1VXEzeHUtZFcxNVFORDBxRnp4OG8yeWVXQzVrdHVCeEVXeDlKQndzVndZRzByaEhya3lKbnA1TUg4?oc=5",
+     "t": "Will Hims & Hers Health stock avoid breaking $12.35 support amid downside risk? - Traders Union",
+     "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNREFyVTVMZ0o2ZFpDY01wVEpvdUFyS0tJOUNBNnJ2LTdOUzZZOUlhYkhybUs1MjM2UzQ5QVZvc0R5YlRYR1U1YnFiTjNzX3lzSFpzMlFpZ0tkS3hCU21QY3ZzUnlhSXRnbllsZFpMb25HTUpBdUdRTGJFM0RjUGV1ZUU4Q2lUUEdUVXJF?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Why Is Hims & Hers Health (HIMS) Getting Fresh Attention Today? - Simply Wall St",
-     "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNQjU5RTB6SF80blBvQm5WbHdSaUpPbVN0TTRUUGFmeHRQZzF6VThnM0NnYnFhamp5MDBaOVktYVhzTWx5MUt0emZkZ09kSnBTSXR3dVFjcDkwLTVyT2Zpbk1pLVBtdWlJQWdrLXBpUG0zZ2ZmSEVqTWRCSV9LdkU3N0gxVjhldGgzcFNBREtSZ1JQSThqNzA4a2ZWYU14RzVNOWQ1akRJZVpkcDl2cl9OMlRXeXhyakZ1b29BZ185WC1jSW5iN294LVVqTUtlZ9IB0wFBVV95cUxPNWZjczVjS3hURzlQdE1iLUZQU3Y5VVU4TS02ekxKajBUbEJPcWQzUk1xN2JVWEtMR2VzaTRBR1ZZLVJjbVFQckhOTEhFTnZLRFBydVhTNzNYbXRObmFDdDRldzB5VmI4a0lCX3VMdG9ES3RFVXhZZ1lXT3pkZmNXVVlOZTF3SGJLYWVnUVJ1UVpNNFU4Nm9lTVprRkI1S0F0ZldndnZjRlVFcVBPNmJ2cVAyMElFM3FvVVNXc0FlNjk2U3FHRVZ2MlB5ZzYzS2hJVEdB?oc=5",
+     "t": "7 Potential Tenbagger Stocks to Watch in 2027 - EBC Financial Group",
+     "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9iUjFjcWRIWkVjUEhCMVdESzhnbEFlM1haLTU3bURjdFBKckxOTnZLQ1kycEpwdC1xVnhvV0lJdUJmQXlGUjZrS0REUXFtRmdwWGE5S0IzalBBRl9ad1VGag?oc=5",
      "src": "Google News"
     },
     {
-     "t": "Hims & Hers Health, Inc. (82W.F) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-     "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE13Yk13enFxemVqZ0tVd3FaUHg3ak41OHYzTlViN21oaWVpNGQxYnZhR2JTclJFX3RFbFVlS2Q2am9PaUVlMG51NWZlX3ZOaTFJQXpz?oc=5",
+     "t": "NYSE Composite Stock in Focus: Hims & Hers Health (NYSE:HIMS) Adds a Novo Nordisk Product to Its Platform - Kalkine Media",
+     "u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVDNQNTNOZ3RoNkxNVUFfRW0xRzh6Y3M3UkI1RnFoU1pBR3NNV2p4VmxxWHYwdDIyY2NpLS0wVzYzYktyRllTSzZkN04wMEZIbzdYZXdVaUhJN3JpLVM1SkdqZ0hxSkh5MFQ0UDlLYTNjWHExVDZKNlIzRUNCOEtpSTNha3cwSlRIT19BS0FzeGFRMnUzNWdxcUdybGN6cnBxS3IyaEdqY0VnbGJKR2lZNUhTcHppdXUtb0RVLWdacTJtMHpoamhMWFVocFdlUWd1RXRTNFN3RUxJd28?oc=5",
      "src": "Google News"
     }
    ]
