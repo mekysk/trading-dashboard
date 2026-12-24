@@ -761,19 +761,27 @@ function gnewsUrl(q){
 
 async function holdingsNews(items){
   const bySym=new Map();
-  const add=(sym,t,u,src)=>{
+  /* 25 ธ.ค. 2026 — ก่อนหน้านี้ชั้นสองรับทุกหัวข้อที่ Google News ส่งมาตามคำค้น
+     ไม่ได้เช็กซ้ำว่าหัวข้อนั้นพูดถึงบริษัทจริงไหม ข่าวอย่าง "Iranian drones targeting
+     US forces" จึงไปโผล่ใต้ NVDA และบางหัวข้อเป็นค่าว่างของฟีด (META_TITLE_QUOTE)
+     ตรงนี้กรองทั้งสองแบบก่อนเก็บ */
+  const JUNK=/META_TITLE|^\s*$|^untitled/i;
+  const add=(sym,t,u,src,re)=>{
     const list=bySym.get(sym)||[];
     if(list.length>=4) return;
-    const k=norm(t);
+    const title=String(t||'');
+    if(JUNK.test(title) || title.replace(/[^a-zA-Z0-9ก-๙]/g,'').length<12) return;
+    if(re && !re.test(title)) return;      /* ไม่ได้พูดถึงบริษัทนี้ ไม่ใช่ข่าวของมัน */
+    const k=norm(title);
     if(!k || list.some(x=>norm(x.t)===k)) return;
-    list.push({t:String(t).slice(0,160), u:u||'', src:src||''});
+    list.push({t:title.slice(0,160), u:u||'', src:src||''});
     bySym.set(sym,list);
   };
 
   /* ชั้นแรก: ฟีดรวมที่ดึงมาแล้ว ไม่มีค่าใช้จ่ายเพิ่ม */
   for(const [sym,re] of HOLDINGS)
     for(const it of items)
-      if(re.test(String(it.title||''))) add(sym, it.title, it.link, it.src);
+      if(re.test(String(it.title||''))) add(sym, it.title, it.link, it.src, re);
 
   /* ชั้นสอง: Google News ต่อตัว — ล้มได้ ไม่ทำให้งานหลักพัง */
   const res=await Promise.allSettled(HOLDINGS.map(async ([sym,,q])=>{
@@ -785,12 +793,15 @@ async function holdingsNews(items){
     const sym=HOLDINGS[i][0];
     if(r.status!=='fulfilled'){ gFail.push(sym); return; }
     gOk++;
-    for(const x of r.value.list) add(sym, x.title, x.link, 'Google News');
+    for(const x of r.value.list) add(sym, x.title, x.link, 'Google News', HOLDINGS[i][1]);
   });
   log('  Google News ต่อตัว: สำเร็จ '+gOk+'/'+HOLDINGS.length
     +(gFail.length?' · ล้ม '+gFail.join(','):''));
 
-  return HOLDINGS.map(([sym])=>({sym, items:bySym.get(sym)||[]}))
+  /* ลิงก์ news.google.com เป็นหน้าเปลี่ยนทาง บางเครื่องเปิดแล้วเด้งไม่เข้าเนื้อข่าว
+     เรียงให้ลิงก์ของสำนักข่าวโดยตรงอยู่บนก่อน ข่าวแรกที่ตาเห็นจะได้กดอ่านได้จริง */
+  const gl=x=>/(^|\.)news\.google\.com/i.test(String(x.u||''))?1:0;
+  return HOLDINGS.map(([sym])=>({sym, items:(bySym.get(sym)||[]).slice().sort((a,b)=>gl(a)-gl(b))}))
     .filter(h=>h.items.length);
 }
 
