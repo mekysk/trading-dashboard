@@ -1,0 +1,37 @@
+{
+ "generated": "2026-12-25T07:14:57.782Z",
+ "source": "FRED (fredgraph.csv) — ไม่ต้องใช้ API key",
+ "covers": "8 ใน 12 ตัวชี้วัด · ISM New Orders · ISM Prices Paid · LEI · Fed path ยังต้องกรอกมือ",
+ "vals": {
+  "claims_c": 184.5,
+  "claims_p": 202.5,
+  "be5y5y_c": 2.18,
+  "be5y5y_p": 2.33,
+  "real10y_c": 2.86,
+  "real10y_p": 2.63,
+  "hyoas_c": 355,
+  "hyoas_p": 273,
+  "t10y2y_c": 19,
+  "t10y2y_p": 31,
+  "dxy_c": 125.88,
+  "dxy_p": 119.513,
+  "pce_c": 3.71,
+  "pce_p": 2.24,
+  "netliq_c": 5.899,
+  "netliq_p": 5.869
+ },
+ "asof": {
+  "claims": "2026-12-19",
+  "be5y5y": "2026-12-24",
+  "real10y": "2026-12-22",
+  "hyoas": "2026-12-23",
+  "t10y2y": "2026-12-24",
+  "dxy": "2026-12-18",
+  "pce": "2026-11-01",
+  "netliq": "2026-12-16"
+ },
+ "trip": {
+  "oasChg": -8
+ },
+ "notes": []
+}
