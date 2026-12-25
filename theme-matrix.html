@@ -459,7 +459,7 @@ let FILT='all';
 /* 25 ธ.ค. 2026 — หน้านี้เคยไม่รู้ว่าผู้ใช้ถืออะไร ต้องมานั่งไล่เทียบเอง
    ทั้งที่ระบบ strike (แกน 9 ตัว ครบ 2 strike = ย้ายไปดาวเทียม) ต้องใช้ข้อมูลนี้ตรง ๆ */
 let MINE=new Set();
-function syncMine(){ try{ if(window.WL){const a=WL.get(); if(a&&a.length)MINE=new Set(a)} }catch(e){} }
+function syncMine(){ try{ if(window.WATCHLIST){const a=WATCHLIST.get(); if(a&&a.length)MINE=new Set(a)} }catch(e){} }
 
 document.getElementById('tbl').addEventListener('click',e=>{
   const th=e.target.closest('th');

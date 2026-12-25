@@ -311,7 +311,7 @@ function statusBox(){
 /* 25 ธ.ค. 2026 — เดิมพิมพ์รายชื่อฝังไว้ตรงนี้ แก้ wl.js แล้วหน้านี้ไม่ตาม
    อ่านจากไฟล์กลางก่อน (โหลดท้ายหน้า จึงอ่านตอนวาดตาราง ไม่ใช่ตอนตั้งค่า) */
 let VI=new Set('NVDA LLY TSM GOOGL O PLTR ABBV META AVGO SCHG ARM TSLA HIMS'.split(' '));
-function syncVI(){ try{ if(window.WL){ const a=WL.get(); if(a&&a.length)VI=new Set(a) } }catch(e){} }
+function syncVI(){ try{ if(window.WATCHLIST){ const a=WATCHLIST.get(); if(a&&a.length)VI=new Set(a) } }catch(e){} }
 /* ไม้ paper: ทุน $1,000 · เสี่ยง 1% = $10 · stop −8% (ถ้าใต้ฐานใกล้กว่าให้ใช้ใต้ฐาน) · เพดาน $250/ตัว */
 const PAPER={cap:1000,risk:10,stopPct:0.08,max:250};
 function plan(r){
