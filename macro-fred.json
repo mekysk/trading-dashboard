@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T07:14:57.782Z",
+ "generated": "2026-12-25T13:41:15.814Z",
  "source": "FRED (fredgraph.csv) — ไม่ต้องใช้ API key",
  "covers": "8 ใน 12 ตัวชี้วัด · ISM New Orders · ISM Prices Paid · LEI · Fed path ยังต้องกรอกมือ",
  "vals": {
@@ -31,7 +31,11 @@
   "netliq": "2026-12-16"
  },
  "trip": {
-  "oasChg": -8
+  "oasChg": -8,
+  "fired": false,
+  "vixWarn": false,
+  "vix": 14.82,
+  "vixAsof": "2026-12-24"
  },
  "notes": []
 }
