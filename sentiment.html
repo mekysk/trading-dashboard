@@ -109,7 +109,7 @@ font-family:ui-monospace,monospace;font-weight:700;font-size:12px}
   <div class="card" style="margin-top:12px">
     <h3>⇄ เงินไหลไปไหน <span class="sub">ย้ายมารวมจากแท็บ Money Flow เมื่อ 25 ธ.ค. 2026</span></h3>
     <div class="sub" style="margin-bottom:10px">มาตรวัดความกล้าเสี่ยง · อัตราส่วนเสี่ยง-หลบ · การหมุนเซกเตอร์ · แรงซื้อขายรายตัว</div>
-    <iframe id="flowFrame" src="flow.html?v=20261225f" style="width:100%;border:0;background:transparent;height:900px"
+    <iframe id="flowFrame" style="width:100%;border:0;background:transparent;height:900px"
       title="เงินไหลไปไหน" scrolling="no"></iframe>
   </div>
 </main>
@@ -500,6 +500,9 @@ if(!D) load().then(stampTime);
    อยู่โดเมนเดียวกันเลยวัดความสูงตรง ๆ ได้ · วัดซ้ำเพราะกราฟในหน้านั้นโหลดทีหลัง */
 (function(){
   var f=document.getElementById('flowFrame'); if(!f)return;
+  /* ตั้ง src ตอนรันพร้อมเวลาปัจจุบัน — ไฟล์เล็ก โหลดใหม่ทุกครั้งคุ้มกว่ามานั่งไล่ขยับเลขเวอร์ชันเอง
+     แล้วลืมจนหน้าเสิร์ฟของเก่าค้างอยู่ */
+  f.src='flow.html?t='+Date.now();
   function strip(){
     /* ซ่อนหัวหน้าเว็บกับชื่อหน้าในกรอบ ไม่งั้นจะมีแถบเครื่องมือกับหัวข้อซ้ำซ้อนกลางหน้า */
     try{var dd=f.contentDocument; if(!dd||dd.getElementById('embedCss'))return;
