@@ -201,6 +201,7 @@ grid-template-areas:"a a" "b c" "d f" "e e"}}
   <div class="inphead" id="tgl1">แกน 1 — กรอกข้อมูลมาโคร 12 ตัวชี้วัด
     <span class="ar" id="ar1">▼ กดเพื่อเปิด/ปิด</span></div>
   <div class="inpbody" id="body1"></div>
+  <div id="fredBox" style="padding:0 14px 14px"></div>
 </div>
 
 <div class="inpsec">
@@ -669,11 +670,19 @@ function seedBanner(){
     return;
   }
   el.style.display='block';
+  if(FRED_AUTO){
+    el.style.background='rgba(245,158,11,.08)'; el.style.borderColor='rgba(245,158,11,.35)';
+    el.style.color='var(--warn)';
+    el.innerHTML='◑ <b>8 ตัวชี้วัดใช้ค่าจริงจาก FRED แล้ว · อีก 4 ตัวยังเป็นค่าตัวอย่าง</b> — '
+      +'ISM New Orders · ISM Prices Paid · LEI · Fed path ยังไม่เคยกรอก '
+      +'Quadrant กับน้ำหนักเป้าหมายจึงยังเพี้ยนได้ กรอกสี่ตัวนี้ที่ <b>แกน 1</b> แล้วกดบันทึก '
+      +'(เดือนละครั้งพอ)';
+    return;
+  }
   el.innerHTML='⚠ <b>ตัวเลข 12 ตัวชี้วัดยังเป็นค่าตัวอย่างที่ติดมากับหน้า ไม่เคยกรอกของจริงสักครั้ง</b> — '
     +'Quadrant · Portfolio Ceiling · น้ำหนักเป้าหมาย และข้อความ "อ่านสถานการณ์" ทั้งหมด '
     +'คำนวณจากตัวเลขสมมติชุดนั้น <b>ยังใช้ตัดสินใจไม่ได้</b><br>'
-    +'ต้องกรอกเองจาก FRED / ISM / CME FedWatch ที่ <b>แกน 1</b> ด้านล่าง แล้วกดบันทึก '
-    +'(ดึงอัตโนมัติไม่ได้ FRED ไม่เปิดให้เบราว์เซอร์เรียกตรง ๆ)';
+    +'ต้องกรอกเองที่ <b>แกน 1</b> ด้านล่าง แล้วกดบันทึก';
 }
 
 /* 25 ธ.ค. 2026 — Tech Gate กับ VIX ในทริปไวร์เคยต้องกรอกมือ ทั้งที่ราคาอยู่ในระบบแล้ว
@@ -723,6 +732,61 @@ function paintTechAuto(){
   if(b)b.onclick=()=>{
     ['stocks','gold','btc'].forEach(a=>{if(PXMA[a])S.tech[a]=PXMA[a].y?'Y':'N'});
     if(PXMA.vix)S.trip.vix=Math.round(PXMA.vix.px*100)/100;
+    save();render();
+  };
+}
+
+/* 25 ธ.ค. 2026 — เติม 8 ตัวชี้วัดจาก FRED ให้อัตโนมัติ
+   ไฟล์ macro-fred.json เขียนโดยงาน "ดึงมาโครจาก FRED" ทุกวันจันทร์ (เบราว์เซอร์เรียก FRED ตรงไม่ได้ ติด CORS)
+   ถ้าเจ้าของหน้ายังไม่เคยกรอกเอง ให้ใช้ค่าจาก FRED ไปเลย หน้าจะได้ไม่เดินด้วยตัวเลขสมมติ
+   ถ้าเคยกรอกแล้ว ไม่แตะของเดิม แต่ขึ้นให้เทียบว่าตรงกันไหม แล้วกดรับเองได้ */
+let FRED=null, FRED_AUTO=false;
+const FRED_KEYS={claims:'Initial Claims (พันราย)',pce:'Core PCE 3 เดือน (%)',
+  be5y5y:'5y5y Breakeven (%)',real10y:'Real 10Y (%)',netliq:'Net Liquidity (ล้านล้าน)',
+  hyoas:'HY OAS (bp)',t10y2y:'2s10s (bp)',dxy:'DXY'};
+const MANUAL_KEYS=['ism_no','lei','ism_pp','fedpath'];
+async function loadFred(){
+  try{
+    const r=await fetch('macro-fred.json?cb='+Date.now(),{cache:'no-store'});
+    if(r.ok)FRED=await r.json();
+  }catch(e){}
+  if(!FRED){paintFred();return}
+  let saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(!saved){
+    Object.assign(S.macro,FRED.vals);
+    if(FRED.trip&&FRED.trip.oasChg!=null)S.trip.oasChg=FRED.trip.oasChg;
+    FRED_AUTO=true;
+  }
+  render();
+}
+function paintFred(){
+  const el=document.getElementById('fredBox'); if(!el)return;
+  if(!FRED){el.innerHTML='<div class="sub">ยังไม่มีไฟล์ macro-fred.json — งานดึง FRED อาจยังไม่เคยรันสำเร็จ</div>';return}
+  const f=v=>v==null?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
+  let diff=false,rows='';
+  Object.keys(FRED_KEYS).forEach(k=>{
+    const fv=FRED.vals[k+'_c']; if(fv==null)return;
+    const mine=S.macro[k+'_c'];
+    const same=mine!=null&&Math.abs(Number(mine)-Number(fv))<0.005;
+    if(!same)diff=true;
+    rows+='<tr><td>'+FRED_KEYS[k]+'</td><td class="mono">'+f(fv)+'</td>'
+      +'<td class="mono" style="color:var(--'+(same?'tx3':'warn')+')">'+(same?'ตรงกัน':f(mine))+'</td>'
+      +'<td class="sub">'+(FRED.asof[k]||'')+'</td></tr>';
+  });
+  el.innerHTML='<div class="warnbox" style="background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.3);color:var(--tx)">'
+    +'<b>'+(FRED_AUTO?'ใช้ค่าจาก FRED อยู่ (8 ตัว)':'ค่าล่าสุดจาก FRED')+'</b> '
+    +'<span class="sub">ดึงเมื่อ '+String(FRED.generated).slice(0,10)+'</span>'
+    +'<div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>ตัวชี้วัด</th><th>FRED</th>'
+    +'<th>'+(FRED_AUTO?'ใช้อยู่':'ในหน้า')+'</th><th>ข้อมูล ณ</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +(FRED.trip&&FRED.trip.oasChg!=null?'<div class="sub" style="margin-top:6px">HY OAS เปลี่ยนใน 1 เดือน <b>'
+      +(FRED.trip.oasChg>=0?'+':'')+FRED.trip.oasChg+' bp</b> (ทริปไวร์ตัดวงจรที่ +100)</div>':'')
+    +(diff?'<button class="btn go" id="fredApply" style="margin-top:8px">ใช้ค่าจาก FRED ทับของเดิม</button>':'')
+    +'<div class="sub" style="margin-top:8px">อีก 4 ตัวดึงไม่ได้ ต้องกรอกเอง — '
+    +'ISM New Orders · ISM Prices Paid · LEI · Fed path (เจ้าของข้อมูลปิดไว้ ไม่มี API ฟรี)</div></div>';
+  const b=document.getElementById('fredApply');
+  if(b)b.onclick=()=>{
+    Object.assign(S.macro,FRED.vals);
+    if(FRED.trip&&FRED.trip.oasChg!=null)S.trip.oasChg=FRED.trip.oasChg;
     save();render();
   };
 }
@@ -828,6 +892,7 @@ function render(){
   renderAB();
   seedBanner();
   paintTechAuto();
+  paintFred();
   renderSI();
   buildInputs(R);
 }
@@ -1110,6 +1175,7 @@ function init(){
     try{localStorage.setItem(LOGKEY,JSON.stringify(log.slice(-200)))}catch(e){}
     alert('บันทึกลง LOG แล้ว (ทั้งหมด '+log.length+' รายการ)\nกดส่งออกเพื่อเก็บเป็นไฟล์');};
   render();
+  loadFred();
   loadPxMA();   /* ดึงราคามาคิด MA200 ให้ Tech Gate — ทำหลังวาดหน้าเสร็จ ไม่ขวางการแสดงผล */
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
