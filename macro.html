@@ -673,10 +673,22 @@ function seedBanner(){
   if(FRED_AUTO){
     el.style.background='rgba(245,158,11,.08)'; el.style.borderColor='rgba(245,158,11,.35)';
     el.style.color='var(--warn)';
+    if(MAN){
+      const d=Math.floor((Date.now()-Date.parse(MAN.updated+'T00:00:00Z'))/86400000);
+      if(d<=45){
+        el.style.background='rgba(34,197,94,.08)'; el.style.borderColor='rgba(34,197,94,.35)';
+        el.style.color='var(--tx)';
+        el.innerHTML='✓ <b>ครบ 12 ตัวชี้วัดด้วยข้อมูลจริง</b> — 8 ตัวจาก FRED (อัปเดตเองทุกวันจันทร์) '
+          +'และ 4 ตัวกรอกมือเมื่อ '+MAN.updated+' ไม่มีค่าตัวอย่างเหลือแล้ว';
+      }else{
+        el.innerHTML='◑ <b>4 ตัวที่กรอกมือเก่าไป '+d+' วันแล้ว</b> — ISM · LEI · Fed path '
+          +'ออกเดือนละครั้ง ควรอัปเดตที่ไฟล์ macro-manual.json ก่อนใช้ Quadrant ตัดสินใจ';
+      }
+      return;
+    }
     el.innerHTML='◑ <b>8 ตัวชี้วัดใช้ค่าจริงจาก FRED แล้ว · อีก 4 ตัวยังเป็นค่าตัวอย่าง</b> — '
       +'ISM New Orders · ISM Prices Paid · LEI · Fed path ยังไม่เคยกรอก '
-      +'Quadrant กับน้ำหนักเป้าหมายจึงยังเพี้ยนได้ กรอกสี่ตัวนี้ที่ <b>แกน 1</b> แล้วกดบันทึก '
-      +'(เดือนละครั้งพอ)';
+      +'Quadrant กับน้ำหนักเป้าหมายจึงยังเพี้ยนได้';
     return;
   }
   el.innerHTML='⚠ <b>ตัวเลข 12 ตัวชี้วัดยังเป็นค่าตัวอย่างที่ติดมากับหน้า ไม่เคยกรอกของจริงสักครั้ง</b> — '
@@ -740,24 +752,52 @@ function paintTechAuto(){
    ไฟล์ macro-fred.json เขียนโดยงาน "ดึงมาโครจาก FRED" ทุกวันจันทร์ (เบราว์เซอร์เรียก FRED ตรงไม่ได้ ติด CORS)
    ถ้าเจ้าของหน้ายังไม่เคยกรอกเอง ให้ใช้ค่าจาก FRED ไปเลย หน้าจะได้ไม่เดินด้วยตัวเลขสมมติ
    ถ้าเคยกรอกแล้ว ไม่แตะของเดิม แต่ขึ้นให้เทียบว่าตรงกันไหม แล้วกดรับเองได้ */
-let FRED=null, FRED_AUTO=false;
+let FRED=null, MAN=null, FRED_AUTO=false;
 const FRED_KEYS={claims:'Initial Claims (พันราย)',pce:'Core PCE 3 เดือน (%)',
   be5y5y:'5y5y Breakeven (%)',real10y:'Real 10Y (%)',netliq:'Net Liquidity (ล้านล้าน)',
   hyoas:'HY OAS (bp)',t10y2y:'2s10s (bp)',dxy:'DXY'};
 const MANUAL_KEYS=['ism_no','lei','ism_pp','fedpath'];
 async function loadFred(){
   try{
-    const r=await fetch('macro-fred.json?cb='+Date.now(),{cache:'no-store'});
-    if(r.ok)FRED=await r.json();
+    const [a,b]=await Promise.all([
+      fetch('macro-fred.json?cb='+Date.now(),{cache:'no-store'}),
+      fetch('macro-manual.json?cb='+Date.now(),{cache:'no-store'})]);
+    if(a.ok)FRED=await a.json();
+    if(b.ok)MAN=await b.json();
   }catch(e){}
-  if(!FRED){paintFred();return}
+  if(!FRED&&!MAN){paintFred();return}
   let saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
   if(!saved){
-    Object.assign(S.macro,FRED.vals);
-    if(FRED.trip&&FRED.trip.oasChg!=null)S.trip.oasChg=FRED.trip.oasChg;
+    /* FRED ก่อน แล้วค่อยทับด้วยค่าที่กรอกมือ — คนละชุดตัวชี้วัด ไม่ชนกัน */
+    if(FRED){Object.assign(S.macro,FRED.vals);
+      if(FRED.trip&&FRED.trip.oasChg!=null)S.trip.oasChg=FRED.trip.oasChg;}
+    if(MAN)Object.assign(S.macro,MAN.vals);
     FRED_AUTO=true;
   }
   render();
+}
+
+/* 4 ตัวที่ ISM / Conference Board / CME ปิดข้อมูลไว้ — เก็บเป็นไฟล์ในรีโปแทน localStorage
+   จะได้ใช้ได้ทุกเครื่อง และแก้ได้ด้วยการคอมมิตครั้งเดียว ไม่ต้องไปนั่งกรอกในแต่ละเบราว์เซอร์ */
+const MAN_NAMES={ism_no:'ISM New Orders',ism_pp:'ISM Prices Paid',
+  lei:'LEI 6 เดือน ต่อปี (%)',fedpath:'Fed path 12 เดือน (bp)'};
+function manRows(){
+  if(!MAN)return '<div class="sub" style="margin-top:8px">อีก 4 ตัว (ISM ×2 · LEI · Fed path) '
+    +'ยังไม่มีไฟล์ macro-manual.json — ต้องกรอกเองในแบบฟอร์มด้านบน</div>';
+  const days=Math.floor((Date.now()-Date.parse(MAN.updated+'T00:00:00Z'))/86400000);
+  let rows='';
+  Object.keys(MAN_NAMES).forEach(k=>{
+    const v=MAN.vals[k+'_c']; if(v==null)return;
+    rows+='<tr><td>'+MAN_NAMES[k]+'</td><td class="mono">'+v+'</td>'
+      +'<td class="sub">'+(MAN.vals[k+'_p']!=null?'3 เดือนก่อน '+MAN.vals[k+'_p']:'—')+'</td>'
+      +'<td class="sub">'+(MAN.asof[k]||'')+'</td></tr>';
+  });
+  return '<div style="margin-top:12px"><b>อีก 4 ตัวกรอกมือ</b> '
+    +'<span class="sub">อัปเดต '+MAN.updated+' ('+days+' วันก่อน)</span>'
+    +(days>45?' <b style="color:var(--warn)">— เกิน 45 วันแล้ว ควรอัปเดต</b>':'')
+    +'<div style="overflow-x:auto;margin-top:6px"><table><tbody>'+rows+'</tbody></table></div>'
+    +'<div class="sub" style="margin-top:6px">ISM · Conference Board · CME ปิดข้อมูล ไม่มี API ฟรี '
+    +'— แก้ที่ไฟล์ macro-manual.json ในรีโป เดือนละครั้ง</div></div>';
 }
 function paintFred(){
   const el=document.getElementById('fredBox'); if(!el)return;
@@ -781,8 +821,7 @@ function paintFred(){
     +(FRED.trip&&FRED.trip.oasChg!=null?'<div class="sub" style="margin-top:6px">HY OAS เปลี่ยนใน 1 เดือน <b>'
       +(FRED.trip.oasChg>=0?'+':'')+FRED.trip.oasChg+' bp</b> (ทริปไวร์ตัดวงจรที่ +100)</div>':'')
     +(diff?'<button class="btn go" id="fredApply" style="margin-top:8px">ใช้ค่าจาก FRED ทับของเดิม</button>':'')
-    +'<div class="sub" style="margin-top:8px">อีก 4 ตัวดึงไม่ได้ ต้องกรอกเอง — '
-    +'ISM New Orders · ISM Prices Paid · LEI · Fed path (เจ้าของข้อมูลปิดไว้ ไม่มี API ฟรี)</div></div>';
+    +manRows()+'</div>';
   const b=document.getElementById('fredApply');
   if(b)b.onclick=()=>{
     Object.assign(S.macro,FRED.vals);
