@@ -116,6 +116,7 @@ vertical-align:middle;margin-left:5px}
       <button class="btn" data-f="ppbp">PPBP ย่อแล้วกลับ</button>
       <button class="btn" data-f="np">จ่อใต้ pivot</button>
       <button class="btn" data-f="bo">ทะลุ pivot แล้ว</button>
+      <button class="btn" data-f="near2">ห่าง pivot ≤2% (ไม่ไล่ราคา)</button>
     </div></div>
 
     <div class="grp"><div class="gl">วอลุ่มผิดปกติ</div><div class="chips">
@@ -146,6 +147,7 @@ vertical-align:middle;margin-left:5px}
 </main>
 
 <script src="engine.js"></script>
+<script src="themes.js?v=20261225"></script>
 <script src="wl.js?v=20261225b"></script>
 <script>
 /* ============================================================
@@ -177,6 +179,26 @@ const big=v=>v==null?'—':v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(
 let ROWS=[], META=null, SRC='', SORT={k:'rs',d:-1};
 const ON=new Set();
 
+/* ---------- ธีมของหุ้นแต่ละตัว + อันดับธีม ----------
+   25 ธ.ค. 2026 — หุ้นนำมักมาจากกลุ่มนำ เดิมต้องเปิดหน้า Thematic เทียบเอง
+   คิดจากแถวที่สแกนได้ในหน้านี้เอง ไม่ต้องดึงข้อมูลเพิ่ม */
+let THEME_OF={}, THEME_RANK={};
+function buildThemes(){
+  const T=window.THEMES_DATA||[]; if(!T.length||!ROWS.length)return;
+  const px={}; ROWS.forEach(r=>{ if(r.c21!=null)px[r.s]=r.c21 });
+  const sc=T.map(t=>{
+    const v=t.s.map(x=>px[x]).filter(x=>x!=null);
+    return {t, n:v.length, avg:v.length>=3?v.reduce((a,b2)=>a+b2,0)/v.length:null};
+  }).filter(x=>x.avg!=null).sort((a,b2)=>b2.avg-a.avg);
+  THEME_RANK={}; sc.forEach((x,i)=>THEME_RANK[x.t.id]={r:i+1,of:sc.length,avg:x.avg});
+  THEME_OF={};
+  T.forEach(t=>t.s.forEach(sym=>{
+    const k=THEME_RANK[t.id]; if(!k)return;
+    const cur=THEME_OF[sym];
+    if(!cur||k.r<cur.r)THEME_OF[sym]={id:t.id,n:t.n,i:t.i,r:k.r,of:k.of};  /* ธีมที่แรงสุดของตัวนั้น */
+  }));
+}
+
 /* ---------- ตัวกรอง: ชื่อ -> ฟังก์ชันตัดสิน ---------- */
 const FILT={
   ttf:  r=>r.ttf===true,
@@ -188,12 +210,14 @@ const FILT={
   vu:   r=>r.f.vu,  vd: r=>r.f.vd,
   obv:  r=>r.obv!=null&&r.obv>0.1,
   os:   r=>r.f.os,  bc: r=>r.f.bc,
-  dd:   r=>r.fh!=null&&r.fh<-25
+  dd:   r=>r.fh!=null&&r.fh<-25,
+  /* 25 ธ.ค. 2026 — กันไล่ราคา: ถ้าวิ่งเลย pivot ไปไกลแล้ว จุดเข้าใหม่ทำให้ stop -8% กว้างเกินจริง */
+  near2:r=>r.tp!=null&&Math.abs(r.tp)<=2
 };
 const PRESETS={
   /* ⭐ 25 ธ.ค. 2026 — เกณฑ์เปิดไม้ Trend ตาม Rulebook: ตามเทรนด์เท่านั้น ไม่สวน
      ผ่าน Trend Template ครบ 8 + ยืนเหนือ MA50 + จ่อ/ทะลุ pivot = จุดเข้าที่ stop -8% ยังสมเหตุผล */
-  mytrend:['ttf','above50','np'],
+  mytrend:['ttf','above50','np','near2'],
   trend:['ttf','up200'], base:['vcp','np'], bo:['bo','vu'], rev:['os','bc'], clear:[]
 };
 
@@ -338,6 +362,11 @@ const COLS=[
   {k:'s',  t:'หุ้น',    f:r=>'<b>'+esc(r.s)+'</b>'+(VI.has(r.s)?' <span class="tag" title="อยู่ในพอร์ต VI — บันทึกแยก" style="background:rgba(52,194,125,.18);color:var(--up)">VI</span>':'')},
   {k:'rs', t:'RS',     f:r=>r.rs==null?'<span class="fl">—</span>'
       :r.rs+'<span class="bar"><i style="width:'+r.rs+'%"></i></span>'},
+  {k:'_th',t:'ธีม',    f:r=>{const t=THEME_OF[r.s];
+      if(!t)return '<span class="fl">—</span>';
+      const lead=t.r<=5;
+      return '<span title="'+esc(t.n)+' — อันดับ '+t.r+' จาก '+t.of+' ธีม (ผลตอบแทน 1 เดือนเฉลี่ย)">'
+        +t.i+' <span style="font-size:11px;color:var(--'+(lead?'up':'tx3')+')">#'+t.r+'</span></span>'}},
   {k:'c',  t:'ราคา',   f:r=>'<span class="mono">'+nm(r.c)+'</span>'},
   {k:'c1', t:'1 วัน',  f:r=>'<span class="mono '+cl2(r.c1)+'">'+pc(r.c1)+'</span>'},
   {k:'c21',t:'1 เดือน',f:r=>'<span class="mono '+cl2(r.c21)+'">'+pc(r.c21)+'</span>'},
@@ -379,7 +408,7 @@ function pass(r){
   return true;
 }
 function render(){
-  syncVI();
+  syncVI(); buildThemes();
   document.getElementById('status').innerHTML=statusBox();
   document.querySelectorAll('[data-f]').forEach(b=>
     b.classList.toggle('on',ON.has(b.dataset.f)));
@@ -420,6 +449,9 @@ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
 });
 document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{
   ON.clear(); PRESETS[b.dataset.pre].forEach(k=>ON.add(k));
+  /* พรีเซ็ตไม้ Trend ตั้งพื้นสภาพคล่องให้ด้วย — พอขึ้นเงินจริงสเปรดของตัวที่เทรดบางกินก่อน stop ถึง */
+  if(b.dataset.pre==='mytrend')document.getElementById('fLiq').value=20;
+  else if(b.dataset.pre==='clear')document.getElementById('fLiq').value='';
   if(b.dataset.pre==='clear'){
     ['fRS','fLiq','fPx','fQ'].forEach(i=>document.getElementById(i).value='');
   }
