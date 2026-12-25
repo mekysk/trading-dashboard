@@ -173,7 +173,12 @@ border-radius:9px;padding:11px 13px;font-size:11.5px;color:var(--warn);line-heig
   </div>
 
   
-  <div class="card"><div style="font-size:12.5px;line-height:1.85;color:var(--tx2)"><b>ปฏิทินเศรษฐกิจและฟีดข่าวย้ายไปหน้าของมันแล้ว</b><br><a href="events.html">ปฏิทินเหตุการณ์</a> — ตัวเลขเศรษฐกิจ วันประกาศงบ และเหตุการณ์ที่ขยับทองกับคริปโต · <a href="market.html">ตลาด · กราฟ · ข่าว</a> — ฟีดข่าวตลาดและข่าวคริปโต<br>หน้านี้เก็บไว้เฉพาะสิ่งที่ต้องอ่านตอนเช้า: เกิดอะไรขึ้นเมื่อคืน และหุ้นที่ติดตามขยับไปเท่าไหร่</div></div>
+  <div class="card">
+    <h3>🇹🇭 เงินบาท &amp; ทองคำไทย <span class="sub">ย้ายมาจากหน้า ตลาด·กราฟ·ข่าว 25 ธ.ค. 2026</span></h3>
+    <div id="thaiBox"><div class="ld">กำลังดึงอัตราแลกเปลี่ยน…</div></div>
+  </div>
+
+  <div class="card"><div style="font-size:12.5px;line-height:1.85;color:var(--tx2)"><b>ปฏิทินเศรษฐกิจย้ายไปหน้าของมันแล้ว</b><br><a href="events.html">ปฏิทินเหตุการณ์</a> — ตัวเลขเศรษฐกิจ วันประกาศงบ และเหตุการณ์ที่ขยับทองกับคริปโต<br>หน้านี้เก็บไว้เฉพาะสิ่งที่ต้องอ่านตอนเช้า: เกิดอะไรขึ้นเมื่อคืน และหุ้นที่ติดตามขยับไปเท่าไหร่</div></div>
 </main>
 
 <script src="sync.js"></script>
@@ -435,6 +440,7 @@ document.getElementById('bLoad').onclick=load;
 try{const c=JSON.parse(localStorage.getItem(KEY));
   if(c&&Date.now()-c.t<18*3600*1000)DATA=c}catch(e){}
 loadBrief().then(render);
+thaiBox();
 /* แคชราคาหมดอายุทุก 18 ชม. = ทุกเช้าต้องกดปุ่มเองก่อนถึงจะเห็นอะไร
    หน้านี้มีไว้อ่านตอนเช้าโดยเฉพาะ จึงให้มันดึงเองตั้งแต่เปิด ไม่ต้องสั่ง */
 if(!DATA) load();
@@ -603,6 +609,32 @@ async function loadNews(){
    เอเจนต์รอบเช้าซิงก์ออกมาเป็น alert-targets.json ซึ่งงานเตือนราคาใช้อยู่แล้ว
    เอามาโชว์ตรงนี้ด้วยจะได้เห็นพร้อมกันว่า "ตัวนี้มีข่าว และราคาที่รออยู่คือเท่าไร"
    ราคาปิดล่าสุดดึงจาก scan.json เพื่อคิดว่ายังห่างกี่ % */
+
+/* เงินบาท + ทองคำไทย — ยกสูตรมาจาก market.html ที่ตัดออกจากเมนู 25 ธ.ค. 2026
+   คุณซื้อทองผ่าน YLG เป็นเงินบาท แต่ทั้งกระดานบอกแค่ราคาสปอตดอลลาร์
+   สูตร: spot ÷ 31.1035 กรัม/ออนซ์ × 15.244 กรัม/บาททอง × ความบริสุทธิ์ 96.5% × อัตราแลกเปลี่ยน */
+async function thaiBox(){
+  const el=document.getElementById('thaiBox'); if(!el)return;
+  let fx=null,src='';
+  try{const r=await fetch('https://api.frankfurter.app/latest?from=USD&to=THB',{cache:'no-store'});
+    if(r.ok){const j=await r.json(); if(j&&j.rates&&isFinite(j.rates.THB)){fx=j.rates.THB;src='Frankfurter'}}}catch(e){}
+  if(fx==null){try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});
+    if(r.ok){const j=await r.json(); if(j&&j.rates&&isFinite(j.rates.THB)){fx=j.rates.THB;src='er-api'}}}catch(e){}}
+  let xau=null,xd='';
+  try{const r=await fetch(PXB+'xauusd.json',{cache:'no-store'});
+    if(r.ok){const d=await r.json(); xau=d.c[d.c.length-1]; xd=d.d[d.d.length-1]}}catch(e){}
+  const tg=(xau&&fx)?(xau/31.1034768)*15.244*0.965*fx:null;
+  const kv=(a,b)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0">'
+    +'<span class="sub" style="font-size:12px">'+a+'</span><b>'+b+'</b></div>';
+  el.innerHTML=kv('USD / THB',(fx?fx.toFixed(4):'—')+(src?' <span class="sub" style="font-weight:400">'+src+'</span>':''))
+    +kv('ทองคำสปอต',xau?'$'+xau.toFixed(2)+' /oz <span class="sub" style="font-weight:400">'+xd+'</span>':'—')
+    +kv('ทองคำไทย 96.5% <span style="color:var(--warn)">ประมาณการ</span>',
+        tg?Math.round(tg).toLocaleString('en-US')+' บาท/บาททองคำ':'—')
+    +'<div class="sub" style="margin-top:8px;line-height:1.7">'
+    +'<b style="color:var(--warn)">เป็นการประมาณการจากราคาสปอต ไม่ใช่ราคาประกาศของสมาคมค้าทองคำ</b> '
+    +'ซึ่งรวมค่ากำเหน็จและส่วนต่างผู้ค้า ต่างกันได้หลักร้อยถึงหลักพันบาท — ใช้ดูทิศทาง ห้ามใช้อ้างอิงซื้อขายจริง · '
+    +'ทองคำสปอตเป็นราคาปิดเซสชันล่าสุด ไม่ใช่ราคาสด</div>';
+}
 async function loadTargets(){
   try{
     const [a,b]=await Promise.all([

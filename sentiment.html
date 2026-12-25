@@ -106,6 +106,12 @@ font-family:ui-monospace,monospace;font-weight:700;font-size:12px}
     <h3>🗺 แผนที่เงิน <span class="sub">เงินไปกองที่สินทรัพย์ประเภทไหน</span></h3>
     <div id="map"></div>
   </div>
+  <div class="card" style="margin-top:12px">
+    <h3>⇄ เงินไหลไปไหน <span class="sub">ย้ายมารวมจากแท็บ Money Flow เมื่อ 25 ธ.ค. 2026</span></h3>
+    <div class="sub" style="margin-bottom:10px">มาตรวัดความกล้าเสี่ยง · อัตราส่วนเสี่ยง-หลบ · การหมุนเซกเตอร์ · แรงซื้อขายรายตัว</div>
+    <iframe id="flowFrame" src="flow.html?v=20261225f" style="width:100%;border:0;background:transparent;height:900px"
+      title="เงินไหลไปไหน" scrolling="no"></iframe>
+  </div>
 </main>
 
 <script src="engine.js"></script>
@@ -187,7 +193,10 @@ function label(v){
    ทดสอบเมื่อ 5 ต.ค. 2026: allorigins 408 · codetabs ล่ม · corsproxy 401 · ยิงตรง CORS */
 function pxName(code){ return String(code).replace(/[^A-Za-z0-9._^-]/g,'_').replace(/\^/g,'idx-') }
 async function pxBars(code){
-  const r=await fetch('px/'+pxName(code)+'.json',{cache:'no-store'});
+  /* 25 ธ.ค. 2026 — เดิมอ่าน px/ ในสาขา main ซึ่งหยุดอัปเดตตั้งแต่ 20 ต.ค. (ไฟล์ 8 MB เลยย้ายไปสาขา data)
+     หน้านี้จึงโชว์ราคาเก่า 2 เดือนมาตลอดโดยไม่มีใครรู้ — ดึงจากสาขา data ก่อน ของเก่าเป็นตัวสำรอง */
+  let r=await fetch('https://raw.githubusercontent.com/mekysk/trading-dashboard/data/px/'+pxName(code)+'.json',{cache:'no-store'}).catch(()=>null);
+  if(!r||!r.ok) r=await fetch('px/'+pxName(code)+'.json',{cache:'no-store'});
   if(!r.ok)return null;
   const j=await r.json();
   if(!j||!j.d||!j.d.length)return null;
@@ -465,6 +474,21 @@ try{const c=JSON.parse(localStorage.getItem(CKEY));
   if(c&&Date.now()-c.t<18*3600*1000)D=c}catch(e){}
 if(D)compute();
 render();
+</script>
+<script>
+/* กรอบ "เงินไหลไปไหน" ต้องสูงเท่าเนื้อหาจริง ไม่งั้นจะมีสกรอลซ้อนสกรอล อ่านยาก
+   อยู่โดเมนเดียวกันเลยวัดความสูงตรง ๆ ได้ · วัดซ้ำเพราะกราฟในหน้านั้นโหลดทีหลัง */
+(function(){
+  var f=document.getElementById('flowFrame'); if(!f)return;
+  function fit(){
+    try{var b=f.contentDocument&&f.contentDocument.body; if(!b)return;
+      var h=Math.max(b.scrollHeight, b.offsetHeight);
+      if(h>200)f.style.height=(h+24)+'px';
+    }catch(e){}
+  }
+  f.addEventListener('load',function(){fit();[600,1800,4000,8000].forEach(function(t){setTimeout(fit,t)})});
+  window.addEventListener('resize',fit);
+})();
 </script>
 <script src="theme.js?v=20261112f"></script>
 </body></html>
