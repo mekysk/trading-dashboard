@@ -2,8 +2,9 @@ name: ดึงมาโครจาก FRED
 
 on:
   schedule:
-    # ทุกวันจันทร์ 11:40 UTC = 18:40 ไทย — ซีรีส์รายสัปดาห์ (claims, งบดุลเฟด) ออกวันพฤหัส/ศุกร์
-    - cron: '40 11 * * 1'
+    # ทุกวันทำการ 11:40 UTC = 18:40 ไทย
+    # ต้องรันทุกวัน ไม่ใช่สัปดาห์ละครั้ง เพราะทริปไวร์ (HY OAS + VIX) ต้องเตือนให้ทันวันที่เกิด
+    - cron: '40 11 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -19,7 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: ดึงจาก FRED
+      - name: ดึงจาก FRED + เตือนทริปไวร์เข้า Telegram
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: node scripts/macro.mjs
       - name: บันทึกผลกลับเข้า repo
         run: |

@@ -7,7 +7,7 @@
    ครอบคลุม 8 จาก 12 ตัวชี้วัด — ที่เหลือ (ISM New Orders, ISM Prices Paid, LEI, Fed path)
    เจ้าของข้อมูลปิดไว้ ไม่มีทางดึงฟรี ต้องกรอกมือเดือนละครั้ง
 */
-import {writeFileSync} from 'node:fs';
+import {writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -110,11 +110,49 @@ if(hy){
   if(c&&p)oasChg=Math.round((c.v-p.v)*100);
 }
 
+/* ---- ทริปไวร์: เตือนเข้า Telegram เอง ไม่ต้องเปิดหน้าเว็บ ----
+   เกณฑ์เดียวกับหน้า Macro: HY OAS ถ่างเกิน 100 bp ใน 1 เดือน = ตัดวงจร · VIX เกิน 30 = เตือน
+   ส่งเฉพาะตอน "สถานะเปลี่ยน" ไม่งั้นจะเตือนซ้ำทุกวันจนคนเลิกอ่าน */
+let vix=null;
+try{
+  const r=await fetch('https://raw.githubusercontent.com/mekysk/trading-dashboard/data/px/idx-vix.json');
+  if(r.ok){const d=await r.json(); vix={v:d.c[d.c.length-1], d:d.d[d.d.length-1]}}
+}catch(e){notes.push('vix: '+e.message)}
+
+const fired   = oasChg!=null && oasChg>100;
+const vixWarn = vix!=null && vix.v>30;
+
+let prev={};
+if(existsSync(OUT)){try{prev=JSON.parse(readFileSync(OUT,'utf8')).trip||{}}catch(e){}}
+const msgs=[];
+if(fired && !prev.fired)
+  msgs.push('⛔ TRIPWIRE ทำงาน\nHY OAS ถ่างขึ้น '+oasChg+' bp ใน 1 เดือน (เกิน 100)\n'
+    +'เพดานพอร์ตถูกบังคับลงเหลือ 25% · หยุดเปิดไม้ Trend ใหม่ · ชะลอการเติมเงิน VI');
+if(!fired && prev.fired)
+  msgs.push('✅ TRIPWIRE เคลียร์แล้ว\nHY OAS เปลี่ยน '+(oasChg>=0?'+':'')+oasChg+' bp ใน 1 เดือน\n'
+    +'กลับมาใช้เพดานตามปกติ เปิดหน้า Macro ดูโหมดเติมเงินงวดนี้');
+if(vixWarn && !prev.vixWarn)
+  msgs.push('⚠ VIX ปิดที่ '+vix.v+' (เกิน 30)\nไม่ใช่ตัวตัดวงจร แต่ให้ทบทวนด้วยมือ ลดขนาดไม้ใหม่ลง');
+if(msgs.length && process.env.TG_BOT_TOKEN && process.env.TG_CHAT_ID){
+  for(const m of msgs){
+    try{
+      const r=await fetch('https://api.telegram.org/bot'+process.env.TG_BOT_TOKEN+'/sendMessage',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({chat_id:process.env.TG_CHAT_ID,text:m})});
+      if(!r.ok)notes.push('telegram: HTTP '+r.status);
+    }catch(e){notes.push('telegram: '+e.message)}
+  }
+  console.log('ส่ง Telegram',msgs.length,'ข้อความ');
+}else if(msgs.length){
+  notes.push('มีเรื่องต้องเตือน '+msgs.length+' เรื่อง แต่ไม่ได้ตั้ง TG_BOT_TOKEN/TG_CHAT_ID');
+}
+
 const out={
   generated:new Date().toISOString(),
   source:'FRED (fredgraph.csv) — ไม่ต้องใช้ API key',
   covers:'8 ใน 12 ตัวชี้วัด · ISM New Orders · ISM Prices Paid · LEI · Fed path ยังต้องกรอกมือ',
-  vals, asof, trip:{oasChg},
+  vals, asof,
+  trip:{oasChg, fired, vixWarn, vix:vix?vix.v:null, vixAsof:vix?vix.d:null},
   notes
 };
 writeFileSync(OUT,JSON.stringify(out,null,1));

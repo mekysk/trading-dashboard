@@ -134,6 +134,7 @@ grid-template-areas:"c c" "d e"}}
 <div id="seedWarn" class="warnbox" style="display:none;background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.45);color:#fda4a4"></div>
 <div id="trip" class="warnbox" style="display:none"></div>
 
+<div id="actions"></div>
 <div class="hero" id="hero"></div>
 
 <div class="grid">
@@ -172,7 +173,7 @@ grid-template-areas:"c c" "d e"}}
       <div id="targets"></div></div>
     <div class="note"><b>Target % = Max Weight × Regime Factor × Ceiling × Sentiment × Val Gate</b>
       แล้วคูณ 0 ถ้า Tech Gate ยังไม่ผ่าน<br>
-      สูตรตรงกับไฟล์ scorecard ทุกช่อง — แต่ความถูกต้องของผลขึ้นกับตัวเลข 12 ตัวชี้วัดที่กรอกไว้ สูตรถูกไม่ได้แปลว่าคำตอบถูก</div>
+      ตารางนี้เป็นผลลัพธ์ของโมเดล <b>ไม่ใช่แผนพอร์ตของคุณ</b> — ทอง 5% กับ BTC 5% ใน Rulebook เป็น DCA คงที่ ไม่ได้รอสัญญาณ ให้ใช้กล่อง \'งวดนี้ต้องทำอะไร\' ด้านบนเป็นตัวสั่งงานแทน · สูตรตรงกับไฟล์ scorecard ทุกช่อง — แต่ความถูกต้องของผลขึ้นกับตัวเลข 12 ตัวชี้วัดที่กรอกไว้ สูตรถูกไม่ได้แปลว่าคำตอบถูก</div>
   </div>
 
 
@@ -887,8 +888,56 @@ function paintFred(){
     save();render();
   };
 }
+
+/* 25 ธ.ค. 2026 — แปลผลโมเดลเป็นสิ่งที่ต้องลงมือทำจริง 3 ข้อ
+   เดิมหน้าให้ "เป้า % รายสินทรัพย์" ซึ่งไม่แมปกับพอร์ตจริง (ทอง/BTC ใน Rulebook เป็น DCA คงที่ ไม่รอสัญญาณ)
+   สิ่งที่ต้องตัดสินใจจริงมีแค่ เติมเงินโหมดไหน · เงินสดรอจังหวะปล่อยหรือยัง · เปิดไม้ Trend ได้ไหม */
+function dcaMode(R){
+  if(R.fired)            return {k:'ชะลอ', c:'dn', why:'Tripwire ทำงาน — เก็บเงินสด รอสัญญาณกลับ'};
+  if(R.ceiling>=1)       return {k:'เร่ง', c:'up', why:'สภาพคล่องกับเครดิตเอื้อเต็มที่ — เติมได้มากกว่างวดปกติ'};
+  if(R.ceiling>=0.75)    return {k:'ปกติ', c:'up', why:'เงื่อนไขยังดี — DCA ตามแผนทุกศุกร์'};
+  if(R.ceiling>=0.5)     return {k:'ปกติ ไม่เพิ่มพิเศษ', c:'warn', why:'เงื่อนไขกลาง ๆ — DCA ตามแผน แต่อย่าทุ่มก้อนใหญ่'};
+  return {k:'ชะลอ', c:'dn', why:'เครดิตหรือสภาพคล่องตึง — ลดการเติม เก็บเงินสด'};
+}
+function cashCall(R){
+  if(R.fired)         return {k:'ถือไว้', c:'dn', why:'Tripwire ทำงาน เงินสดคือเครื่องมือ ไม่ใช่ของค้าง'};
+  if(R.ceiling>=0.75) return {k:'ปล่อยได้', c:'up', why:'เพดานเปิดกว้าง ปล่อยกองรอจังหวะเข้าแผนได้'};
+  if(R.ceiling>=0.5)  return {k:'ปล่อยบางส่วน', c:'warn', why:'ปล่อยได้ครึ่งกอง ที่เหลือรอเพดานขยับขึ้น'};
+  return {k:'ถือไว้', c:'dn', why:'เพดานต่ำ ยังไม่ใช่จังหวะปล่อย'};
+}
+function trendCall(R){
+  const br=LIVE&&LIVE.breadth?LIVE.breadth.v:null;
+  const brOk=br==null?null:br>=50;
+  if(R.fired)        return {k:'ปิดสนาม', c:'dn', size:'หยุดเปิดไม้ใหม่',
+                       why:'Tripwire ทำงาน — ไม้เก่าถือตามกฎเดิม stop -8% ไม่ต้องรีบปิด'};
+  if(R.ceiling<=0.25)return {k:'ปิดสนาม', c:'dn', size:'หยุดเปิดไม้ใหม่', why:'เพดานพอร์ตเหลือ 25%'};
+  if(brOk===false)   return {k:'ไฟแดง', c:'dn', size:'รอ breadth กลับเหนือ 50%',
+                       why:'หุ้นเหนือ MA200 เหลือ '+br+'% — ตลาดยังไม่กว้างพอให้เปิดไม้ใหม่'};
+  const half=R.ceiling<0.75;
+  return {k:'ไฟเขียว', c:'up',
+    size:half?'ครึ่งไม้ — เสี่ยง $5 ต่อไม้':'เต็มไม้ — เสี่ยง $10 ต่อไม้',
+    why:(brOk?'หุ้นเหนือ MA200 '+br+'% ผ่านเกณฑ์':'ยังไม่มีข้อมูล breadth')
+      +(half?' · เพดานพอร์ต '+pc1(R.ceiling)+' จึงลดขนาดไม้ลงครึ่ง':'')};
+}
+function paintActions(R){
+  const el=document.getElementById('actions'); if(!el)return;
+  const d=dcaMode(R), c=cashCall(R), t=trendCall(R);
+  const box=(lb,v,col,sub,extra)=>'<div class="hcard" style="border-color:rgba(var(--glow),.25)">'
+    +'<div class="lb">'+lb+'</div>'
+    +'<div class="vl" style="color:var(--'+col+')">'+v+'</div>'
+    +(extra?'<div class="sm" style="color:var(--tx);font-weight:600">'+extra+'</div>':'')
+    +'<div class="sm">'+sub+'</div></div>';
+  el.innerHTML='<div class="card" style="margin-bottom:12px;border-color:rgba(var(--glow),.3)">'
+    +'<h3>▶ งวดนี้ต้องทำอะไร <span class="sub">แปลจากโมเดลเป็นการลงมือ · อิง Rulebook VI 90 / Trend 10</span></h3>'
+    +'<div class="hero" style="margin:0">'
+    + box('เติมเงิน VI งวดนี้', d.k, d.c, d.why)
+    + box('เงินสดรอจังหวะ 10%', c.k, c.c, c.why)
+    + box('เปิดไม้ Trend', t.k, t.c, t.why, t.size)
+    +'</div></div>';
+}
 function render(){
   const R=computeAll(S);
+  paintActions(R);
   document.getElementById('upd').textContent='อัปเดต '+S.date;
 
   const tw=document.getElementById('trip');
