@@ -440,7 +440,6 @@ document.getElementById('bLoad').onclick=load;
 try{const c=JSON.parse(localStorage.getItem(KEY));
   if(c&&Date.now()-c.t<18*3600*1000)DATA=c}catch(e){}
 loadBrief().then(render);
-paintThai();
 /* แคชราคาหมดอายุทุก 18 ชม. = ทุกเช้าต้องกดปุ่มเองก่อนถึงจะเห็นอะไร
    หน้านี้มีไว้อ่านตอนเช้าโดยเฉพาะ จึงให้มันดึงเองตั้งแต่เปิด ไม่ต้องสั่ง */
 if(!DATA) load();
@@ -656,5 +655,8 @@ $('tgReset').onclick=()=>{zero();keep();paint()};
 setInterval(dates,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dates()});
 })();
+
+/* เรียกท้ายก้อนนี้ เพราะ paintThai ประกาศอยู่ในสคริปต์ก้อนนี้ ไม่ใช่ก้อนบน */
+paintThai();
 </script>
 </body></html>
