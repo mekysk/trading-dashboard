@@ -623,7 +623,7 @@ async function paintThai(){
   if(fx==null){const el2=document.getElementById('thaiBox');
     if(el2)el2.innerHTML='<div class="ld">ดึงอัตราแลกเปลี่ยนไม่สำเร็จ — ทั้งสองแหล่งไม่ตอบ</div>';}
   let xau=null,xd='';
-  try{const r=await fetch(PXB+'xauusd.json',{cache:'no-store'});
+  try{const r=await fetch('https://raw.githubusercontent.com/mekysk/trading-dashboard/data/px/xauusd.json',{cache:'no-store'});
     if(r.ok){const d=await r.json(); xau=d.c[d.c.length-1]; xd=d.d[d.d.length-1]}}catch(e){}
   const tg=(xau&&fx)?(xau/31.1034768)*15.244*0.965*fx:null;
   const kv=(a,b)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0">'
