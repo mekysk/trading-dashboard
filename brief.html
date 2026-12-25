@@ -195,7 +195,7 @@ const PROX=[u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
 const ASSETS=[
  {c:'^spx',n:'S&P 500'},{c:'^ndq',n:'Nasdaq'},{c:'^dji',n:'Dow Jones'},
  {c:'^vix',n:'VIX'},{c:'xauusd',n:'ทองคำ'},{c:'cl.f',n:'น้ำมัน WTI'},
- {c:'btcusd',n:'Bitcoin'},{c:'dx.f',n:'ดัชนีดอลลาร์'}];
+ {c:'btcusd',n:'Bitcoin'},{c:'uup.us',n:'ดอลลาร์ (UUP)'}];
 /* รายชื่อมาจากชุดกลาง แก้ที่หน้าไหนก็เปลี่ยนตามกันหมด */
 const WL=WATCHLIST.get();
 
@@ -334,7 +334,7 @@ function render(){
 
   document.getElementById('kpis').innerHTML=ASSETS.map(x=>{
     const r=g(x.c);
-    const dec=(x.c==='^vix'||x.c==='dx.f')?2:(r&&r.close>1000?0:2);
+    const dec=(x.c==='^vix'||x.c==='uup.us')?2:(r&&r.close>1000?0:2);
     return '<div class="kpi"><div class="n">'+esc(x.n)+'</div>'
       +'<div class="v">'+(r?num(r.close,dec):'—')+'</div>'
       +'<div class="c '+cl2(r&&r.pct)+'">'+(r?pc(r.pct):'—')+' <em>เมื่อคืน</em></div></div>';
@@ -342,7 +342,7 @@ function render(){
 
   /* ---- สรุปจากตัวเลข ---- */
   const sp=g('^spx'),nq=g('^ndq'),dj=g('^dji'),vx=g('^vix'),
-        gd=g('xauusd'),oil=g('cl.f'),bt=g('btcusd'),dx=g('dx.f');
+        gd=g('xauusd'),oil=g('cl.f'),bt=g('btcusd'),dx=g('uup.us');
   const bits=[];
   if(sp&&nq&&dj){
     const avg=(sp.pct+nq.pct+dj.pct)/3;

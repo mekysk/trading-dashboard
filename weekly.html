@@ -207,12 +207,14 @@ async function fetchMany(codes,onDone){
 
 /* ---------- หาวันศุกร์ของสัปดาห์ย้อนหลัง ---------- */
 function weekEnds(bars,count){
-  /* คืนดัชนีของแท่งสุดท้ายในแต่ละสัปดาห์ (ใหม่ -> เก่า) */
-  const out=[];
+  /* คืนดัชนีของแท่งสุดท้ายในแต่ละสัปดาห์ (ใหม่ -> เก่า)
+     25 ธ.ค. 2026 — เดิมโค้ดนี้คืน "แท่งแรก" ของแต่ละสัปดาห์ ไม่ใช่แท่งสุดท้าย
+     (เงื่อนไขเจอรอยต่อแล้ว push i ซึ่งคือแท่งแรกของสัปดาห์ใหม่ ต้องเป็น i-1)
+     ผลคือทุกตัวเลข "ทั้งสัปดาห์" บนหน้านี้เป็นผลตอบแทนจันทร์ถึงจันทร์
+     และป้ายกำกับขึ้นวันจันทร์ว่าเป็นวันสิ้นสัปดาห์ */
+  const out=[bars.length-1];
   for(let i=bars.length-1;i>0&&out.length<count+1;i--){
-    const a=new Date(bars[i].d), b=new Date(bars[i-1].d);
-    const wa=weekKey(a), wb=weekKey(b);
-    if(wa!==wb)out.push(i);
+    if(weekKey(new Date(bars[i].d))!==weekKey(new Date(bars[i-1].d))) out.push(i-1);
   }
   return out;
 }
@@ -292,7 +294,7 @@ const KEY='weekly_cache_v1';
 const INDEX=[
  {c:'^spx',n:'S&P 500'},{c:'^ndq',n:'Nasdaq'},{c:'^dji',n:'Dow Jones'},
  {c:'xauusd',n:'ทองคำ'},{c:'cl.f',n:'น้ำมัน WTI'},{c:'btcusd',n:'Bitcoin'},
- {c:'dx.f',n:'ดัชนีดอลลาร์'},{c:'^vix',n:'VIX'}];
+ {c:'uup.us',n:'ดอลลาร์ (UUP)'},{c:'^vix',n:'VIX'}];
 const SECTOR=[
  {c:'xlk.us',n:'เทคโนโลยี'},{c:'xlf.us',n:'การเงิน'},{c:'xle.us',n:'พลังงาน'},
  {c:'xlv.us',n:'สุขภาพ'},{c:'xly.us',n:'สินค้าฟุ่มเฟือย'},{c:'xlp.us',n:'สินค้าจำเป็น'},
@@ -308,7 +310,7 @@ const pc=v=>v==null?'—':(v>=0?'+':'')+v.toFixed(2)+'%';
 const cl2=v=>v>0?'up':v<0?'dn':'fl';
 const num=(v,d)=>v==null?'—':Number(v).toLocaleString('en-US',
   {minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});
-let DATA=null, BACK=0;
+let DATA=null, BACK=0, pickedWeek=false;
 
 function loadCache(){
   try{const c=JSON.parse(localStorage.getItem(KEY));
@@ -336,13 +338,19 @@ function buildWeekOptions(){
   const sel=document.getElementById('wkSel');
   if(!ref){sel.innerHTML='<option>สัปดาห์ล่าสุด</option>';return}
   let h='';
+  const thisWeek=weekKey(new Date());
   for(let i=0;i<8;i++){
     const w=weekRet(ref,i);
     if(!w)break;
     const d=new Date(w.to);
-    h+='<option value="'+i+'">สัปดาห์สิ้นสุด '
-      +d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+'</option>';
+    const partial=weekKey(d)===thisWeek;
+    if(partial&&!pickedWeek){BACK=1;}        /* ตั้งต้นที่สัปดาห์ที่จบแล้ว */
+    h+='<option value="'+i+'">'
+      +(partial?'สัปดาห์นี้ ถึง ':'สัปดาห์สิ้นสุด ')
+      +d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})
+      +(partial?' (ยังไม่จบ)':'')+'</option>';
   }
+  pickedWeek=true;
   sel.innerHTML=h||'<option>ไม่มีข้อมูล</option>';
   sel.value=String(BACK);
   sel.onchange=()=>{BACK=+sel.value||0;render()};
@@ -362,7 +370,7 @@ function render(){
   /* ---- แถบ KPI ---- */
   document.getElementById('kpis').innerHTML=INDEX.map(x=>{
     const w=D[x.c]?weekRet(D[x.c],BACK):null;
-    const dec=x.c==='^vix'||x.c==='dx.f'?2:(w&&w.close>1000?0:2);
+    const dec=x.c==='^vix'||x.c==='uup.us'?2:(w&&w.close>1000?0:2);
     return '<div class="kpi"><div class="n">'+esc(x.n)+'</div>'
       +'<div class="v">'+(w?num(w.close,dec):'—')+'</div>'
       +'<div class="c '+cl2(w&&w.pct)+'">'+(w?pc(w.pct):'—')
@@ -376,7 +384,7 @@ function render(){
   const gd=D['xauusd']?weekRet(D['xauusd'],BACK):null;
   const bt=D['btcusd']?weekRet(D['btcusd'],BACK):null;
   const oil=D['cl.f']?weekRet(D['cl.f'],BACK):null;
-  const dx=D['dx.f']?weekRet(D['dx.f'],BACK):null;
+  const dx=D['uup.us']?weekRet(D['uup.us'],BACK):null;
   const vx=D['^vix']?weekRet(D['^vix'],BACK):null;
 
   document.getElementById('artMeta').textContent=
@@ -481,7 +489,8 @@ function render(){
   lim.innerHTML='<b>สิ่งที่หน้านี้ยังทำไม่ได้</b> — '
     +'ข้อมูลหุ้นไทยและ fund flow (ซื้อขายสุทธิต่างชาติ/สถาบัน) ไม่มีแหล่งฟรีที่ดึงอัตโนมัติได้ · '
     +'RS คิดจาก '+stocks.length+' ตัวที่สแกน ไม่ใช่ทั้งตลาด · '
-    +'ปฏิทินงบและโลโก้บริษัทต้องใช้ข้อมูลแบบเสียเงิน';
+    +'ปฏิทินงบและโลโก้บริษัทต้องใช้ข้อมูลแบบเสียเงิน · '
+    +'ช่องดอลลาร์ใช้กองทุน UUP แทนดัชนี DXY เพราะดึง DXY ตรง ๆ ไม่ได้ ทิศทางตรงกันแต่ตัวเลขไม่เท่ากัน';
 }
 
 document.getElementById('bLoad').onclick=load;
