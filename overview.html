@@ -37,10 +37,14 @@ iframe{display:block;width:100%;border:0;height:calc(100vh - 54px);background:va
 <iframe id="fr" title="Macroeconomics"></iframe>
 <script>
 (function(){
+  var VER='20261225d';
   var tabs=document.querySelectorAll('#tabs .btn'), fr=document.getElementById('fr');
   function show(p){
     tabs.forEach(function(b){ b.classList.toggle('on', b.dataset.p===p); });
-    if(fr.getAttribute('src')!==p) fr.setAttribute('src', p);
+    /* 25 ธ.ค. 2026 — ใส่เลขเวอร์ชันท้าย src ไม่งั้นเบราว์เซอร์เสิร์ฟไฟล์เก่าในกรอบ
+       (กด Ctrl+Shift+R ที่หน้าแม่ก็ไม่ช่วย เพราะกรอบโหลดจากแคชของมันเอง) */
+    var want=p+'?v='+VER;
+    if(fr.getAttribute('src')!==want) fr.setAttribute('src', want);
     document.getElementById('open').innerHTML='<a href="'+p+'" target="_blank">เปิดเต็มหน้า ↗</a>';
     if(location.hash.slice(1)!==p) history.replaceState(null,'','#'+p);
   }
