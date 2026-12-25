@@ -131,6 +131,7 @@ grid-template-areas:"a a" "b c" "d f" "e e"}}
 
 <main>
 <div class="ph">MACRO ECONOMICS</div>
+<div id="seedWarn" class="warnbox" style="display:none;background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.45);color:#fda4a4"></div>
 <div id="trip" class="warnbox" style="display:none"></div>
 
 <div class="hero" id="hero"></div>
@@ -147,13 +148,6 @@ grid-template-areas:"a a" "b c" "d f" "e e"}}
       และไม่ใช่คำแนะนำซื้อขาย</div>
   </div>
 
-  <div class="card gf">
-    <h3>Alpha &amp; Beta <span class="sub">พอร์ตคุณเทียบตลาด</span></h3>
-    <div id="abBox"></div>
-    <div class="note"><b>Beta</b> = พอร์ตแกว่งแรงกว่าตลาดกี่เท่า ·
-      <b>Alpha</b> = ผลตอบแทนส่วนเกินหลังหักส่วนที่ได้มาจากการรับความเสี่ยงตลาด<br>
-      Alpha เป็นบวกเล็กน้อยในช่วงสั้นๆ <b>แทบไม่มีความหมายทางสถิติ</b></div>
-  </div>
 
   <div class="card ge">
     <h3>สินทรัพย์ไหนราคาต่ำ <span class="sub">เทียบข้ามสินทรัพย์</span></h3>
@@ -178,7 +172,7 @@ grid-template-areas:"a a" "b c" "d f" "e e"}}
       <div id="targets"></div></div>
     <div class="note"><b>Target % = Max Weight × Regime Factor × Ceiling × Sentiment × Val Gate</b>
       แล้วคูณ 0 ถ้า Tech Gate ยังไม่ผ่าน<br>
-      ทุกสูตรตรงกับไฟล์ scorecard ของคุณ ตรวจแล้วตรงทุกช่อง</div>
+      สูตรตรงกับไฟล์ scorecard ทุกช่อง — แต่ความถูกต้องของผลขึ้นกับตัวเลข 12 ตัวชี้วัดที่กรอกไว้ สูตรถูกไม่ได้แปลว่าคำตอบถูก</div>
   </div>
 
 
@@ -189,16 +183,11 @@ grid-template-areas:"a a" "b c" "d f" "e e"}}
     ที่คุณเห็นว่า "เขาซื้อ X" คือเขาซื้อไปแล้ว 1.5–4.5 เดือน และอาจขายทิ้งไปแล้วก็ได้
     ใช้ดูแนวคิดและธีมการลงทุน <b>ไม่ใช่สัญญาณให้ตามซื้อ</b>
   </div>
-  <div class="addrow" style="grid-template-columns:1.1fr 1fr .8fr 1fr 1.6fr auto;display:grid;gap:7px;margin-bottom:10px">
-    <input id="siWho" placeholder="ชื่อนักลงทุน / กองทุน">
-    <input id="siSym" placeholder="สัญลักษณ์">
-    <select id="siAct"><option value="buy">ซื้อเพิ่ม</option><option value="new">เปิดใหม่</option>
-      <option value="trim">ลด</option><option value="exit">ขายหมด</option></select>
-    <input id="siDate" type="date" title="วันที่ยื่นเอกสาร">
-    <input id="siNote" placeholder="ความเห็น / เหตุผล">
-    <button class="btn go" id="siAdd">+ เพิ่ม</button>
+  <div style="font-size:13px;line-height:1.9;color:var(--tx2)">
+    ช่องกรอกมือของกล่องนี้ถูกตัดออก 25 ธ.ค. 2026 — หน้า <a href="super.html"><b>Super Investor</b></a>
+    ดึง 13F จาก SEC EDGAR มาให้เองแล้ว (งานอัตโนมัติรันหลังปิดงวดทุกไตรมาส)
+    การจดซ้ำสองที่มีแต่จะทำให้ข้อมูลขัดกันเอง
   </div>
-  <div id="siList"></div>
   <div class="sub" style="margin-top:10px;line-height:1.8">
     แหล่งดูฟรี:
     <a href="https://www.sec.gov/edgar/search/#/forms=13F-HR" target="_blank" rel="noopener noreferrer">SEC EDGAR (ต้นทาง)</a> ·
@@ -661,6 +650,31 @@ const QUAD_TH={Goldilocks:'โตดี เงินเฟ้อลง — ส�
  Stagflation:'หดตัวพร้อมเงินเฟ้อ — สภาพที่ยากที่สุด'};
 
 /* ==================== วาดหน้าจอ ==================== */
+/* 25 ธ.ค. 2026 — DEFAULT ข้างบนเป็น "ค่าตัวอย่าง" ที่ติดมากับหน้าตั้งแต่วันสร้าง
+   (ISM 51.2, claims 228k, PCE 2.6%, HY OAS 315, MVRV 2.8 ฯลฯ ไม่ได้ดึงจาก FRED)
+   ถ้ายังไม่เคยกดบันทึก ควอดรันต์/เพดานพอร์ต/น้ำหนักเป้าหมายทั้งหมดคือผลจากตัวเลขสมมติ
+   จึงต้องขึ้นป้ายให้ชัด ไม่งั้นหน้านี้ดูน่าเชื่อถือกว่าความจริง */
+function seedBanner(){
+  const el=document.getElementById('seedWarn'); if(!el)return;
+  let saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(saved){
+    const d=S.date||'—';
+    const days=Math.floor((Date.now()-new Date(d+'T00:00:00Z'))/86400000);
+    if(isFinite(days)&&days>35){
+      el.style.display='block';
+      el.innerHTML='⏳ <b>ตัวเลขมาโครกรอกไว้เมื่อ '+d+' ('+days+' วันก่อน)</b> — '
+        +'รอบทบทวนของหน้านี้คือรายเดือน ควอดรันต์กับน้ำหนักเป้าหมายข้างล่างจึงอาจไม่ตรงสถานการณ์แล้ว '
+        +'กรอกใหม่ที่ <b>แกน 1</b> ด้านล่างก่อนใช้ตัดสินใจ';
+    } else el.style.display='none';
+    return;
+  }
+  el.style.display='block';
+  el.innerHTML='⚠ <b>ตัวเลข 12 ตัวชี้วัดยังเป็นค่าตัวอย่างที่ติดมากับหน้า ไม่เคยกรอกของจริงสักครั้ง</b> — '
+    +'Quadrant · Portfolio Ceiling · น้ำหนักเป้าหมาย และข้อความ "อ่านสถานการณ์" ทั้งหมด '
+    +'คำนวณจากตัวเลขสมมติชุดนั้น <b>ยังใช้ตัดสินใจไม่ได้</b><br>'
+    +'ต้องกรอกเองจาก FRED / ISM / CME FedWatch ที่ <b>แกน 1</b> ด้านล่าง แล้วกดบันทึก '
+    +'(ดึงอัตโนมัติไม่ได้ FRED ไม่เปิดให้เบราว์เซอร์เรียกตรง ๆ)';
+}
 function render(){
   const R=computeAll(S);
   document.getElementById('upd').textContent='อัปเดต '+S.date;
@@ -761,6 +775,7 @@ function render(){
     +'<a href="https://www.gold.org/" target="_blank" rel="noopener noreferrer">WGC</a></div>';
   renderVal();
   renderAB();
+  seedBanner();
   renderSI();
   buildInputs(R);
 }
@@ -795,6 +810,7 @@ function renderVal(){
 /* ---------- วาด Alpha & Beta ---------- */
 function renderAB(){
   const el=document.getElementById('abBox');
+  if(!el)return;   /* กล่อง Alpha & Beta ถูกตัดออก 25 ธ.ค. 2026 — อาศัยข้อมูลจากหน้า PORT ที่เลิกใช้แล้ว */
   let PF=[],PX={};
   try{PF=JSON.parse(localStorage.getItem('pro_pf'))||[]}catch(e){}
   try{PX=JSON.parse(localStorage.getItem('pro_px'))||{}}catch(e){}
@@ -890,6 +906,7 @@ function loadSI(){try{return JSON.parse(localStorage.getItem(SI_KEY))||[]}catch(
 function saveSI(v){try{localStorage.setItem(SI_KEY,JSON.stringify(v))}catch(e){}}
 function renderSI(){
   const el=document.getElementById('siList');
+  if(!el)return;   /* ช่องจด 13F มือถูกตัดออก 25 ธ.ค. 2026 — ใช้หน้า Super Investor แทน */
   const list=loadSI();
   if(!list.length){
     el.innerHTML='<div class="ld">ยังไม่มีรายการ — เพิ่มด้านบน หรือดูจากลิงก์ด้านล่าง</div>';
@@ -1018,15 +1035,7 @@ function init(){
     el.style.display=open?'none':'block';
     document.getElementById(ar).textContent=open?'▼ กดเพื่อเปิด/ปิด':'▲ กดเพื่อเปิด/ปิด';};
   tg('tgl1','body1','ar1');tg('tgl2','body2','ar2');
-  document.getElementById('siDate').value=new Date().toISOString().slice(0,10);
-  document.getElementById('siAdd').onclick=()=>{
-    const g=id=>document.getElementById(id);
-    const who=g('siWho').value.trim(),sym=g('siSym').value.toUpperCase().trim();
-    if(!who||!sym){alert('กรอกชื่อนักลงทุนและสัญลักษณ์ก่อน');return}
-    const l=loadSI();
-    l.push({who,sym,act:g('siAct').value,date:g('siDate').value,note:g('siNote').value.trim()});
-    saveSI(l);renderSI();
-    ['siWho','siSym','siNote'].forEach(i=>g(i).value='');};
+
   document.getElementById('bReset').onclick=()=>{
     if(!confirm('กลับไปใช้ค่าตัวอย่างจากไฟล์ scorecard?\nข้อมูลที่กรอกไว้จะหายไป'))return;
     S=JSON.parse(JSON.stringify(DEFAULT));save();render();};
