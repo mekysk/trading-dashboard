@@ -236,7 +236,7 @@ async function load(){
   }
   D={t:Date.now(),data,bad};
   try{localStorage.setItem(CKEY,JSON.stringify(D))}catch(e){}
-  compute(); render();
+  compute(); render(); stampTime();
 }
 
 /* ============================================================
