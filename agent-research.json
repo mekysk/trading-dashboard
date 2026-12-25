@@ -1,37 +1,40 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-23T11:33:52Z",
+  "generated": "2026-12-25T11:31:20Z",
   "status": "ok",
-  "headline": "หามา 13 เปิดอ่านจริง 4 เลือก 3 — เข้าเกณฑ์ใช้แค่ 1 ชิ้น (1/N ของ DeMiguel) อีก 2 เป็นเก็บ",
+  "headline": "หามา 13 เปิดอ่านจริง 5 เลือก 3 — เข้าเกณฑ์ใช้แค่ 1 ชิ้น (DCA vs ใส่ทีเดียว) อีก 2 เป็นเก็บ",
   "found": 13,
   "items": [
     {
-      "t": "How Inefficient is the 1/N Asset-Allocation Strategy?",
+      "t": "Dollar-Cost Averaging Versus Lump-Sum Investing in High-Inflation Periods",
       "s": "ok",
-      "d": "ใช้ — ต้องมีข้อมูล 50 ปี (4 สินทรัพย์) ถึง 1,000 ปี (100 สินทรัพย์) ตัวหาน้ำหนักถึงชนะน้ำหนักเท่ากัน · turnover น้ำหนักเท่ากัน 0.0185-0.0305 เทียบ mean-variance 13,132 · ปิดเรื่องจะใส่ตัวหาน้ำหนักในแดชบอร์ดไหม · https://warwick.ac.uk/fac/soc/wbs/subjects/finance/events/recentevents/pastevents/behaviouralfinance1day/uppal_paper_06.pdf"
+      "d": "ใช้ — สหรัฐ 1941-2025 · ในภาวะเงินเฟ้อปกติ ทยอยใส่แพ้ใส่ทีเดียว หุ้น -0.0153/-0.0381/-0.0684 ที่ 6/12/24 เดือน (p<0.001) · ภาวะเงินเฟ้อสูงฝั่งหุ้นไม่ผ่าน 5% (p 0.141/0.058/0.370) · กฎสลับตามเงินเฟ้อเสมอกับใส่ทีเดียว p=0.722 ไม่เอามาใช้ · https://www.mdpi.com/1911-8074/19/9/671"
     },
     {
-      "t": "Myopic Loss Aversion and Investment Decisions: from the Laboratory to the Field",
+      "t": "Private investors and the emergence of neo-brokers: Does payment for order flow harm private investors?",
       "s": "info",
-      "d": "เก็บ — นักเทรดจริง 341 คน ตลาดธากา · ระหว่างกลุ่ม 18.6% แต่วัดในคนเดียวกันเหลือ 5.86% · เข้าข่าย 51.03% ผลมาจากหางซ้ายคนส่วนน้อย · ผมรีวิวพอร์ตรายสัปดาห์อยู่แล้ว ไม่มีอะไรให้เปลี่ยน · https://www.nber.org/system/files/working_papers/w28730/w28730.pdf"
+      "d": "เก็บ — คำสั่ง 2.21 ล้านรายการ มิ.ย. 2020-มิ.ย. 2021 · ราคาดีกว่า Xetra 21.10% เท่ากัน 78.05% แย่กว่า 0.85% · ต้นทุนแฝง 0.052% ของมูลค่า แต่ส่วนต่างค่าธรรมเนียมเปิดเผยระหว่างโบรก 0.17-3.41 จุด% · Trade Republic ว่าจ้างเอง โบรกเดียว ปี 2021 · https://www.whu.edu/fileadmin/CONTENT/whu.edu/2_Faculty___Research/2.6_Finance___Accounting_Group/2.6.4_Chair_of_Empirical_Capital_Market_Research/Execution_Quality_Study.pdf"
     },
     {
-      "t": "Contracts for difference firms: good and poor practice (FCA)",
+      "t": "The investor timing gap in Spanish mutual funds",
       "s": "info",
-      "d": "เก็บ — สำรวจ 81 บริษัท CFD พ.ค. 2026 มีแค่ 12% แก้ค่าธรรมเนียมจริง ที่เหลือแค่เพิ่มคำอธิบาย · ไม่มีอัตราค่าถือข้ามคืนเป็นตัวเลขเลย · พอร์ตผมเป็นหุ้นซื้อขาด ไม่มี CFD/มาร์จิ้น · https://www.fca.org.uk/publications/good-and-poor-practice/contracts-difference-firms"
+      "d": "เก็บ — กองทุนสเปน 2,041 กอง 17,622 fund-year ปี 2008-2025 · ช่องว่างเฉลี่ย 0.203 จุด% ต่อปี มีนัยสำคัญ 15 จาก 18 ปี · กองของบริษัทลูกธนาคารกว้างกว่ากองอิสระ · เปิดได้แค่หน้า abstract ค่าสัมประสิทธิ์อ่านไม่ได้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6885263"
     }
   ],
   "extra": [
-    "Multi-firm review of CFD providers' provision of price and value — FCA 13/11/2025 · เปิดแล้ว ตัดเพราะซ้ำเรื่องกับชิ้นที่เลือก และตัวเลขน้อยกว่า · https://www.fca.org.uk/publications/multi-firm-reviews/contracts-difference-providers-provision-price-and-value",
-    "Backtest Overfitting in the Machine Learning Era — Arian, Norouzi M. & Seco, SSRN 4778909 (30 มี.ค. 2024, แก้ 16 พ.ย. 2024, 57 หน้า) · เปิดได้แค่หน้า abstract ยังไม่ได้อ่านตัวเปเปอร์ จึงอ้างตัวเลขไม่ได้ · ควรกลับมาอ่านตัวเต็ม · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4778909",
-    "The Effect of Myopia and Loss Aversion on Risk Taking — Thaler, Tversky, Kahneman & Schwartz · เปิดไม่ได้ทั้งสองทาง (chicagobooth robots ปิด · cup-experimental-economics redirect วน) ไม่ได้อ่าน จึงไม่อ้างตัวเลข",
-    "Backtest overfitting in the machine learning era (ฉบับวารสาร) — ScienceDirect S0950705124011110 · หลังกำแพงจ่ายเงิน",
-    "Optimal frequency of portfolio evaluation in a choice experiment with ambiguity and loss aversion — ScienceDirect S0304407620303900 · หลังกำแพงจ่ายเงิน + ซ้ำเรื่องกับที่มีใน index",
-    "The Hidden Cost of Holding a Concentrated Position — Robert W. Baird whitepaper · ขายของ",
-    "Managing Concentrated Stock Positions — Kayne Anderson Rudnick 12/2025 · ขายของ",
-    "Confronting the Concentrated Equity Challenge — Morgan Stanley PWM · ขายของ",
-    "FOMO in equity markets? Concentration risk in (sustainable) investing (มิ.ย. 2025) · โฮสต์บน squarespace ไม่มีสถาบันรองรับที่ตรวจได้",
-    "Loss harvesting strategies tax efficiently diversify concentrated stock — Springer J Asset Manag 2025 · ภาษีสหรัฐ ซ้ำแนวกับ tax-loss-harvesting ที่ติดป้ายเก็บไปแล้ว 16 ธ.ค."
+    "Investor Behavioural Biases in Mutual Fund Investments — Singh & Baag, IIMK/WPS/673/FIN/2026/01 (ก.พ. 2026) · เปิดอ่านแล้ว ทิ้ง: แบบสอบถามสุ่มตามสะดวก n=245 วิเคราะห์ใน Excel ไม่รายงาน alpha ตัวเลขขัดกันเอง ไม่มีผลตอบแทนให้เทียบ · https://www.iimk.ac.in/uploads/publications/IIMKWPS673FIN202601.pdf",
+    "Bayesian Kelly Criterion with Parameter Uncertainty — Sukhov, SSRN 6195358 · เปิดได้แค่หน้า abstract ทิ้ง: ไม่มี peer review ไม่มีสังกัดสถาบัน คำอ้างลด drawdown 40-60% ตรวจกับตัวเปเปอร์ไม่ได้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6195358",
+    "Periodic Performance Evaluation, Rebalancing Costs, and Fund Risk Taking — arXiv 2612.39081 · เปิดไม่ได้ (โดนจำกัดอัตราการเรียกที่ arxiv.org สองครั้งติด) ไม่ได้อ่าน จึงไม่อ้างอะไร ควรลองใหม่รอบหน้า · https://arxiv.org/pdf/2612.39081",
+    "The Information-Survival Ratio: A Within-Strategy Diagnostic of Conditioning Overfit in Walk-Forward Backtests — SSRN 6905139 · ยังไม่ได้เปิด ตัดเพราะ index มีเครื่องมือวัด overfit ของ walk-forward อยู่แล้ว · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6905139",
+    "The GT-Score: A Robust Objective Function for Reducing Overfitting in Data-Driven Trading Strategies — JRFM 19(1), 60 · ยังไม่ได้เปิด ตัดเพราะเป็นฟังก์ชันจูนกลยุทธ์ เข้าข่ายของที่ล็อกไว้ · https://www.mdpi.com/1911-8074/19/1/60",
+    "Statistical Overfitting and Backtest Performance — Bailey et al. · ยังไม่ได้เปิด ตัดเพราะน่าจะซ้ำกับ deflated Sharpe และ backtest overfitting ของ Bailey ที่อยู่ใน index แล้ว · https://sdm.lbl.gov/oapapers/ssrn-id2507040-bailey.pdf",
+    "Conformal Kelly: Conformal Prediction Intervals as the Scale in Fractional Kelly Position Sizing — SSRN 7221760 · ยังไม่ได้เปิด ตัดเพราะต้องมีตัวทำนายผลตอบแทนก่อนถึงใช้ได้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7221760",
+    "Neo Brokers And PFOF (No. 23-01) — Maduch & Schiereck, TU Darmstadt · ยังไม่ได้เปิด ตัดเพราะซ้ำเรื่องกับชิ้นที่เลือกและข้อมูลเก่ากว่า · https://www.cofi.wi.tu-darmstadt.de/media/bwl6_unternehmensfinanzierung/1_medien_im_responsiven_design_cofi_rd/3_medien_forschung_cofi_rd/research_paper_series/No_23-01_Neo_Brokers_And_PFOF_Maduch_Schiereck.pdf",
+    "Mind the Gap 2026 (Morningstar) · ตัดเพราะ index มีบทวิเคราะห์ฉบับ 2026 อยู่แล้ว · https://www.morningstar.com/business/insights/research/mind-the-gap",
+    "A novel approach to trading strategy parameter optimization using double out-of-sample data — arXiv 2602.10785 · ซ้ำ มีใน index แล้ว",
+    "Quantifying Backtest Overfitting from Information Leakage — SSRN 7029819 · ซ้ำ มีใน index แล้ว",
+    "The Kelly Criterion with an Estimated Edge — Harry Crane · ซ้ำ มีใน index แล้ว",
+    "The \"Actual Retail Price\" of Equity Trades — Schwarz et al., Journal of Finance · ซ้ำ มีใน index แล้ว"
   ],
-  "note": "เปิดอ่านจริง 4 ชิ้น (1 ชิ้นได้แค่หน้า abstract) · ทั้งสาม PDF ยาวเกินอ่านคำต่อคำหมดในครั้งเดียว ตัวเลขในโน้ตระบุไว้แล้วว่ามาจากส่วนคำต่อคำหรือไม่ · ไม่มีชิ้นไหนเสนอกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ ตามที่ปิดการล่า edge ถึง 25 ธ.ค. 2026"
+  "note": "เปิดอ่านจริง 5 ชิ้น (PDF เต็ม 2 · PDF บางส่วน 1 · หน้า abstract 2) · arXiv 2612.39081 เปิดไม่ได้เพราะโดนจำกัดอัตราการเรียก จึงไม่อ้างเนื้อหา · ตารางในเปเปอร์ที่เป็นรูปไม่ได้เอามาอ้าง · ล่า edge ยังปิดอยู่ (ไม่มีคำสั่งใหม่เป็นลายลักษณ์อักษรในสเปก · ทบทวนพร้อม Rulebook v1.2 วันที่ 27 ธ.ค. 2026) ไม่มีชิ้นไหนที่เสนอกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่"
 }
