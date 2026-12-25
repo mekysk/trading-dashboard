@@ -351,9 +351,9 @@ function buildWeekOptions(){
 function render(){
   if(!DATA){
     document.getElementById('kpis').innerHTML=
-      '<div class="ld" style="grid-column:1/-1">กด <b>↻ ดึงข้อมูล</b> มุมขวาบนเพื่อเริ่ม<br>'
+      '<div class="ld" style="grid-column:1/-1">กำลังดึงราคา 56 รายการ<br>'
       +'<span class="sub">ใช้เวลาประมาณ 30-60 วินาที แล้วเก็บไว้ 12 ชั่วโมง</span></div>';
-    document.getElementById('artBody').innerHTML='<div class="ld">ยังไม่มีข้อมูล</div>';
+    document.getElementById('artBody').innerHTML='<div class="ld">กำลังดึงราคา…</div>';
     return;
   }
   buildWeekOptions();
@@ -485,8 +485,12 @@ function render(){
 }
 
 document.getElementById('bLoad').onclick=load;
-loadCache();
+/* 25 ธ.ค. 2026 — แคชหมดอายุ 12 ชม. = เปิดหน้ามาเจอ "กด ↻ ดึงข้อมูล" เกือบทุกครั้ง
+   ทั้งที่บทสรุปสัปดาห์ประกอบขึ้นจากราคาที่ดึงมาเองอยู่แล้ว ไม่ได้รออะไรจากข้างนอก
+   จึงให้ดึงเองตั้งแต่เปิด เหมือนหน้า Morning Brief */
+const hadCache=loadCache();
 render();
+if(!hadCache) load();
 </script>
 <script src="theme.js?v=20261112f"></script>
 </body></html>
