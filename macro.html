@@ -771,7 +771,12 @@ async function loadFred(){
     /* FRED ก่อน แล้วค่อยทับด้วยค่าที่กรอกมือ — คนละชุดตัวชี้วัด ไม่ชนกัน */
     if(FRED){Object.assign(S.macro,FRED.vals);
       if(FRED.trip&&FRED.trip.oasChg!=null)S.trip.oasChg=FRED.trip.oasChg;}
-    if(MAN)Object.assign(S.macro,MAN.vals);
+    if(MAN){
+      Object.assign(S.macro,MAN.vals);
+      if(MAN.fund)['stocks','gold','btc'].forEach(a=>{if(MAN.fund[a])Object.assign(S.fund[a],MAN.fund[a])});
+      if(MAN.maxW)Object.assign(S.maxW,MAN.maxW);
+      if(MAN.val&&MAN.val.fwdpe_pctile!=null)S.val.fwdpe_pctile=MAN.val.fwdpe_pctile;
+    }
     FRED_AUTO=true;
   }
   render();
@@ -799,6 +804,59 @@ function manRows(){
     +'<div class="sub" style="margin-top:6px">ISM · Conference Board · CME ปิดข้อมูล ไม่มี API ฟรี '
     +'— แก้ที่ไฟล์ macro-manual.json ในรีโป เดือนละครั้ง</div></div>';
 }
+
+/* 25 ธ.ค. 2026 — สามค่าที่เหลือเรียกสดจากเบราว์เซอร์ได้ (เปิด CORS) จึงไม่ต้องกรอกมือ
+   MVRV Z ของ BTC · ดัชนีกลัวโลภคริปโต · % หุ้นเหนือ MA200 จาก breadth.csv ที่สแกนเขียนทุกคืน
+   ส่วน VIX เปอร์เซ็นไทล์ 1 ปี คิดเองจากไฟล์ราคาในสาขา data */
+let LIVE=null;
+async function loadLive(){
+  const o={};
+  const grab=async(u,f)=>{try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return f(await r.json())}catch(e){}return null};
+  o.mvrv=await grab('https://bitcoin-data.com/v1/mvrv-zscore/last',j=>({v:j.mvrvZscore,d:j.d}));
+  o.fng =await grab('https://api.alternative.me/fng/?limit=1',j=>({v:Number(j.data[0].value),
+            lb:j.data[0].value_classification}));
+  try{const r=await fetch('breadth.csv?cb='+Date.now(),{cache:'no-store'});
+    if(r.ok){const L=(await r.text()).trim().split('\n'); const c=L[L.length-1].split(',');
+      o.breadth={v:Number(c[1]),d:c[0]};}}catch(e){}
+  try{const r=await fetch(PXB+'idx-vix.json',{cache:'no-store'});
+    if(r.ok){const d=await r.json(), c=d.c.slice(-252), now=c[c.length-1];
+      o.vixPct={v:Math.round(c.filter(x=>x<=now).length/c.length*1000)/10, px:now, d:d.d[d.d.length-1]};}}catch(e){}
+  try{const r=await fetch(PXB+'xauusd.json',{cache:'no-store'});
+    if(r.ok&&MAN&&MAN.val&&MAN.val.gold_aisc_usd){const d=await r.json();
+      o.goldAisc={v:Math.round(d.c[d.c.length-1]/MAN.val.gold_aisc_usd*100)/100, px:d.c[d.c.length-1]};}}catch(e){}
+  LIVE=o;
+  let saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(!saved){
+    if(o.mvrv)S.val.btc_mvrv=o.mvrv.v;
+    if(o.goldAisc)S.val.gold_aisc=o.goldAisc.v;
+    /* แกน 5 — ใส่เฉพาะองค์ประกอบที่มีข้อมูลจริง ตัวที่ไม่มีแหล่งฟรีตัดทิ้ง ไม่เดาตัวเลข
+       put/call · NAAIM · AAII · GVZ · COT · funding ไม่มีทางดึงฟรี จึงไม่อยู่ในสูตรแล้ว */
+    const st=[];
+    if(o.vixPct)st.push({n:'VIX เปอร์เซ็นไทล์ 1 ปี',t:'A',w:.5,pct:o.vixPct.v,dir:-1});
+    if(o.breadth)st.push({n:'% หุ้นเหนือ MA200',t:'A',w:.5,pct:o.breadth.v,dir:1});
+    S.sent.stocks=st;
+    S.sent.gold=[];
+    S.sent.btc=o.fng?[{n:'ดัชนีกลัว·โลภคริปโต',t:'A',w:1,pct:o.fng.v,dir:1}]:[];
+  }
+  render();
+}
+function liveBox(){
+  if(!LIVE)return '';
+  const row=(lb,v,sub)=>'<div style="display:flex;gap:8px;flex-wrap:wrap;margin:2px 0">'
+    +'<b style="min-width:190px">'+lb+'</b><span class="mono">'+v+'</span>'
+    +(sub?'<span class="sub">'+sub+'</span>':'')+'</div>';
+  let h='';
+  if(LIVE.vixPct) h+=row('VIX เปอร์เซ็นไทล์ 1 ปี',LIVE.vixPct.v+'%','VIX '+LIVE.vixPct.px+' · '+LIVE.vixPct.d);
+  if(LIVE.breadth)h+=row('% หุ้นเหนือ MA200',LIVE.breadth.v+'%','จากสแกน '+LIVE.breadth.d);
+  if(LIVE.fng)    h+=row('ดัชนีกลัว·โลภคริปโต',LIVE.fng.v,LIVE.fng.lb);
+  if(LIVE.mvrv)   h+=row('MVRV Z ของ BTC',LIVE.mvrv.v,'ณ '+LIVE.mvrv.d+' (ฟรีช้า 7 วัน)');
+  if(LIVE.goldAisc)h+=row('ราคาทอง ÷ ต้นทุนขุด',LIVE.goldAisc.v+'×','ทอง '+LIVE.goldAisc.px+' ÷ AISC '+(MAN&&MAN.val?MAN.val.gold_aisc_usd:'—'));
+  if(!h)return '';
+  return '<div class="warnbox" style="margin-top:12px;background:rgba(59,130,246,.07);border-color:rgba(59,130,246,.3);color:var(--tx)">'
+    +'<b>ค่าที่เรียกสดทุกครั้งที่เปิดหน้า</b> <span class="sub">ไม่ต้องกรอก ไม่ต้องรองานรายสัปดาห์</span>'
+    +'<div style="margin-top:6px">'+h+'</div>'
+    +'<div class="sub" style="margin-top:6px">แกน 5 ใช้เฉพาะองค์ประกอบที่มีข้อมูลจริง — put/call · NAAIM · AAII · GVZ · COT ไม่มีแหล่งฟรี ตัดออกจากสูตรแล้ว ไม่ใส่ตัวเลขเดา</div></div>';
+}
 function paintFred(){
   const el=document.getElementById('fredBox'); if(!el)return;
   if(!FRED){el.innerHTML='<div class="sub">ยังไม่มีไฟล์ macro-fred.json — งานดึง FRED อาจยังไม่เคยรันสำเร็จ</div>';return}
@@ -821,7 +879,7 @@ function paintFred(){
     +(FRED.trip&&FRED.trip.oasChg!=null?'<div class="sub" style="margin-top:6px">HY OAS เปลี่ยนใน 1 เดือน <b>'
       +(FRED.trip.oasChg>=0?'+':'')+FRED.trip.oasChg+' bp</b> (ทริปไวร์ตัดวงจรที่ +100)</div>':'')
     +(diff?'<button class="btn go" id="fredApply" style="margin-top:8px">ใช้ค่าจาก FRED ทับของเดิม</button>':'')
-    +manRows()+'</div>';
+    +manRows()+'</div>'+liveBox();
   const b=document.getElementById('fredApply');
   if(b)b.onclick=()=>{
     Object.assign(S.macro,FRED.vals);
@@ -1214,7 +1272,7 @@ function init(){
     try{localStorage.setItem(LOGKEY,JSON.stringify(log.slice(-200)))}catch(e){}
     alert('บันทึกลง LOG แล้ว (ทั้งหมด '+log.length+' รายการ)\nกดส่งออกเพื่อเก็บเป็นไฟล์');};
   render();
-  loadFred();
+  loadFred().then(loadLive);
   loadPxMA();   /* ดึงราคามาคิด MA200 ให้ Tech Gate — ทำหลังวาดหน้าเสร็จ ไม่ขวางการแสดงผล */
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
