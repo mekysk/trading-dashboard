@@ -120,6 +120,7 @@ background:rgba(167,139,250,.16);color:var(--pur)}
 
 <section class="card">
   <h3>🏛 รายงาน 13F ตัวจริง <span class="sub" id="fMeta"></span></h3>
+  <div id="f13Stale" class="warnbox" style="display:none;background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.45);color:#fda4a4"></div>
   <div class="warnbox">
     <b>13F คือภาพย้อนหลัง ไม่ใช่พอร์ตวันนี้</b><br>
     กฎ SEC ให้ยื่นได้ช้าถึง <b>45 วัน</b> หลังสิ้นไตรมาส ของที่เห็นคือสถานะ ณ วันสิ้นไตรมาสนั้น
@@ -295,12 +296,39 @@ function chgHtml(m){
     +col('🟢 ซื้อใหม่','up',C.neu)+col('➕ เพิ่ม','up',C.add,1)+col('➖ ลด','dn',C.cut,1)+col('🔴 ขายหมด','dn',C.sold)
     +'</div>';
 }
+/* เตือนเมื่อ "รอบที่ควรจะมีแล้ว" ยังไม่เข้า — เดิมหน้าเงียบสนิท
+   รอบ 16 พ.ย. 2026 รันแล้ว SEC ตอบ 403 ทั้ง 24 กอง สคริปต์จึงไม่แตะ f13.json
+   ผลคือหน้าโชว์ข้อมูลไตรมาสเก่าต่อไปโดยไม่มีใครรู้ว่าการรีเฟรชพัง */
+async function staleBanner(){
+  var host=document.getElementById('f13Stale'); if(!host||!F13||!F13.managers)return;
+  var periods=F13.managers.map(function(m){return m.period}).filter(Boolean).sort();
+  var newest=periods[periods.length-1]; if(!newest)return;
+  var lg=lagNow(newest);
+  if(lg==null||lg<=135){host.style.display='none';return}   /* 90 วันต่อไตรมาส + 45 วันเส้นตาย */
+  var why='';
+  try{var r=await fetch('f13-status.json?cb='+Date.now());
+    if(r.ok){var st=await r.json();
+      if(st && st.ok===0) why='ลองดึงล่าสุด '+thaiDate(String(st.checked).slice(0,10))
+        +' ไม่สำเร็จสักราย — '+esc(st.why||'ไม่ทราบสาเหตุ')+'. ';
+    }}catch(e){}
+  host.style.display='block';
+  host.innerHTML='⏳ <b>ข้อมูล 13F ค้างอยู่ที่งวด '+thaiDate(newest)+' ('+lg+' วันก่อน)</b> — '
+    +'งวดถัดไปควรยื่นครบแล้ว แต่ยังไม่เข้าระบบ '+why
+    +'SEC มักบล็อกไอพีของ GitHub ทางแก้คือรันสคริปต์จากเครื่องตัวเองแล้ว push f13.json ขึ้นมา';
+}
+/* 25 ธ.ค. 2026 — m.lagDays ถูกคำนวณตอนสร้างไฟล์แล้วแช่ไว้ ไฟล์ค้างตั้งแต่ 12 พ.ย.
+   หน้าจึงยังโชว์ "ช้า 135 วัน" ทั้งที่ของจริงเดินไปเรื่อย ๆ — คิดใหม่จาก period ทุกครั้งที่วาด */
+function lagNow(period){
+  var t=Date.parse(period+'T00:00:00Z'); if(!isFinite(t))return null;
+  return Math.floor((Date.now()-t)/86400000);
+}
 function drawMgr(){
   var L=document.getElementById('mgrList');
   if(!F13||!F13.managers){ L.innerHTML='<div class="ld">ยังไม่มีไฟล์ f13.json<br>'
     +'<span class="sub">ไฟล์นี้สร้างจากงานอัตโนมัติ "ดึง 13F จาก SEC" ทุกวันจันทร์</span></div>';
     document.getElementById('fBody').innerHTML=''; return }
   document.getElementById('fMeta').textContent='ดึงเมื่อ '+thaiDate(F13.generated)+' · อันดับตามผลตอบแทน/ปีจาก 13F (ไม่ใช่ผลจริงของกองทุน)';
+  staleBanner();
   /* อันดับ 10 คน ตามผลตอบแทนต่อปีจาก 13F (ไฟล์เรียงมาแล้ว) */
   var TOP=[]; F13.managers.forEach(function(m,i){ if(!m.err&&m.ann!=null&&TOP.length<10)TOP.push(i) });
   if(!TOP.length) F13.managers.forEach(function(m,i){ if(!m.err&&TOP.length<10)TOP.push(i) });
@@ -320,14 +348,15 @@ function drawMgr(){
   var out=document.getElementById('fBody');
   if(!m||m.err){ out.innerHTML='<div class="ld">เลือกผู้จัดการที่มีข้อมูล</div>'; return }
   var mx=Math.max.apply(null,m.top.map(function(r){return r.pct||0}))||1;
-  var lagWarn=m.lagDays>120
+  var lg=lagNow(m.period); if(lg==null)lg=m.lagDays;
+  var lagWarn=lg>120
     ? '<div class="warnbox" style="margin-top:10px"><b>ข้อมูลเก่ากว่าปกติ</b><br>'
-      +'ข้อมูลชุดนี้เป็นสถานะเมื่อ '+m.lagDays+' วันก่อน '
+      +'ข้อมูลชุดนี้เป็นสถานะเมื่อ '+lg+' วันก่อน '
       +'อาจเป็นเพราะยังไม่ยื่นของไตรมาสล่าสุด หรือหยุดยื่นแล้ว</div>' : '';
   out.innerHTML='<div class="chips" style="margin-top:4px">'
     +'<span class="lb">สถานะ ณ</span><b>'+thaiDate(m.period)+'</b>'
     +'<span class="lb" style="margin-left:10px">ยื่นเมื่อ</span><b>'+thaiDate(m.filed)+'</b>'
-    +'<span class="lb" style="margin-left:10px">ช้าจากวันนี้</span><b>'+m.lagDays+' วัน</b>'
+    +'<span class="lb" style="margin-left:10px">ช้าจากวันนี้</span><b>'+lg+' วัน</b>'
     +'<span class="lb" style="margin-left:10px">มูลค่ารวมที่รายงาน</span><b class="mono">$'
     +money(m.total)+'</b>'
     +'<a class="btn" style="margin-left:auto" href="'+esc(m.url)+'" target="_blank" rel="noopener">'
