@@ -480,7 +480,17 @@ render();
    อยู่โดเมนเดียวกันเลยวัดความสูงตรง ๆ ได้ · วัดซ้ำเพราะกราฟในหน้านั้นโหลดทีหลัง */
 (function(){
   var f=document.getElementById('flowFrame'); if(!f)return;
+  function strip(){
+    /* ซ่อนหัวหน้าเว็บกับชื่อหน้าในกรอบ ไม่งั้นจะมีแถบเครื่องมือกับหัวข้อซ้ำซ้อนกลางหน้า */
+    try{var dd=f.contentDocument; if(!dd||dd.getElementById('embedCss'))return;
+      var st=dd.createElement('style'); st.id='embedCss';
+      st.textContent='body>header{display:none!important}body>main>.ph{display:none!important}'
+        +'body{padding-top:0!important}';
+      dd.head.appendChild(st);
+    }catch(e){}
+  }
   function fit(){
+    strip();
     try{var b=f.contentDocument&&f.contentDocument.body; if(!b)return;
       var h=Math.max(b.scrollHeight, b.offsetHeight);
       if(h>200)f.style.height=(h+24)+'px';
