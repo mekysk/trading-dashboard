@@ -95,6 +95,7 @@ vertical-align:middle;margin-left:5px}
     <h3>ตัวกรอง <span class="sub" id="preset"></span></h3>
 
     <div class="grp"><div class="gl">สูตรสำเร็จ</div><div class="chips">
+      <button class="btn" data-pre="mytrend" style="border-color:rgba(245,185,66,.5)">⭐ ไม้ Trend ของผม</button>
       <button class="btn" data-pre="trend">หุ้นแรงตามเทรนด์</button>
       <button class="btn" data-pre="base">ฐานแน่น จ่อเบรก</button>
       <button class="btn" data-pre="bo">เพิ่งเบรกพร้อมวอลุ่ม</button>
@@ -189,8 +190,12 @@ const FILT={
   dd:   r=>r.fh!=null&&r.fh<-25
 };
 const PRESETS={
+  /* ⭐ 25 ธ.ค. 2026 — เกณฑ์เปิดไม้ Trend ตาม Rulebook: ตามเทรนด์เท่านั้น ไม่สวน
+     ผ่าน Trend Template ครบ 8 + ยืนเหนือ MA50 + จ่อ/ทะลุ pivot = จุดเข้าที่ stop -8% ยังสมเหตุผล */
+  mytrend:['ttf','above50','np'],
   trend:['ttf','up200'], base:['vcp','np'], bo:['bo','vu'], rev:['os','bc'], clear:[]
 };
+
 
 /* ---------- โหลดผลสแกนจากไฟล์ ---------- */
 async function loadFile(){
@@ -302,7 +307,10 @@ function statusBox(){
   return gate+s;
 }
 /* VI (Rulebook v1.0 ข้อ 3) — หุ้นซ้ำกับ VI ต้องบันทึกแยก */
-const VI=new Set('NVDA LLY TSM GOOGL O PLTR ABBV META AVGO SCHG ARM TSLA HIMS'.split(' '));
+/* 25 ธ.ค. 2026 — เดิมพิมพ์รายชื่อฝังไว้ตรงนี้ แก้ wl.js แล้วหน้านี้ไม่ตาม
+   อ่านจากไฟล์กลางก่อน (โหลดท้ายหน้า จึงอ่านตอนวาดตาราง ไม่ใช่ตอนตั้งค่า) */
+let VI=new Set('NVDA LLY TSM GOOGL O PLTR ABBV META AVGO SCHG ARM TSLA HIMS'.split(' '));
+function syncVI(){ try{ if(window.WL){ const a=WL.get(); if(a&&a.length)VI=new Set(a) } }catch(e){} }
 /* ไม้ paper: ทุน $1,000 · เสี่ยง 1% = $10 · stop −8% (ถ้าใต้ฐานใกล้กว่าให้ใช้ใต้ฐาน) · เพดาน $250/ตัว */
 const PAPER={cap:1000,risk:10,stopPct:0.08,max:250};
 function plan(r){
@@ -370,6 +378,7 @@ function pass(r){
   return true;
 }
 function render(){
+  syncVI();
   document.getElementById('status').innerHTML=statusBox();
   document.querySelectorAll('[data-f]').forEach(b=>
     b.classList.toggle('on',ON.has(b.dataset.f)));
@@ -429,5 +438,6 @@ document.getElementById('bFile').onclick=loadFile;
 document.getElementById('bBrowser').onclick=scanBrowser;
 loadFile();
 </script>
+<script src="wl.js?v=20261225"></script>
 <script src="theme.js?v=20261112f"></script>
 </body></html>

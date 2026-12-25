@@ -341,7 +341,11 @@ function render(){
   document.getElementById('status').innerHTML=st;
 
   /* --- คำนวณทุกธีม --- */
-  const all=THEMES.map(build);
+  syncMine();
+  const all=THEMES.map(build).map(x=>{
+    x.mine=x.t.s.filter(y=>MINE.has(y)).length;   /* ถือกี่ตัวในธีมนี้ */
+    return x;
+  });
   const ok=all.filter(x=>!x.thin);
 
   /* --- ธีมนำ/ตาม --- */
@@ -360,7 +364,7 @@ function render(){
     +box('นำใน 3 เดือน',by('c63',-1),'c63');
 
   /* --- ตาราง --- */
-  const FS=[['all','ทุกธีม'],['strong','ธีมที่แข็ง'],['weak','ธีมที่อ่อน'],['sig','มีสัญญาณเบรก']];
+  const FS=[['all','ทุกธีม'],['mine','⭐ ธีมที่ผมถือ'],['strong','ธีมที่แข็ง'],['weak','ธีมที่อ่อน'],['sig','มีสัญญาณเบรก']];
   document.getElementById('chips').innerHTML=FS.map(f=>
     '<button class="btn'+(FILT===f[0]?' on':'')+'" data-fl="'+f[0]+'">'+f[1]+'</button>').join('');
   const q=document.getElementById('q').value.trim().toUpperCase();
@@ -370,6 +374,7 @@ function render(){
       if(!hit)return false;
     }
     if(x.thin)return FILT==='all';
+    if(FILT==='mine')return x.t.s.some(y=>MINE.has(y));
     if(FILT==='strong')return x.above50!=null&&x.above50>=60&&x.c21!=null&&x.c21>0;
     if(FILT==='weak')return x.above50!=null&&x.above50<=35;
     if(FILT==='sig')return x.sig>0;
@@ -387,7 +392,7 @@ function render(){
 
   const C=[['n','ธีม'],['c5','1 สัปดาห์'],['c21','1 เดือน'],['c63','3 เดือน'],
     ['c252','1 ปี'],['rs','RS เฉลี่ย'],['above50','ยืนเหนือ MA50'],
-    ['strong','RS ≥ 70'],['sig','สัญญาณ'],['nMem','สมาชิก']];
+    ['strong','RS ≥ 70'],['sig','สัญญาณ'],['mine','ของผม'],['nMem','สมาชิก']];
   document.getElementById('tbl').innerHTML= L.length
     ? '<table><thead><tr>'+C.map(c=>'<th data-k="'+c[0]+'" class="'
       +(SORT.k===c[0]?'srt':'')+'">'+c[1]+(SORT.k===c[0]?(SORT.d<0?' ▼':' ▲'):'')
@@ -395,7 +400,7 @@ function render(){
       +L.map(x=>{
         if(x.thin)return '<tr><td><div class="nmcell"><span class="ar"></span>'
           +'<span class="ic">'+x.t.i+'</span><b>'+esc(x.t.n)+'</b></div></td>'
-          +'<td colspan="8" class="fl" style="text-align:left">'
+          +'<td colspan="9" class="fl" style="text-align:left">'
           +'ข้อมูลไม่พอ — มีสมาชิกแค่ '+x.nMem+' ตัวจาก '+x.t.s.length
           +' (ต้องการอย่างน้อย '+MINMEM+')</td>'
           +'<td class="mono fl">'+x.nMem+'/'+x.t.s.length+'</td></tr>';
@@ -409,13 +414,14 @@ function render(){
           +'<td>'+pbar(x.above50)+'</td>'
           +'<td>'+pbar(x.strong)+'</td>'
           +'<td class="mono">'+(x.sig?'<span class="tag t-vcp">'+x.sig+'</span>':'<span class="fl">—</span>')+'</td>'
+          +'<td class="mono">'+(x.mine?'<b style="color:var(--gold)">'+x.mine+'</b>':'<span class="fl">—</span>')+'</td>'
           +'<td class="mono fl">'+x.nMem+'/'+x.t.s.length+'</td></tr>';
         if(open){
           const mm=x.mem.slice().sort((a,b)=>(b.rs??-1)-(a.rs??-1));
-          h+='<tr class="mem"><td colspan="10"><div class="inner">'
+          h+='<tr class="mem"><td colspan="11"><div class="inner">'
             +'<table><thead><tr><th>หุ้น</th><th>ราคา</th><th>1 สัปดาห์</th><th>1 เดือน</th>'
             +'<th>3 เดือน</th><th>RS</th><th>เหนือ MA50</th><th>สัญญาณ</th></tr></thead><tbody>'
-            +mm.map(m=>'<tr><td><b>'+esc(m.s)+'</b></td>'
+            +mm.map(m=>'<tr><td><b>'+esc(m.s)+'</b>'+(MINE.has(m.s)?' <span title="ถืออยู่ในพอร์ต VI" style="color:var(--gold)">★</span>':'')+'</td>'
               +'<td class="mono">'+nm(m.c)+'</td>'
               +'<td class="mono '+cl2(m.c5)+'">'+pc(m.c5)+'</td>'
               +'<td class="mono '+cl2(m.c21)+'">'+pc(m.c21)+'</td>'
@@ -449,6 +455,10 @@ function render(){
     +'หน้านี้เป็นเครื่องมือสำรวจ ไม่ใช่คำแนะนำการลงทุน';
 }
 let FILT='all';
+/* 25 ธ.ค. 2026 — หน้านี้เคยไม่รู้ว่าผู้ใช้ถืออะไร ต้องมานั่งไล่เทียบเอง
+   ทั้งที่ระบบ strike (แกน 9 ตัว ครบ 2 strike = ย้ายไปดาวเทียม) ต้องใช้ข้อมูลนี้ตรง ๆ */
+let MINE=new Set();
+function syncMine(){ try{ if(window.WL){const a=WL.get(); if(a&&a.length)MINE=new Set(a)} }catch(e){} }
 
 document.getElementById('tbl').addEventListener('click',e=>{
   const th=e.target.closest('th');
@@ -468,5 +478,6 @@ document.getElementById('bLoad').onclick=loadFile;
 document.getElementById('bBrowser').onclick=scanBrowser;
 loadFile();
 </script>
+<script src="wl.js?v=20261225"></script>
 <script src="theme.js?v=20261112f"></script>
 </body></html>
