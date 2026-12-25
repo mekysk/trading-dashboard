@@ -440,7 +440,7 @@ document.getElementById('bLoad').onclick=load;
 try{const c=JSON.parse(localStorage.getItem(KEY));
   if(c&&Date.now()-c.t<18*3600*1000)DATA=c}catch(e){}
 loadBrief().then(render);
-thaiBox();
+paintThai();
 /* แคชราคาหมดอายุทุก 18 ชม. = ทุกเช้าต้องกดปุ่มเองก่อนถึงจะเห็นอะไร
    หน้านี้มีไว้อ่านตอนเช้าโดยเฉพาะ จึงให้มันดึงเองตั้งแต่เปิด ไม่ต้องสั่ง */
 if(!DATA) load();
@@ -613,13 +613,16 @@ async function loadNews(){
 /* เงินบาท + ทองคำไทย — ยกสูตรมาจาก market.html ที่ตัดออกจากเมนู 25 ธ.ค. 2026
    คุณซื้อทองผ่าน YLG เป็นเงินบาท แต่ทั้งกระดานบอกแค่ราคาสปอตดอลลาร์
    สูตร: spot ÷ 31.1035 กรัม/ออนซ์ × 15.244 กรัม/บาททอง × ความบริสุทธิ์ 96.5% × อัตราแลกเปลี่ยน */
-async function thaiBox(){
+async function paintThai(){
   const el=document.getElementById('thaiBox'); if(!el)return;
   let fx=null,src='';
-  try{const r=await fetch('https://api.frankfurter.app/latest?from=USD&to=THB',{cache:'no-store'});
-    if(r.ok){const j=await r.json(); if(j&&j.rates&&isFinite(j.rates.THB)){fx=j.rates.THB;src='Frankfurter'}}}catch(e){}
-  if(fx==null){try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});
-    if(r.ok){const j=await r.json(); if(j&&j.rates&&isFinite(j.rates.THB)){fx=j.rates.THB;src='er-api'}}}catch(e){}}
+  /* er-api มาก่อน — frankfurter.app ถูกบล็อกจากเครื่องผู้ใช้ (ทดสอบ 25 ธ.ค. 2026 ไม่ผ่าน) */
+  try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});
+    if(r.ok){const j=await r.json(); if(j&&j.rates&&isFinite(j.rates.THB)){fx=j.rates.THB;src='er-api'}}}catch(e){}
+  if(fx==null){try{const r=await fetch('https://api.frankfurter.app/latest?from=USD&to=THB',{cache:'no-store'});
+    if(r.ok){const j=await r.json(); if(j&&j.rates&&isFinite(j.rates.THB)){fx=j.rates.THB;src='Frankfurter'}}}catch(e){}}
+  if(fx==null){const el2=document.getElementById('thaiBox');
+    if(el2)el2.innerHTML='<div class="ld">ดึงอัตราแลกเปลี่ยนไม่สำเร็จ — ทั้งสองแหล่งไม่ตอบ</div>';}
   let xau=null,xd='';
   try{const r=await fetch(PXB+'xauusd.json',{cache:'no-store'});
     if(r.ok){const d=await r.json(); xau=d.c[d.c.length-1]; xd=d.d[d.d.length-1]}}catch(e){}
