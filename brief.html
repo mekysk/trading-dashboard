@@ -321,10 +321,12 @@ function renderClock(){
 function render(){
   renderClock();
   if(!DATA){
+    /* 25 ธ.ค. 2026 — เดิมบรรทัดนี้ล้างบทสรุปข่าวทิ้งด้วย ทั้งที่บทสรุปมาคนละทางกับราคา
+       (loadBrief อ่าน brief-latest.json เสร็จแล้ว แต่ render มาเขียนทับว่า "ยังไม่มีข้อมูล")
+       ผลคือเปิดหน้ามาตอนเช้าเห็นหน้าว่างทั้งที่ของมาถึงแล้ว */
     document.getElementById('kpis').innerHTML=
-      '<div class="ld" style="grid-column:1/-1">กด <b>↻ ดึงข้อมูล</b> มุมขวาบนเพื่อเริ่ม</div>';
-    document.getElementById('briefBody').innerHTML='<div class="ld">ยังไม่มีข้อมูล</div>';
-    document.getElementById('wl').innerHTML='<div class="ld">—</div>';
+      '<div class="ld" style="grid-column:1/-1">กำลังดึงราคา…</div>';
+    document.getElementById('wl').innerHTML='<div class="ld">กำลังดึงราคา…</div>';
     return;
   }
   const D=DATA.data;
@@ -433,6 +435,9 @@ document.getElementById('bLoad').onclick=load;
 try{const c=JSON.parse(localStorage.getItem(KEY));
   if(c&&Date.now()-c.t<18*3600*1000)DATA=c}catch(e){}
 loadBrief().then(render);
+/* แคชราคาหมดอายุทุก 18 ชม. = ทุกเช้าต้องกดปุ่มเองก่อนถึงจะเห็นอะไร
+   หน้านี้มีไว้อ่านตอนเช้าโดยเฉพาะ จึงให้มันดึงเองตั้งแต่เปิด ไม่ต้องสั่ง */
+if(!DATA) load();
 render();
 setInterval(renderClock,30000);
 </script>
@@ -501,6 +506,11 @@ function rows(list,box,isSat){
     }
     /* บรรทัดราคารับไม้แรก — ต่อท้ายช่องสถานะ ไม่แย่งที่กับข่าว */
     const tg=TGT[t];
+    if(!tg && TG_SAT.indexOf(t)>=0 && Object.keys(TGT).length){
+      const q=document.createElement('span'); q.className='t1 exp';
+      q.textContent='ไม่ตั้งราคารับ — เก็งกำไรซื้อครั้งเดียว ห้ามถัวขาลง';
+      sEl.appendChild(q);
+    }
     if(tg && isFinite(tg.target)){
       const last=PX[t], line=document.createElement('span');
       const expired = tg.expires && tg.expires < new Date().toISOString().slice(0,10);

@@ -772,8 +772,13 @@ async function holdingsNews(items){
     const title=String(t||'');
     if(JUNK.test(title) || title.replace(/[^a-zA-Z0-9ก-๙]/g,'').length<12) return;
     if(re && !re.test(title)) return;      /* ไม่ได้พูดถึงบริษัทนี้ ไม่ใช่ข่าวของมัน */
-    const k=norm(title);
-    if(!k || list.some(x=>norm(x.t)===k)) return;
+    /* ตัดหน้าราคาหุ้นของ Yahoo/Investing ที่ไม่ใช่ข่าว หลุดมาทาง RSS ประจำ */
+    if(/stock price, news, quote|quote and history|stock quote$/i.test(title)) return;
+    /* หัวข้อเดียวกันจากคนละสำนักข่าว = ข่าวเดียวกัน (เจอจริง: ARM ขึ้นซ้ำสองบรรทัดจาก
+       Yahoo กับ Zacks) จึงตัดท้าย " - ชื่อสำนัก" ออกก่อนเทียบว่าซ้ำไหม */
+    const bare=t=>norm(String(t||'').replace(/\s+-\s+[^-]{2,40}$/,''));
+    const k=bare(title);
+    if(!k || list.some(x=>bare(x.t)===k)) return;
     list.push({t:title.slice(0,160), u:u||'', src:src||''});
     bySym.set(sym,list);
   };
