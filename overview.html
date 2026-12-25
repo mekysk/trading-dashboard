@@ -25,6 +25,7 @@ iframe{display:block;width:100%;border:0;height:calc(100vh - 54px);background:va
 <header><div class="hbar">
   <div class="logo">TRADING <span>DASHBOARD</span></div>
   <div class="tabs" id="tabs">
+    <button class="btn" data-p="macro.html">🧭 ระบอบ · เพดานพอร์ต</button>
     <button class="btn" data-p="breadth.html">📊 Breadth</button>
     <button class="btn" data-p="heatmap.html">🔥 Heat Map</button>
     <button class="btn" data-p="sentiment.html">😨 กลัว · โลภ</button>
@@ -45,7 +46,7 @@ iframe{display:block;width:100%;border:0;height:calc(100vh - 54px);background:va
   }
   tabs.forEach(function(b){ b.onclick=function(){ show(b.dataset.p); }; });
   var h=location.hash.slice(1), ok=[].some.call(tabs,function(b){return b.dataset.p===h;});
-  show(ok?h:'breadth.html');
+  show(ok?h:'macro.html');
 })();
 </script>
 <script src="theme.js?v=20261112f"></script>
