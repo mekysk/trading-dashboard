@@ -675,6 +675,57 @@ function seedBanner(){
     +'ต้องกรอกเองจาก FRED / ISM / CME FedWatch ที่ <b>แกน 1</b> ด้านล่าง แล้วกดบันทึก '
     +'(ดึงอัตโนมัติไม่ได้ FRED ไม่เปิดให้เบราว์เซอร์เรียกตรง ๆ)';
 }
+
+/* 25 ธ.ค. 2026 — Tech Gate กับ VIX ในทริปไวร์เคยต้องกรอกมือ ทั้งที่ราคาอยู่ในระบบแล้ว
+   (สาขา data ของ repo มีแท่งรายวันครบ) จึงคิด MA200 ให้เลย เหลือแค่กดรับค่า
+   ไม่เขียนทับเอง เพราะเจ้าของหน้าอาจใช้เกณฑ์ TECH ของตัวเองจากชีต */
+const PXB='https://raw.githubusercontent.com/mekysk/trading-dashboard/data/px/';
+const PXMAP={stocks:'idx-spx',gold:'xauusd',btc:'btcusd'};
+let PXMA=null;
+async function loadPxMA(){
+  const out={};
+  try{
+    for(const a of ['stocks','gold','btc']){
+      const r=await fetch(PXB+PXMAP[a]+'.json',{cache:'no-store'}); if(!r.ok)continue;
+      const d=await r.json(), c=d.c; if(!c||c.length<200)continue;
+      const ma=c.slice(c.length-200).reduce((x,y)=>x+y,0)/200;
+      out[a]={px:c[c.length-1], ma:ma, y:c[c.length-1]>ma, asof:d.d[d.d.length-1]};
+    }
+    const rv=await fetch(PXB+'idx-vix.json',{cache:'no-store'});
+    if(rv.ok){const dv=await rv.json(); out.vix={px:dv.c[dv.c.length-1], asof:dv.d[dv.d.length-1]}}
+  }catch(e){}
+  PXMA=Object.keys(out).length?out:null;
+  paintTechAuto();
+}
+function paintTechAuto(){
+  const el=document.getElementById('techAuto'); if(!el)return;
+  if(!PXMA){el.innerHTML='<div class="sub">ดึงราคามาคิด MA200 ไม่สำเร็จ — กรอก Tech Gate เองไปก่อน</div>';return}
+  const nm={stocks:'US Stocks',gold:'ทองคำ',btc:'Bitcoin'};
+  const f=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
+  let diff=false, rows='';
+  ['stocks','gold','btc'].forEach(a=>{
+    const d=PXMA[a]; if(!d)return;
+    const sug=d.y?'Y':'N'; if(String(S.tech[a]||'N').toUpperCase()!==sug)diff=true;
+    rows+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;margin:2px 0">'
+      +'<b style="min-width:90px">'+nm[a]+'</b>'
+      +'<span class="mono">'+f(d.px)+'</span>'
+      +'<span class="sub">MA200 '+f(d.ma)+'</span>'
+      +'<b style="color:var(--'+(d.y?'up':'dn')+')">'+(d.y?'เหนือเส้น → Y':'ใต้เส้น → N')+'</b></div>';
+  });
+  const vx=PXMA.vix?('<div class="sub" style="margin-top:6px">VIX ปิดล่าสุด <b class="mono">'+f(PXMA.vix.px)
+    +'</b> (ช่องทริปไวร์กรอกไว้ '+(S.trip.vix??'—')+')</div>'):'';
+  el.innerHTML='<div class="warnbox" style="background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.35);color:var(--tx)">'
+    +'<b>คำนวณจากราคาจริง ณ '+((PXMA.stocks||PXMA.gold||{}).asof||'—')+'</b> — เกณฑ์ ราคาเหนือ MA200'
+    +'<div style="margin-top:6px">'+rows+'</div>'+vx
+    +'<button class="btn go" id="techApply" style="margin-top:8px">'
+    +(diff?'ใช้ค่าที่คำนวณนี้':'ตรงกับที่กรอกไว้แล้ว')+'</button></div>';
+  const b=document.getElementById('techApply');
+  if(b)b.onclick=()=>{
+    ['stocks','gold','btc'].forEach(a=>{if(PXMA[a])S.tech[a]=PXMA[a].y?'Y':'N'});
+    if(PXMA.vix)S.trip.vix=Math.round(PXMA.vix.px*100)/100;
+    save();render();
+  };
+}
 function render(){
   const R=computeAll(S);
   document.getElementById('upd').textContent='อัปเดต '+S.date;
@@ -776,6 +827,7 @@ function render(){
   renderVal();
   renderAB();
   seedBanner();
+  paintTechAuto();
   renderSI();
   buildInputs(R);
 }
@@ -982,9 +1034,10 @@ function buildInputs(R){
       +'<option'+(S.tech[a]==='Y'?' selected':'')+'>Y</option></select></td>'
       +'<td><input class="n" type="number" step="any" data-w="'+a+'" value="'+S.maxW[a]+'"></td></tr>').join('')
     +'</tbody></table></div>'
-    +'<div class="sub" style="margin-top:8px;line-height:1.7">คะแนนพื้นฐานและ Tech Gate ยังต้องกรอกเอง '
+    +'<div id="techAuto" style="margin-top:10px"></div>'
+    +'<div class="sub" style="margin-top:8px;line-height:1.7">คะแนนพื้นฐานยังต้องกรอกเอง '
     +'เพราะต้องดูงบ/คลื่น/โครงสร้างราคาจากชีท FUNDAMENTAL และ TECH ในไฟล์ของคุณ '
-    +'ระบบนี้รับผลลัพธ์มาคำนวณต่อให้</div>';
+    +'ส่วน Tech Gate ระบบคำนวณให้ได้แล้วจากราคาจริง (กล่องด้านบน)</div>';
 
   ['stocks','gold','btc'].forEach(a=>{
     h2+='<div class="gtitle">แกน 5 — Sentiment: '+ASSET[a]+'</div>'
@@ -1057,6 +1110,7 @@ function init(){
     try{localStorage.setItem(LOGKEY,JSON.stringify(log.slice(-200)))}catch(e){}
     alert('บันทึกลง LOG แล้ว (ทั้งหมด '+log.length+' รายการ)\nกดส่งออกเพื่อเก็บเป็นไฟล์');};
   render();
+  loadPxMA();   /* ดึงราคามาคิด MA200 ให้ Tech Gate — ทำหลังวาดหน้าเสร็จ ไม่ขวางการแสดงผล */
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 </script>
