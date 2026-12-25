@@ -133,6 +133,10 @@ if(!fired && prev.fired)
     +'กลับมาใช้เพดานตามปกติ เปิดหน้า Macro ดูโหมดเติมเงินงวดนี้');
 if(vixWarn && !prev.vixWarn)
   msgs.push('⚠ VIX ปิดที่ '+vix.v+' (เกิน 30)\nไม่ใช่ตัวตัดวงจร แต่ให้ทบทวนด้วยมือ ลดขนาดไม้ใหม่ลง');
+if(process.env.TRIP_TEST==='1')
+  msgs.push('🧪 ทดสอบสายเตือนทริปไวร์ของหน้า Macro\nสถานะจริงตอนนี้: HY OAS เปลี่ยน '
+    +(oasChg>=0?'+':'')+oasChg+' bp ใน 1 เดือน · VIX '+(vix?vix.v:'—')
+    +'\nยังไม่มีสัญญาณตัดวงจร — ข้อความนี้ส่งเพราะกดทดสอบเท่านั้น');
 if(msgs.length && process.env.TG_BOT_TOKEN && process.env.TG_CHAT_ID){
   for(const m of msgs){
     try{
