@@ -469,11 +469,31 @@ function render(){
     : '<div class="ld">ดึงข้อมูลไม่สำเร็จ</div>';
 }
 
+
+/* 25 ธ.ค. 2026 — เดิมต้องกดปุ่ม ↻ เองทุกครั้งที่แคช 18 ชม. หมด
+   พอหน้านี้ถูกฝังในแท็บ "กลัว·โลภ·เงินไหล" ปุ่มนั้นถูกซ่อน เลยไม่มีทางกดได้เลย */
+function stampTime(){
+  let el=document.getElementById('dataStamp');
+  if(!el){
+    el=document.createElement('div'); el.id='dataStamp'; el.className='sub';
+    el.style.cssText='margin:0 0 10px;padding:7px 11px;border:1px solid var(--line);'
+      +'border-radius:8px;background:var(--bg2);display:inline-block';
+    const m=document.querySelector('main'); if(m)m.insertBefore(el,m.firstChild);
+  }
+  if(!D||!D.t){el.textContent='ยังไม่มีข้อมูล — กำลังดึง…';return}
+  const d=new Date(D.t);
+  const asof=(D.data&&D.data.asof)?D.data.asof:null;
+  el.innerHTML='🕒 ดึงข้อมูลเมื่อ <b>'+d.toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})+'</b>'
+    +(asof?' · ราคาปิดถึงวันที่ <b>'+asof+'</b>':'')
+    +' <span style="color:var(--tx3)">· แคชไว้ 18 ชม. แล้วดึงใหม่เอง</span>';
+}
+
 document.getElementById('bLoad').onclick=load;
 try{const c=JSON.parse(localStorage.getItem(CKEY));
   if(c&&Date.now()-c.t<18*3600*1000)D=c}catch(e){}
 if(D)compute();
-render();
+render(); stampTime();
+if(!D) load().then(stampTime);
 </script>
 <script>
 /* กรอบ "เงินไหลไปไหน" ต้องสูงเท่าเนื้อหาจริง ไม่งั้นจะมีสกรอลซ้อนสกรอล อ่านยาก
