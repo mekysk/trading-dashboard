@@ -1,35 +1,36 @@
 {
-  "ranAt": "2026-12-25T03:23:23.191Z",
+  "ranAt": "2026-12-26T06:32:15.705Z",
   "ok": true,
   "model": "gemini-3.5-flash-lite",
   "grounded": false,
-  "articlesRead": 9,
+  "articlesRead": 5,
   "articlesFailed": [],
-  "citedUrls": 9,
+  "citedUrls": 5,
   "modelsFailed": [
     "gemini-3.8-flash+search: HTTP 429 — {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \",\n ",
     "gemini-3.8-flash: HTTP 503 — {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
   ],
-  "chars": 2469,
+  "chars": 2580,
   "paragraphs": 5,
-  "headlines": 68,
+  "headlines": 48,
   "prices": 7,
   "qualityWarnings": [
-    "มีตัวเลขเปอร์เซ็นต์แค่ 0 ตัว ถือว่าบางไป"
+    "มีตัวเลขเปอร์เซ็นต์แค่ 0 ตัว ถือว่าบางไป",
+    "มีตัวอักษรต่างภาษาหลุดมา 2 ตัว: 美元"
   ],
   "feedsOk": [
-    "CNBC Markets (1)",
-    "CNBC Top (12)",
-    "CNBC Finance (2)",
+    "CNBC Markets (0)",
+    "CNBC Top (6)",
+    "CNBC Finance (0)",
     "MarketWatch Top (10)",
     "Investing หุ้น (10)",
-    "Investing โภคภัณฑ์ (10)",
-    "Investing ค่าเงิน (6)",
-    "Investing คริปโต (5)",
+    "Investing โภคภัณฑ์ (7)",
+    "Investing ค่าเงิน (2)",
+    "Investing คริปโต (1)",
     "Federal Reserve (12)"
   ],
   "feedsFailed": [
     "CoinDesk: HTTP 429"
   ],
-  "elapsed": "12.3s"
+  "elapsed": "10.6s"
 }
