@@ -1,17 +1,6 @@
 {
-  "generated": "2026-12-20T19:20:00+07:00",
+  "generated": "2026-12-27T19:05:00+07:00",
   "earnings": [
-    {
-      "sym": "CRM",
-      "period": "Q3 FY27",
-      "date": "2026-12-02",
-      "when": "amc",
-      "eps": 4.14,
-      "epsEst": 3.45,
-      "rev": 11630,
-      "revEst": 11460,
-      "src": "https://stockanalysis.com/news/crm-q3-fy2027-earnings-weak-forecast/"
-    },
     {
       "sym": "AVGO",
       "period": "Q4 FY26",
@@ -46,6 +35,28 @@
       "src": "https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/"
     },
     {
+      "sym": "JPM",
+      "period": "Q4 2026",
+      "date": "2027-01-14",
+      "when": "bmo",
+      "eps": null,
+      "epsEst": 5.92,
+      "rev": null,
+      "revEst": 50950,
+      "src": "https://www.earningswhispers.com/stocks/JPM"
+    },
+    {
+      "sym": "UNH",
+      "period": "Q4 2026",
+      "date": "2027-01-15",
+      "when": "bmo",
+      "eps": null,
+      "epsEst": 2.43,
+      "rev": null,
+      "revEst": 112540,
+      "src": "https://www.earningswhispers.com/stocks/unh"
+    },
+    {
       "sym": "NFLX",
       "period": "Q4 2026",
       "date": "2027-01-21",
@@ -58,13 +69,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2026-12-04",
-      "cat": "macro",
-      "title": "ตัวเลขจ้างงานนอกภาคเกษตรสหรัฐฯ (NFP) เดือน พ.ย.",
-      "impact": "high",
-      "src": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
-    },
     {
       "date": "2026-12-09",
       "cat": "macro",
@@ -157,11 +161,39 @@
       "src": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
     },
     {
+      "date": "2027-01-22",
+      "cat": "macro",
+      "title": "ธนาคารกลางญี่ปุ่น (BOJ) ประกาศนโยบาย (ประชุม 21-22 ม.ค.)",
+      "impact": "med",
+      "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+    },
+    {
       "date": "2027-01-27",
       "cat": "macro",
       "title": "FOMC ประกาศดอกเบี้ย + แถลงข่าว (ประชุม 26-27 ม.ค.)",
       "impact": "high",
       "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+      "date": "2027-01-28",
+      "cat": "macro",
+      "title": "เงินเฟ้อ PCE เดือน ธ.ค. (ดัชนีที่เฟดใช้อ้างอิง)",
+      "impact": "high",
+      "src": "https://www.bea.gov/news/schedule/next-year"
+    },
+    {
+      "date": "2027-01-28",
+      "cat": "macro",
+      "title": "GDP สหรัฐฯ Q4 2026 (ประมาณการครั้งแรก)",
+      "impact": "med",
+      "src": "https://www.bea.gov/news/schedule/next-year"
+    },
+    {
+      "date": "2027-02-04",
+      "cat": "macro",
+      "title": "ECB ประชุมประกาศดอกเบี้ย + แถลงข่าว",
+      "impact": "med",
+      "src": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
     }
   ]
 }
