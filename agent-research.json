@@ -1,40 +1,43 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-25T11:31:20Z",
-  "status": "ok",
-  "headline": "หามา 13 เปิดอ่านจริง 5 เลือก 3 — เข้าเกณฑ์ใช้แค่ 1 ชิ้น (DCA vs ใส่ทีเดียว) อีก 2 เป็นเก็บ",
-  "found": 13,
+  "generated": "2026-12-28T11:33:41Z",
+  "status": "quiet",
+  "headline": "หามา 16 เปิดอ่านจริง 5 เลือก 3 — เข้าเกณฑ์ใช้ 0 ชิ้น ทั้งหมดได้ป้ายเก็บ · ล่า edge ยังปิด",
+  "found": 16,
   "items": [
     {
-      "t": "Dollar-Cost Averaging Versus Lump-Sum Investing in High-Inflation Periods",
-      "s": "ok",
-      "d": "ใช้ — สหรัฐ 1941-2025 · ในภาวะเงินเฟ้อปกติ ทยอยใส่แพ้ใส่ทีเดียว หุ้น -0.0153/-0.0381/-0.0684 ที่ 6/12/24 เดือน (p<0.001) · ภาวะเงินเฟ้อสูงฝั่งหุ้นไม่ผ่าน 5% (p 0.141/0.058/0.370) · กฎสลับตามเงินเฟ้อเสมอกับใส่ทีเดียว p=0.722 ไม่เอามาใช้ · https://www.mdpi.com/1911-8074/19/9/671"
+      "t": "Can We Stop the Backtest Yet? Anytime-Valid Promotion Tests for Adaptive Financial Research Agents",
+      "s": "info",
+      "d": "เก็บ — ดู p<.05 ซ้ำๆ ให้อัตราพลาดทั้งตระกูล 94.5% [93.6, 95.3] เทียบกับแบบกำหนดเส้นตายล่วงหน้า 0.0% และ Promote 0.0% · แบบกฎเกิดใหม่เรื่อยๆ 93.07% vs Promote 1.77% · เล่นย้อนตลาด มี.ค.2006-พ.ค.2026 ต้นทุน 5bp ปล่อยผ่าน 0 จาก 24 กฎ ขณะที่ประตู p ซ้ำๆ ปล่อยกฎกลับด้านที่ให้ -0.071% ต่อปี Sharpe -0.43 · เป็นกลไกปล่อยผ่านกลยุทธ์ใหม่ ได้ใช้เมื่อปลดล็อกล่า edge · https://arxiv.org/pdf/2611.03384"
     },
     {
-      "t": "Private investors and the emergence of neo-brokers: Does payment for order flow harm private investors?",
+      "t": "Empirical study of portfolio rebalancing strategies in the Chinese ETF market",
       "s": "info",
-      "d": "เก็บ — คำสั่ง 2.21 ล้านรายการ มิ.ย. 2020-มิ.ย. 2021 · ราคาดีกว่า Xetra 21.10% เท่ากัน 78.05% แย่กว่า 0.85% · ต้นทุนแฝง 0.052% ของมูลค่า แต่ส่วนต่างค่าธรรมเนียมเปิดเผยระหว่างโบรก 0.17-3.41 จุด% · Trade Republic ว่าจ้างเอง โบรกเดียว ปี 2021 · https://www.whu.edu/fileadmin/CONTENT/whu.edu/2_Faculty___Research/2.6_Finance___Accounting_Group/2.6.4_Chair_of_Empirical_Capital_Market_Research/Execution_Quality_Study.pdf"
+      "d": "เก็บ — Finance Research Letters 102 (2026) 110119 · พอร์ตสองสินทรัพย์จากกองทุนจีน 24,183 คู่ ม.ค.2015-พ.ค.2025 · ส่วนเกินต่อปีค่ากลาง 0.4490% ที่รอบ 5 วัน vs 0.3011% ที่รอบ 180 วัน (ห่าง 0.1479 จุด%) · ทดสอบต้นทุน 5/10/20 bp รอบ 25 วันทนทานสุด · เปิดได้แค่หน้า landing ตารางตรวจไม่ได้ และมองการปรับพอร์ตเป็นแหล่งส่วนเกิน คนละทางกับกรอบที่ใช้อยู่ · https://www.sciencedirect.com/science/article/abs/pii/S1544612326006471"
     },
     {
-      "t": "The investor timing gap in Spanish mutual funds",
+      "t": "Risk-Constrained Kelly for Mutually Exclusive Outcomes",
       "s": "info",
-      "d": "เก็บ — กองทุนสเปน 2,041 กอง 17,622 fund-year ปี 2008-2025 · ช่องว่างเฉลี่ย 0.203 จุด% ต่อปี มีนัยสำคัญ 15 จาก 18 ปี · กองของบริษัทลูกธนาคารกว้างกว่ากองอิสระ · เปิดได้แค่หน้า abstract ค่าสัมประสิทธิ์อ่านไม่ได้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6885263"
+      "d": "เก็บ — ข้อจำกัดคุมขาดทุนไม่เปลี่ยนว่าลงไม้ที่ผลลัพธ์ไหน เปลี่ยนแค่ว่าใส่เงินเท่าไร · ตัวอย่างเดียวในเปเปอร์ ไม้ 0.0909 ลดเหลือ 0.0606 ปลายทาง 1.1111 ลดเหลือ 1.0740 · ไม่มีตารางทดลอง ไม่มีตัวเลขการจำลองเลย และสมมติว่ารู้ความน่าจะเป็นแน่นอน ไม่แตะความคลาดเคลื่อนของค่าประมาณ · preprint ผู้เขียนคนเดียว · https://arxiv.org/pdf/2604.11577"
     }
   ],
   "extra": [
-    "Investor Behavioural Biases in Mutual Fund Investments — Singh & Baag, IIMK/WPS/673/FIN/2026/01 (ก.พ. 2026) · เปิดอ่านแล้ว ทิ้ง: แบบสอบถามสุ่มตามสะดวก n=245 วิเคราะห์ใน Excel ไม่รายงาน alpha ตัวเลขขัดกันเอง ไม่มีผลตอบแทนให้เทียบ · https://www.iimk.ac.in/uploads/publications/IIMKWPS673FIN202601.pdf",
-    "Bayesian Kelly Criterion with Parameter Uncertainty — Sukhov, SSRN 6195358 · เปิดได้แค่หน้า abstract ทิ้ง: ไม่มี peer review ไม่มีสังกัดสถาบัน คำอ้างลด drawdown 40-60% ตรวจกับตัวเปเปอร์ไม่ได้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6195358",
-    "Periodic Performance Evaluation, Rebalancing Costs, and Fund Risk Taking — arXiv 2612.39081 · เปิดไม่ได้ (โดนจำกัดอัตราการเรียกที่ arxiv.org สองครั้งติด) ไม่ได้อ่าน จึงไม่อ้างอะไร ควรลองใหม่รอบหน้า · https://arxiv.org/pdf/2612.39081",
-    "The Information-Survival Ratio: A Within-Strategy Diagnostic of Conditioning Overfit in Walk-Forward Backtests — SSRN 6905139 · ยังไม่ได้เปิด ตัดเพราะ index มีเครื่องมือวัด overfit ของ walk-forward อยู่แล้ว · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6905139",
-    "The GT-Score: A Robust Objective Function for Reducing Overfitting in Data-Driven Trading Strategies — JRFM 19(1), 60 · ยังไม่ได้เปิด ตัดเพราะเป็นฟังก์ชันจูนกลยุทธ์ เข้าข่ายของที่ล็อกไว้ · https://www.mdpi.com/1911-8074/19/1/60",
-    "Statistical Overfitting and Backtest Performance — Bailey et al. · ยังไม่ได้เปิด ตัดเพราะน่าจะซ้ำกับ deflated Sharpe และ backtest overfitting ของ Bailey ที่อยู่ใน index แล้ว · https://sdm.lbl.gov/oapapers/ssrn-id2507040-bailey.pdf",
-    "Conformal Kelly: Conformal Prediction Intervals as the Scale in Fractional Kelly Position Sizing — SSRN 7221760 · ยังไม่ได้เปิด ตัดเพราะต้องมีตัวทำนายผลตอบแทนก่อนถึงใช้ได้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7221760",
-    "Neo Brokers And PFOF (No. 23-01) — Maduch & Schiereck, TU Darmstadt · ยังไม่ได้เปิด ตัดเพราะซ้ำเรื่องกับชิ้นที่เลือกและข้อมูลเก่ากว่า · https://www.cofi.wi.tu-darmstadt.de/media/bwl6_unternehmensfinanzierung/1_medien_im_responsiven_design_cofi_rd/3_medien_forschung_cofi_rd/research_paper_series/No_23-01_Neo_Brokers_And_PFOF_Maduch_Schiereck.pdf",
-    "Mind the Gap 2026 (Morningstar) · ตัดเพราะ index มีบทวิเคราะห์ฉบับ 2026 อยู่แล้ว · https://www.morningstar.com/business/insights/research/mind-the-gap",
-    "A novel approach to trading strategy parameter optimization using double out-of-sample data — arXiv 2602.10785 · ซ้ำ มีใน index แล้ว",
-    "Quantifying Backtest Overfitting from Information Leakage — SSRN 7029819 · ซ้ำ มีใน index แล้ว",
-    "The Kelly Criterion with an Estimated Edge — Harry Crane · ซ้ำ มีใน index แล้ว",
-    "The \"Actual Retail Price\" of Equity Trades — Schwarz et al., Journal of Finance · ซ้ำ มีใน index แล้ว"
+    "On the hidden costs of passive investing — Iro Tasitsiomi, arXiv 2506.21775 (มิ.ย. 2025) · เปิดอ่านแล้ว ทิ้ง: ตัวเลขทั้งหมดมาจากพารามิเตอร์สมมติ (หุ้น 50 ดอลลาร์ ผันผวน 30% 10 วันทำการ) ไม่มีข้อมูลจริง ตัวเลขจริงที่อ้าง (ต้นทุนที่ราคาปิดสูงกว่าปกติ 67 bp · ตัวที่ถูกเพิ่มเข้าดัชนี +5.0% · ตัวที่ถูกถอด -7.2%) เป็นของเปเปอร์อื่น และข้อสรุปเป็นฝั่งผู้จัดการกองทุน ไม่ใช่ฝั่งคนถือ · https://arxiv.org/pdf/2506.21775",
+    "Household Finance in Retrospect and Prospect — Campbell (Harvard, NBER) & Ramadorai (LSE, Imperial), NBER w34621 (ม.ค. 2026) · เปิดอ่านแล้ว ทิ้ง: เป็นบทสำรวจวงการ ไม่มีงานเชิงประจักษ์ใหม่ และในส่วนที่อ่านได้ไม่มีตัวเลขต้นทุนซื้อขาย ค่าธรรมเนียม หรือช่องว่างผลตอบแทนเทียบเกณฑ์เลย · https://www.nber.org/system/files/working_papers/w34621/w34621.pdf",
+    "NBER w35262 (How Much and How Fast Do Investors Respond to Equity ...) · ดึงไฟล์ไม่สำเร็จ ขึ้น client error ไม่ได้อ่าน จึงไม่อ้างอะไร ควรลองผ่านหน้า abstract รอบหน้า · https://www.nber.org/system/files/working_papers/w35262/w35262.pdf",
+    "Periodic Performance Evaluation, Rebalancing Costs, and Fund Risk Taking — arXiv 2612.39081 · ถูกบล็อกเพราะคำขออนุญาตเปิดเว็บไม่ได้รับคำตอบ (รันอัตโนมัติ ไม่มีคนอยู่ตอบ) เป็นรอบที่สองที่เปิดไม่ได้ ต่อจาก 25 ธ.ค. · ยังค้าง · https://arxiv.org/abs/2612.39081",
+    "The Information-Survival Ratio: A Within-Strategy Diagnostic of Conditioning Overfit in Walk-Forward Backtests — SSRN 6905139 · ถูกบล็อกเพราะคำขออนุญาตเปิดเว็บไม่ได้รับคำตอบ ยังไม่เคยอ่าน ค้างมาจากรอบ 25 ธ.ค. · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6905139",
+    "AlgoXpert Alpha Research Framework: IS-WFA-OOS Protocol — arXiv 2603.09219 · ตัดก่อนเปิด เป็นกรอบค้นหา alpha เข้าข่ายของที่ล็อกไว้ · https://arxiv.org/html/2603.09219",
+    "Conformal Kelly: When Marginal Coverage Transfers and the Economics Do Not — arXiv 2608.01494 · ตัดก่อนเปิด ต้องมีตัวทำนายผลตอบแทนก่อนถึงใช้ได้ · https://arxiv.org/pdf/2608.01494",
+    "Suboptimal Household Investment — NBER w30848 · ตัดก่อนเปิด เป็นแผนออมเพื่อการศึกษา 529 ของสหรัฐ ไกลจากโครงพอร์ตที่ใช้อยู่ · https://www.nber.org/system/files/working_papers/w30848/revisions/w30848.rev3.pdf",
+    "Quantica timing gap research note (ก.ย. 2026) · ตัดก่อนเปิด เป็นเอกสารเผยแพร่ของกองทุนเอง ไม่มี peer review · https://www.belmontinvestments.com/cimg/file/articles/pdf/260930%20-%20quantica%20timing%20gap.pdf",
+    "Implementation Risk in Portfolio Backtesting — arXiv 2603.20319 · ซ้ำ มีใน index แล้ว",
+    "Measuring Longer-Horizon Leveraged ETF Performance — arXiv 2610.39097 · ซ้ำ มีใน index แล้ว",
+    "FX Financing Costs: CFDs vs Futures Pricing (CME Group 2026) · ซ้ำ มีใน index พร้อมบทความ CME อีกสองชิ้น",
+    "Equity Strategy Backtesting: Luck or Edge? (MinervaScore) — arXiv 2608.23808 · ซ้ำ มีใน index แล้ว",
+    "arXiv 2602.00080 · ซ้ำ มีใน index แล้ว",
+    "Mind the Gap 2026 หน้า landing ของ Morningstar · ซ้ำ index มีตัวรายงาน PDF จริงอยู่แล้ว",
+    "Risk-Constrained Kelly Gambling (Busseti, Ryu & Boyd) — arXiv 1603.06183 · ซ้ำ มีใน index แล้ว และเป็นงานต้นทางที่ชิ้นที่ 3 ต่อยอด"
   ],
-  "note": "เปิดอ่านจริง 5 ชิ้น (PDF เต็ม 2 · PDF บางส่วน 1 · หน้า abstract 2) · arXiv 2612.39081 เปิดไม่ได้เพราะโดนจำกัดอัตราการเรียก จึงไม่อ้างเนื้อหา · ตารางในเปเปอร์ที่เป็นรูปไม่ได้เอามาอ้าง · ล่า edge ยังปิดอยู่ (ไม่มีคำสั่งใหม่เป็นลายลักษณ์อักษรในสเปก · ทบทวนพร้อม Rulebook v1.2 วันที่ 27 ธ.ค. 2026) ไม่มีชิ้นไหนที่เสนอกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่"
+  "note": "0 ชิ้นเข้าเกณฑ์ใช้ จึงไม่เติมแถวใน research-log.md และไม่มีชิ้นไหนต้องย้ายเข้า 32_Literature ของ 2BRAIN · ล่า edge ยังปิดอยู่ ค้นทั้ง repo แล้วไม่พบไฟล์ Rulebook v1.2 และไม่มีคำสั่งใหม่เป็นลายลักษณ์อักษรในสเปก จึงถือว่าปิดตามเดิม ไม่มีชิ้นไหนที่เสนอกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ · เปิดอ่านจริง 5 ชิ้น (PDF บางส่วน 4 · หน้า landing 1) ชิ้นที่เปิดไม่ได้ไม่ได้อ้างเนื้อหาเลย · ของค้างสองชิ้น (arXiv 2612.39081 · SSRN 6905139) ถูกบล็อกเพราะคำขออนุญาตเปิดเว็บไม่มีคนอยู่ตอบ ยกยอดไปรอบหน้า · เนื้อหาเรื่องต้นทุน ภาษี และการเงินส่วนบุคคลเป็นข้อมูลจากงานวิจัย ไม่ใช่คำปรึกษาวิชาชีพ"
 }
