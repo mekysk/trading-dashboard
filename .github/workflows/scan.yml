@@ -72,7 +72,23 @@ jobs:
           git add scan.json scan-health.json px/latest.csv px/xauusd.csv breadth.csv
           if git diff --staged --quiet; then
             echo "ไม่มีอะไรเปลี่ยน"
-          else
-            git commit -m "สแกนหุ้น $(date -u +%Y-%m-%d)"
-            git push
+            exit 0
           fi
+          git commit -m "สแกนหุ้น $(date -u +%Y-%m-%d)"
+          # ------------------------------------------------------------
+          # 29 ธ.ค. 2026: เดิม push ครั้งเดียวแล้วจบ  ถ้ามีคอมมิตอื่นเข้า main
+          # ระหว่างที่สแกนทำงาน (เอเจนต์เช้าคอมมิตช่วง 23:29-01:12 UTC ทับ
+          # หน้าต่างของงานนี้พอดี) push จะถูกปฏิเสธ งานขึ้นสีแดง และผลสแกน
+          # ที่คำนวณเสร็จแล้วถูกทิ้งทั้งรอบ  เปลี่ยนเป็นลองใหม่พร้อม rebase
+          # ------------------------------------------------------------
+          for i in 1 2 3 4 5; do
+            if git push; then
+              echo "push สำเร็จรอบที่ $i"
+              exit 0
+            fi
+            echo "push ถูกปฏิเสธ รอบที่ $i — ดึงของใหม่มา rebase แล้วลองอีก"
+            sleep $((i * 5))
+            git pull --rebase --autostash origin main || exit 1
+          done
+          echo "::error::push ไม่สำเร็จหลังลอง 5 รอบ"
+          exit 1
