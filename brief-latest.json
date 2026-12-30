@@ -1,56 +1,44 @@
 {
-  "date": "2026-12-29",
-  "body": "ดัชนีตลาดหุ้นสหรัฐฯ ปิดลบทุกดัชนี โดย S&P 500 ปิดที่ 7,418.97 จุด ลดลง 0.16% Nasdaq ปิดที่ 25,090.63 จุด ลดลง 0.38% และ Dow Jones ปิดที่ 50,481.92 จุด ลดลง 0.11% ขณะที่ดัชนีความผันผวน VIX ปิดที่ 15.43 จุด เพิ่มขึ้น 4.12% ด้านหุ้นรายตัว Nvidia เผชิญข่าวทางการสิงคโปร์ตั้งข้อหาบริษัท Megaspeed อดีตลูกค้าของบริษัท ในคดีฟอกเงินจากการโอนเซิร์ฟเวอร์ขุมพลัง Nvidia จำนวน 576 เครื่อง มูลค่า 161.84 ล้านดอลลาร์สหรัฐ แบ่งเป็นเซิร์ฟเวอร์ Dell H800 มูลค่า 142.8 ล้านดอลลาร์สหรัฐ และ Asus H800 มูลค่า 19.04 ล้านดอลลาร์สหรัฐ ส่วนหุ้นรายตัวที่เคลื่อนไหวแรงที่สุด หุ้นกลุ่มอุตสาหกรรมนำและรั้งท้าย รวมถึงผลประกอบการรายบริษัทไม่พบข้อมูลในรอบนี้\n\nน",
+  "date": "2026-12-30",
+  "body": "ตลาดหุ้นสหรัฐฯ ปิดทำการซื้อขายโดยดัชนีหลักปรับตัวลดลงทั่วกระดาน โดย S&P 500 ปิดที่ 7,393.4 ลดลง 0.34% ดัชนี Nasdaq ปิดที่ 24,936.33 ลดลง 0.61% และ Dow Jones ปิดที่ 50,455.94 ลดลง 0.05% ขณะที่ดัชนีความผันผวน VIX ปิดที่ 15.55 เพิ่มขึ้น 0.78% บรรยากาศการซื้อขายเผชิญแรงกดดันจากความกังวลด้านความมั่นคงทางไซเบอร์ หลัง Google ยืนยันว่าแฮกเกอร์ใช้ข้อมูลรับรองของพนักงานเจาะระบบคลาวด์และขโมยโค้ดของโมเดลปัญญาประดิษฐ์ Gemini 4 Hydrogen และ Gemini 4 Carbon ในช่วงวันที่ 24 ถึง 25 ธันวาคมที่ผ่านมา\n\nภาคธุรกิจเทคโนโลยีและปัญญาประดิษฐ์มีความเคลื่อนไหวสำคัญ โดย Oracle ได้ทำสัญญาจัดหาเงินกู้สูงถึง 15,700 ล้านบาทจาก Broadcom ด้วยอัตราดอกเบี้ยคงที่ 5.5% เพื่อนำไปจัดซื้อชิปปัญญาประดิษฐ์รุ่น Jalapeño ของ OpenAI และนำมาปล่อยเช่าต่อ ขณะที่ Anthropic ยุติการทดสอบระบบป้องกันการฉ้อโกงของแอปพลิเคชัน Claude Desktop ซึ่งมีการเก็บข้อมูลอุปกรณ์ของผู้ใช้งานกลุ่มตัวอย่างระหว่างวันที่ 15 ถึง 27 ธันวาคม จนนำไปสู่เสียงวิพากษ์วิจารณ์ด้านความเป็นส่วนตัวจากผู้ใช้งาน\n\nตลาดสินค้าโภคภัณฑ์และสินทรัพย์ดิจิทัลเคลื่อนไหวในแดนลบ ราคาทองคำปิดที่ 3,564.2 ลดลง 1.08% ราคาน้ำมันดิบ WTI ปิดที่ 78.93 ลดลง 1.20% จากตัวเลขคลังสินค้าคงสำรองของสหรัฐฯ ที่ปรับตัวสูงขึ้น และ Bitcoin ปิดที่ 48,965.03 ลดลง 0.55% ท่ามกลางกระแสคาดการณ์ราคาสำหรับปี 2027 จากผู้เชี่ยวชาญในอุตสาหกรรมที่มีมุมมองกว้างตั้งแต่ 25,000 ถึง 150,000 ดอลลาร์ ประกอบกับแรงกดดันจากอัตราผลตอบแทนพันธบัตรกระทรวงการคลังที่ทรงตัวในระดับสูงและเงินทุนที่ไหลออกจากกองทุนซื้อขายแลกเปลี่ยน\n\nสถานการณ์ภูมิรัฐศาสตร์และเศรษฐกิจมหภาคยังคงสร้างแรงกระเพื่อม โดยประธานาธิบดีโดนัลด์ ทรัมป์ ระบุว่าสหรัฐฯ ดำเนินการโจมตีทางอากาศใส่สิ่งอำนวยความสะดวกทางทหารใกล้ท่าเรือฮافானாของคิวบาเมื่อวันจันทร์ที่ผ่านมา เนื่องจากโครงการโดรนและขีปนาวุธเป็นภัยคุกคาม ขณะที่เลขาธิการสหประชาชาติประณามการโจมตีดังกล่าว ด้านตลาดอสังหาริมทรัพย์สหรัฐฯ รายงานว่ายอดขายบ้านสร้างใหม่ในเดือนพฤศจิกายนลดลงเกือบ 26% เมื่อเทียบกับช่วงเดียวกันของปีก่อน ซึ่งเป็นระดับต่ำสุดในรอบ 4 ปี ขณะที่ราคาเฉลี่ยยังคงปรับตัวสูงขึ้น 2%\n\nมุมมอง: ทิศทางตลาดการลงทุนในระยะสั้นยังคงถูกกดดันจากความเสี่ยงด้านภูมิรัฐศาสตร์กรณีสหรัฐฯ ปฏิบัติการทางทหารในคิวบา รวมถึงความกังวลเชิงโครงสร้างด้านความปลอดภัยทางไซเบอร์ในกลุ่มเทคโนโลยีปัญญาประดิษฐ์ ขณะที่สินทรัพย์ปลอดภัยและสินทรัพย์เสี่ยงอย่างคริปโตเคอร์เรนซีและทองคำเผชิญแรงขายทำกำไรท่ามกลางสภาพแวดล้อมที่อัตราผลตอบแทนพันธบัตรและอัตราดอกเบี้ยยังคงสร้างความท้าทายต่อสินทรัพย์สภาพคล่องสูง",
   "sources": [
     {
-      "name": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-      "url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html"
+      "name": "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
+      "url": "https://www.cnbc.com/2026/12/30/bitcoin-price-predictions-2027.html"
     },
     {
-      "name": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
-      "url": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html"
+      "name": "China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
+      "url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html"
     },
     {
-      "name": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-      "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
-    },
-    {
-      "name": "From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
-      "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html"
-    },
-    {
-      "name": "Japan’s megabanks are betting billions on India’s credit boom",
-      "url": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html"
-    },
-    {
-      "name": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
-      "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html"
+      "name": "2026 was a pivotal year for prediction markets. What awaits them in 2027",
+      "url": "https://www.cnbc.com/2026/12/29/what-2027-has-in-store-for-prediction-markets.html"
     },
     {
       "name": "The housing market is still struggling, but prices keep rising. Here's why",
       "url": "https://www.cnbc.com/2026/12/28/the-housing-market-is-still-struggling-but-prices-keep-rising-heres-why.html"
     },
     {
-      "name": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
-      "url": "https://www.cnbc.com/2026/12/28/india-online-gaming-ban-us-prediction-markets-investors.html"
+      "name": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
+      "url": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html"
     },
     {
-      "name": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
-      "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html"
+      "name": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+      "url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html"
     },
     {
-      "name": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
-      "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html"
+      "name": "Google says attacker stole code of Gemini AI models in cyber breach",
+      "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
     },
     {
-      "name": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
-      "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html"
+      "name": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+      "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html"
     }
   ],
   "meta": {
-    "writtenBy": "github-actions/gemini-3.8-flash",
+    "writtenBy": "github-actions/gemini-3.5-flash-lite",
     "grounded": false,
-    "articlesRead": 11,
-    "headlines": 65
+    "articlesRead": 8,
+    "headlines": 66
   }
 }
