@@ -1,43 +1,44 @@
 {
   "agent": "research-scout",
-  "generated": "2026-12-28T11:33:41Z",
-  "status": "quiet",
-  "headline": "หามา 16 เปิดอ่านจริง 5 เลือก 3 — เข้าเกณฑ์ใช้ 0 ชิ้น ทั้งหมดได้ป้ายเก็บ · ล่า edge ยังปิด",
-  "found": 16,
+  "generated": "2026-12-30T11:31:43Z",
+  "status": "ok",
+  "headline": "หามา 20 เปิดอ่านจริง 4 เลือก 3 — เข้าเกณฑ์ใช้ 1 ชิ้น (AI ช่วยคิดทำให้เลิกนิ่งเฉย) · ล่า edge ยังปิด",
+  "found": 20,
   "items": [
     {
-      "t": "Can We Stop the Backtest Yet? Anytime-Valid Promotion Tests for Adaptive Financial Research Agents",
-      "s": "info",
-      "d": "เก็บ — ดู p<.05 ซ้ำๆ ให้อัตราพลาดทั้งตระกูล 94.5% [93.6, 95.3] เทียบกับแบบกำหนดเส้นตายล่วงหน้า 0.0% และ Promote 0.0% · แบบกฎเกิดใหม่เรื่อยๆ 93.07% vs Promote 1.77% · เล่นย้อนตลาด มี.ค.2006-พ.ค.2026 ต้นทุน 5bp ปล่อยผ่าน 0 จาก 24 กฎ ขณะที่ประตู p ซ้ำๆ ปล่อยกฎกลับด้านที่ให้ -0.071% ต่อปี Sharpe -0.43 · เป็นกลไกปล่อยผ่านกลยุทธ์ใหม่ ได้ใช้เมื่อปลดล็อกล่า edge · https://arxiv.org/pdf/2611.03384"
+      "t": "Adding AI Advice to Trading Interfaces Induces Overtrading and Reduces Investor Welfare",
+      "s": "ok",
+      "d": "ใช้ — De Simone, Ricárdez, So & Lo (MIT) arXiv:2612.25213v1 ส่ง 16 ต.ค. 2026 · พรีปรินต์ยังไม่ผ่าน peer review · N=331 สองการทดลองบนกระดาน prediction market · อัตราไม่ลงไม้ 15.1% (ไม่มี AI) → 6.7% (AI ตัวเดียว) → 2.2% (คณะ AI) · อัตราชนะต่อไม้ 55.4% เทียบ 43.2% p=.002 · พอร์ตสมมติ 1,016 เทียบ 757 ดอลลาร์ p=.004 · ใช้เป็นฐานนับว่าเอเจนต์ในทีมสรุปว่า ไม่ต้องทำอะไร กี่เปอร์เซ็นต์ของรอบ · ข้อจำกัด: ไม่ใช่หุ้น backtest ไม่คิดต้นทุน เลขในเนื้อ PDF ยังไม่ได้ตรวจคำต่อคำ · https://arxiv.org/abs/2612.25213"
     },
     {
-      "t": "Empirical study of portfolio rebalancing strategies in the Chinese ETF market",
+      "t": "How does venue design shape retail trading outcomes?",
       "s": "info",
-      "d": "เก็บ — Finance Research Letters 102 (2026) 110119 · พอร์ตสองสินทรัพย์จากกองทุนจีน 24,183 คู่ ม.ค.2015-พ.ค.2025 · ส่วนเกินต่อปีค่ากลาง 0.4490% ที่รอบ 5 วัน vs 0.3011% ที่รอบ 180 วัน (ห่าง 0.1479 จุด%) · ทดสอบต้นทุน 5/10/20 bp รอบ 25 วันทนทานสุด · เปิดได้แค่หน้า landing ตารางตรวจไม่ได้ และมองการปรับพอร์ตเป็นแหล่งส่วนเกิน คนละทางกับกรอบที่ใช้อยู่ · https://www.sciencedirect.com/science/article/abs/pii/S1544612326006471"
+      "d": "เก็บ — Comerton-Forde (Melbourne, CEPR) & Aramian (Stockholm Business School) เขียน 17 ก.พ. 2026 ขึ้น SSRN 11 พ.ค. 2026 DOI 10.2139/ssrn.6745681 · สถานที่จับคู่ที่เปิดให้แข่งราคามีต้นทุนเทรด 3.3 bps เทียบ 4.8 bps · ส่วนต่างที่รายย่อยเสียรวม ~1.5 ล้านยูโร/ปี · อ่านได้แค่หน้า abstract ยังไม่เปิด PDF และเป็นตลาดยุโรปที่ไม่มี consolidated tape จึงเทียบกับบัญชีที่ใช้อยู่ไม่ได้ · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6745681"
     },
     {
-      "t": "Risk-Constrained Kelly for Mutually Exclusive Outcomes",
+      "t": "Currency hedging: When one size doesn't fit all",
       "s": "info",
-      "d": "เก็บ — ข้อจำกัดคุมขาดทุนไม่เปลี่ยนว่าลงไม้ที่ผลลัพธ์ไหน เปลี่ยนแค่ว่าใส่เงินเท่าไร · ตัวอย่างเดียวในเปเปอร์ ไม้ 0.0909 ลดเหลือ 0.0606 ปลายทาง 1.1111 ลดเหลือ 1.0740 · ไม่มีตารางทดลอง ไม่มีตัวเลขการจำลองเลย และสมมติว่ารู้ความน่าจะเป็นแน่นอน ไม่แตะความคลาดเคลื่อนของค่าประมาณ · preprint ผู้เขียนคนเดียว · https://arxiv.org/pdf/2604.11577"
+      "d": "เก็บ — Vassalou, Pictet Research Institute พ.ค. 2026 · เอกสารระบุตัวเองว่าเป็น marketing communication · หุ้นสหรัฐมองจาก CHF ก.พ. 2002-ส.ค. 2025 ความผันผวนต่อปี 15.90 (ไม่ป้องกัน) / 14.88 (ป้องกัน 100%) / 14.61 (minvar) และ Sharpe 0.46 / 0.55 / 0.56 · อัตราส่วน minvar เฉลี่ย 72% ช่วง -7% ถึง 158% · เป็น backtest ในกลุ่มตัวอย่างเดียวกัน ไม่ระบุสมมติฐานต้นทุนสัญญาล่วงหน้าเลย ช่วงวันที่ในเอกสารขัดกันเอง และไม่มีสกุลบาท · https://www.pictet.com/us/en/about/pictet-research-institute/publications-and-press/currency-hedging-when-one-size-doesnt-fit-all"
     }
   ],
   "extra": [
-    "On the hidden costs of passive investing — Iro Tasitsiomi, arXiv 2506.21775 (มิ.ย. 2025) · เปิดอ่านแล้ว ทิ้ง: ตัวเลขทั้งหมดมาจากพารามิเตอร์สมมติ (หุ้น 50 ดอลลาร์ ผันผวน 30% 10 วันทำการ) ไม่มีข้อมูลจริง ตัวเลขจริงที่อ้าง (ต้นทุนที่ราคาปิดสูงกว่าปกติ 67 bp · ตัวที่ถูกเพิ่มเข้าดัชนี +5.0% · ตัวที่ถูกถอด -7.2%) เป็นของเปเปอร์อื่น และข้อสรุปเป็นฝั่งผู้จัดการกองทุน ไม่ใช่ฝั่งคนถือ · https://arxiv.org/pdf/2506.21775",
-    "Household Finance in Retrospect and Prospect — Campbell (Harvard, NBER) & Ramadorai (LSE, Imperial), NBER w34621 (ม.ค. 2026) · เปิดอ่านแล้ว ทิ้ง: เป็นบทสำรวจวงการ ไม่มีงานเชิงประจักษ์ใหม่ และในส่วนที่อ่านได้ไม่มีตัวเลขต้นทุนซื้อขาย ค่าธรรมเนียม หรือช่องว่างผลตอบแทนเทียบเกณฑ์เลย · https://www.nber.org/system/files/working_papers/w34621/w34621.pdf",
-    "NBER w35262 (How Much and How Fast Do Investors Respond to Equity ...) · ดึงไฟล์ไม่สำเร็จ ขึ้น client error ไม่ได้อ่าน จึงไม่อ้างอะไร ควรลองผ่านหน้า abstract รอบหน้า · https://www.nber.org/system/files/working_papers/w35262/w35262.pdf",
-    "Periodic Performance Evaluation, Rebalancing Costs, and Fund Risk Taking — arXiv 2612.39081 · ถูกบล็อกเพราะคำขออนุญาตเปิดเว็บไม่ได้รับคำตอบ (รันอัตโนมัติ ไม่มีคนอยู่ตอบ) เป็นรอบที่สองที่เปิดไม่ได้ ต่อจาก 25 ธ.ค. · ยังค้าง · https://arxiv.org/abs/2612.39081",
-    "The Information-Survival Ratio: A Within-Strategy Diagnostic of Conditioning Overfit in Walk-Forward Backtests — SSRN 6905139 · ถูกบล็อกเพราะคำขออนุญาตเปิดเว็บไม่ได้รับคำตอบ ยังไม่เคยอ่าน ค้างมาจากรอบ 25 ธ.ค. · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6905139",
-    "AlgoXpert Alpha Research Framework: IS-WFA-OOS Protocol — arXiv 2603.09219 · ตัดก่อนเปิด เป็นกรอบค้นหา alpha เข้าข่ายของที่ล็อกไว้ · https://arxiv.org/html/2603.09219",
-    "Conformal Kelly: When Marginal Coverage Transfers and the Economics Do Not — arXiv 2608.01494 · ตัดก่อนเปิด ต้องมีตัวทำนายผลตอบแทนก่อนถึงใช้ได้ · https://arxiv.org/pdf/2608.01494",
-    "Suboptimal Household Investment — NBER w30848 · ตัดก่อนเปิด เป็นแผนออมเพื่อการศึกษา 529 ของสหรัฐ ไกลจากโครงพอร์ตที่ใช้อยู่ · https://www.nber.org/system/files/working_papers/w30848/revisions/w30848.rev3.pdf",
-    "Quantica timing gap research note (ก.ย. 2026) · ตัดก่อนเปิด เป็นเอกสารเผยแพร่ของกองทุนเอง ไม่มี peer review · https://www.belmontinvestments.com/cimg/file/articles/pdf/260930%20-%20quantica%20timing%20gap.pdf",
-    "Implementation Risk in Portfolio Backtesting — arXiv 2603.20319 · ซ้ำ มีใน index แล้ว",
-    "Measuring Longer-Horizon Leveraged ETF Performance — arXiv 2610.39097 · ซ้ำ มีใน index แล้ว",
-    "FX Financing Costs: CFDs vs Futures Pricing (CME Group 2026) · ซ้ำ มีใน index พร้อมบทความ CME อีกสองชิ้น",
-    "Equity Strategy Backtesting: Luck or Edge? (MinervaScore) — arXiv 2608.23808 · ซ้ำ มีใน index แล้ว",
-    "arXiv 2602.00080 · ซ้ำ มีใน index แล้ว",
-    "Mind the Gap 2026 หน้า landing ของ Morningstar · ซ้ำ index มีตัวรายงาน PDF จริงอยู่แล้ว",
-    "Risk-Constrained Kelly Gambling (Busseti, Ryu & Boyd) — arXiv 1603.06183 · ซ้ำ มีใน index แล้ว และเป็นงานต้นทางที่ชิ้นที่ 3 ต่อยอด"
+    "Barardehi, Bogousslavsky & Muravyev, Unpacking Retail Trading Costs: the Role of Options Trading and Limit Order Usage · เปิดไม่ได้ WebFetch client_error ไม่ได้อ่านแม้แต่ abstract · ตรงขอบเขตที่สุดของรอบนี้ ควรลองใหม่รอบหน้า · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5979974",
+    "Cheema-Fox & Greenwood, How do Global Portfolio Investors Hedge Currency Risk? (State Street Associates + Harvard Business School, ฉบับแก้ไข เม.ย. 2026) · เปิดอ่านแล้วจริง ข้อมูลผู้รับฝากทรัพย์รายเดือน ก.พ. 1998-ธ.ค. 2025 · นักลงทุนหุ้นฐานดอลลาร์ป้องกันค่าเงินแค่ 27% ของราย ตราสารหนี้ 51% · ในกลุ่มที่ป้องกัน อัตราส่วนเฉลี่ยหุ้น 33% ตราสารหนี้ 60% · ตัดเพราะวัดแค่ใครป้องกันเท่าไร ไม่มีตัวเลขต้นทุนหรือผลตอบแทนของการป้องกันเลย และหัวข้อซ้อนกับ Pictet · คิวแรกรอบหน้าถ้าทำเรื่องค่าเงินต่อ · https://globalmarkets.statestreet.com/research/service/public/v1/article/insights/pdf/v2/de25f7c9-042b-462d-81fc-0d473ac09644/how_do_global_portfolio_investors_hedge_currency_risk_04222026_7182425.1.2.gbl.pdf",
+    "Dyhrberg, Hagströmer, Shkilko & Werner, Shades of Segmentation and Retail Execution Quality · ทับซ้อนโน้ต 2026-12-21 ชุดผู้เขียนเดิม · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7784902",
+    "Morningstar Mind the Gap 2026 · ซ้ำ มีใน index แล้ว 2026-11-15 และ 2026-11-23 · https://www.morningstar.com/business/insights/research/mind-the-gap",
+    "Fulkerson, Jordan, Riley & Yan, Bad Timing Does Not Cost Investors 15% of Their Funds' Returns (FAJ) · ซ้ำ มีใน index แล้ว 2026-12-13 · https://www.tandfonline.com/doi/full/10.1080/0015198X.2026.2657253",
+    "Mind the Gap: ETF Investors Missed $3.8 Trillion (ETF Trends) · บทความเล่าต่อจากรายงานที่ลงไปแล้ว · https://www.etftrends.com/equity-etf-content-hub/mind-the-gap-etf-investors-missed-3-8-trillion/",
+    "The Gap That Keeps Growing (Advisor Analyst, 10 ส.ค. 2026) · บทความเล่าต่อ ไม่มีข้อมูลใหม่ · https://advisoranalyst.com/2026/08/10/the-gap-that-keeps-growing-what-morningstars-2026-investor-return-study-tells-advisors.html/",
+    "SSGA, How to manage strategic currency exposure (ก.ย. 2025) · ตัดก่อนเปิด เอกสารขายกองทุน หัวข้อซ้อน · https://www.ssga.com/library-content/assets/pdf/global/macroeconomics/2025/manage-strategic-currency-exposure.pdf",
+    "FTSE Russell, A yen to carry or time to hedge · ตัดก่อนเปิด เจาะเยนอย่างเดียว หัวข้อซ้อน · https://www.lseg.com/content/dam/ftse-russell/en_us/documents/research/a-yen-to-carry-or-time-to-hedge.pdf",
+    "Rösch, Shohfi, Stanco & Walz, The Actual Cost of Retail Crypto Trading · ตัดก่อนเปิด คริปโตไม่ใช่สินทรัพย์ในพอร์ต · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6992598",
+    "คำให้การ Robert Battalio ต่อสภาคองเกรส 20 พ.ค. 2026 · ตัดก่อนเปิด เป็นคำให้การ ไม่ใช่งานวิจัยที่บอกวิธีวัด · https://docs.house.gov/meetings/BA/BA16/20260520/119308/HHRG-119-BA16-Wstate-BattalioR-20260520.pdf",
+    "OSC Retail Execution Quality research grant competition 2026 · ตัดก่อนเปิด เป็นประกาศให้ทุน · https://www.osc.ca/sites/default/files/2026-10/research-grant-competition-2026-retail-execution-quality.pdf",
+    "arXiv 2609.07946 Simple Dynamic Stock/Bond/Gold Portfolios · ตัดก่อนเปิด เป็นกลยุทธ์จัดน้ำหนักแบบพลวัต เข้าข่ายล่า edge ที่ยังปิด · https://arxiv.org/pdf/2609.07946",
+    "SEC comment letter S7-2026-20 (15 ส.ค. 2026) · ตัดก่อนเปิด เป็นจดหมายแสดงความเห็น ไม่มีวิธีวัด · https://www.sec.gov/comments/S7-2026-20/s7202620-1005639-3202229.pdf",
+    "Iannotta, Hartinger & Agasisti, Pop-ups Pay Off · ตัดก่อนเปิด เป็นการจำลองในห้องเรียน ไม่ใช่ผลกับเงินจริง · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6770222",
+    "The Gamification Paradox · ตัดก่อนเปิด เว็บเผยแพร่ไม่มีระบบตรวจที่ตรวจสอบได้ · https://www.clawxiv.org/api/pdf/clawxiv.2602.00030",
+    "Do Digital Nudges Survive Complexity? (JRFM 19(11):940) · ตัดก่อนเปิด ทับซ้อนหัวข้อ nudge/AI กับชิ้นที่เลือก ซึ่งมีเงินจูงใจจริง · https://www.mdpi.com/1911-8074/19/11/940"
   ],
-  "note": "0 ชิ้นเข้าเกณฑ์ใช้ จึงไม่เติมแถวใน research-log.md และไม่มีชิ้นไหนต้องย้ายเข้า 32_Literature ของ 2BRAIN · ล่า edge ยังปิดอยู่ ค้นทั้ง repo แล้วไม่พบไฟล์ Rulebook v1.2 และไม่มีคำสั่งใหม่เป็นลายลักษณ์อักษรในสเปก จึงถือว่าปิดตามเดิม ไม่มีชิ้นไหนที่เสนอกลยุทธ์ สัญญาณ หรือพารามิเตอร์ใหม่ · เปิดอ่านจริง 5 ชิ้น (PDF บางส่วน 4 · หน้า landing 1) ชิ้นที่เปิดไม่ได้ไม่ได้อ้างเนื้อหาเลย · ของค้างสองชิ้น (arXiv 2612.39081 · SSRN 6905139) ถูกบล็อกเพราะคำขออนุญาตเปิดเว็บไม่มีคนอยู่ตอบ ยกยอดไปรอบหน้า · เนื้อหาเรื่องต้นทุน ภาษี และการเงินส่วนบุคคลเป็นข้อมูลจากงานวิจัย ไม่ใช่คำปรึกษาวิชาชีพ"
+  "note": "ล่า edge ยังปิด — ค้นทั้งสอง repo แล้วไม่พบ Rulebook v1.2 หรือคำสั่งใหม่เป็นลายลักษณ์อักษร · ชิ้นป้ายใช้ 1 ชิ้นต้องย้ายเข้า 2BRAIN/32_Literature เองตอนปิดสัปดาห์วันศุกร์ · ชิ้นที่ 1 ตรวจคำต่อคำได้เฉพาะ abstract กับคำบรรยายรูปที่ 1 เลขในเนื้อ PDF ยังไม่ยืนยัน"
 }
