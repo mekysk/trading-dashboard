@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-30T18:42:04.030Z",
+ "generated": "2026-12-31T18:59:47.623Z",
  "source": "FRED (fredgraph.csv) — ไม่ต้องใช้ API key",
  "covers": "8 ใน 12 ตัวชี้วัด · ISM New Orders · ISM Prices Paid · LEI · Fed path ยังต้องกรอกมือ",
  "vals": {
-  "claims_c": 184.5,
-  "claims_p": 202.5,
-  "be5y5y_c": 2.2,
+  "claims_c": 186.25,
+  "claims_p": 200.5,
+  "be5y5y_c": 2.17,
   "be5y5y_p": 2.36,
-  "real10y_c": 2.87,
-  "real10y_p": 2.9,
-  "hyoas_c": 351,
-  "hyoas_p": 308,
-  "t10y2y_c": 22,
-  "t10y2y_p": 37,
+  "real10y_c": 2.89,
+  "real10y_p": 2.91,
+  "hyoas_c": 356,
+  "hyoas_p": 312,
+  "t10y2y_c": 23,
+  "t10y2y_p": 41,
   "dxy_c": 125.375,
   "dxy_p": 120.552,
   "pce_c": 3.71,
@@ -21,21 +21,21 @@
   "netliq_p": 5.759
  },
  "asof": {
-  "claims": "2026-12-19",
-  "be5y5y": "2026-12-29",
-  "real10y": "2026-12-28",
-  "hyoas": "2026-12-29",
-  "t10y2y": "2026-12-29",
+  "claims": "2026-12-26",
+  "be5y5y": "2026-12-30",
+  "real10y": "2026-12-29",
+  "hyoas": "2026-12-30",
+  "t10y2y": "2026-12-30",
   "dxy": "2026-12-24",
   "pce": "2026-11-01",
   "netliq": "2026-12-23"
  },
  "trip": {
-  "oasChg": -17,
+  "oasChg": -4,
   "fired": false,
   "vixWarn": false,
-  "vix": 15.55,
-  "vixAsof": "2026-12-29"
+  "vix": 16.82,
+  "vixAsof": "2026-12-30"
  },
  "notes": []
 }
