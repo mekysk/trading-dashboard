@@ -1,33 +1,35 @@
 {
-  "ranAt": "2027-01-01T07:30:53.557Z",
+  "ranAt": "2027-01-02T06:58:40.243Z",
   "ok": true,
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.8-flash",
   "grounded": false,
-  "articlesRead": 9,
+  "articlesRead": 7,
   "articlesFailed": [],
-  "citedUrls": 9,
+  "citedUrls": 7,
   "modelsFailed": [
-    "gemini-3.8-flash+search: HTTP 429 — {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \",\n ",
-    "gemini-3.8-flash: HTTP 503 — {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    "gemini-3.8-flash+search: HTTP 429 — {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \",\n "
   ],
-  "chars": 2493,
-  "paragraphs": 6,
-  "headlines": 68,
+  "chars": 1281,
+  "paragraphs": 3,
+  "headlines": 48,
   "prices": 7,
-  "qualityWarnings": [],
+  "qualityWarnings": [
+    "ไม่มีย่อหน้า \"มุมมอง:\" ที่แยกการตีความออกมา",
+    "ได้แค่ 3 ย่อหน้า"
+  ],
   "feedsOk": [
-    "CNBC Markets (1)",
-    "CNBC Top (12)",
-    "CNBC Finance (2)",
+    "CNBC Markets (0)",
+    "CNBC Top (7)",
+    "CNBC Finance (0)",
     "MarketWatch Top (10)",
     "Investing หุ้น (10)",
-    "Investing โภคภัณฑ์ (10)",
-    "Investing ค่าเงิน (8)",
+    "Investing โภคภัณฑ์ (4)",
+    "Investing ค่าเงิน (2)",
     "Investing คริปโต (3)",
     "Federal Reserve (12)"
   ],
   "feedsFailed": [
     "CoinDesk: HTTP 429"
   ],
-  "elapsed": "18.7s"
+  "elapsed": "23.6s"
 }
